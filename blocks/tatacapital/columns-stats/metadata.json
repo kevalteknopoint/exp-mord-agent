@@ -1,0 +1,28 @@
+{
+  "variantName": "columns-stats",
+  "baseBlock": "columns",
+  "canonicalModel": "standalone",
+  "visualCharacteristics": {
+    "purpose": "Strip of key product facts side by side",
+    "layout": [
+      "horizontal strip",
+      "vertical dividers between items",
+      "stacks on mobile"
+    ],
+    "description": "Blue gradient stats strip with 3 fixed items: Loan amount offered (Rs.40,000 - Rs.35,00,000), Loan tenure (Upto 6 Years), Interest rate starting @ (10.99% p.a + \"View Rates & Charges\" link)",
+    "stylingNotes": "Rounded white panel (#fff, ~24px radius, soft shadow) on the light grey page background; heading in two weights (light + bold). Stats strip is a blue gradient bar overlapping the panel bottom, white text, vertical dividers."
+  },
+  "contentPattern": {
+    "structure": "One row with one cell per stat (3). Each cell: label paragraph, value paragraph, optional link paragraph (e.g. \"View Rates & Charges\")"
+  },
+  "options": [],
+  "memberVariantIds": [],
+  "usage": [
+    {
+      "url": "https://www.tatacapital.com/personal-loan.html",
+      "section": "s3",
+      "sectionName": "Instant Personal Loan overview"
+    }
+  ],
+  "reuseGuidance": "Use for: strip of key product facts side by side. Block code lives in blocks/tatacapital/columns-stats/ and is resolved through BLOCK_FOLDERS in scripts/scripts.js."
+}

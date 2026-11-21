@@ -1,0 +1,28 @@
+{
+  "variantName": "carousel-testimonial",
+  "baseBlock": "carousel",
+  "canonicalModel": "collection",
+  "visualCharacteristics": {
+    "purpose": "Customer testimonials slider",
+    "layout": [
+      "multi-item slider (3 visible desktop)",
+      "star rating",
+      "arrows and dots"
+    ],
+    "description": "Slider of 9 testimonial cards (quote text, \"Personal Loan | date\", 5 stars), arrows and dots",
+    "stylingNotes": "White rounded cards with a faint mint gradient, blue product label, yellow stars."
+  },
+  "contentPattern": {
+    "structure": "One row per testimonial: image cell (usually empty), text cell (quote paragraph, then a \"Personal Loan | <date>\" paragraph; optional rating paragraph like \"5\" or \"4.5/5\", default 5 stars)"
+  },
+  "options": [],
+  "memberVariantIds": [],
+  "usage": [
+    {
+      "url": "https://www.tatacapital.com/personal-loan.html",
+      "section": "s23",
+      "sectionName": "Customer testimonials"
+    }
+  ],
+  "reuseGuidance": "Use for: customer testimonials slider. Block code lives in blocks/tatacapital/carousel-testimonial/ and is resolved through BLOCK_FOLDERS in scripts/scripts.js."
+}

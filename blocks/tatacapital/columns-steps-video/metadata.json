@@ -1,0 +1,29 @@
+{
+  "variantName": "columns-steps-video",
+  "baseBlock": "columns",
+  "canonicalModel": "standalone",
+  "visualCharacteristics": {
+    "purpose": "Application steps beside an explanatory video",
+    "layout": [
+      "vertical stepper with connector line",
+      "Step N labels added automatically",
+      "video poster with play button",
+      "inline YouTube embed on click"
+    ],
+    "description": "White panel: left a 6-step vertical stepper (icon, \"Step N\" label, step title) and \"Apply Now\" CTA; right a video poster with play button (YouTube https://www.youtube.com/embed/by4oFX4hhqI)",
+    "stylingNotes": "Heading on the page background above the panel; the white panel belongs to the block. Step icons: green check, purple active, grey outline, with connector line."
+  },
+  "contentPattern": {
+    "structure": "One row, two cells. Left: ordered list of step titles (one item per step) followed by a CTA link paragraph. Right: video poster image and a link to the YouTube video"
+  },
+  "options": [],
+  "memberVariantIds": [],
+  "usage": [
+    {
+      "url": "https://www.tatacapital.com/personal-loan.html",
+      "section": "s10",
+      "sectionName": "How to apply"
+    }
+  ],
+  "reuseGuidance": "Use for: application steps beside an explanatory video. Block code lives in blocks/tatacapital/columns-steps-video/ and is resolved through BLOCK_FOLDERS in scripts/scripts.js."
+}

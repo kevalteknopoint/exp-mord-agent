@@ -1,0 +1,358 @@
+/* columns-steps-video: source .loan-steps-box (steps timeline + video poster, video modal) */
+.columns-steps-video {
+  box-sizing: border-box;
+  padding: 24px;
+  border-radius: var(--panel-radius);
+  background: var(--panel-background);
+  box-shadow: var(--panel-shadow);
+  color: var(--text-color);
+}
+
+.columns-steps-video .columns-steps-video-row {
+  display: flex;
+  flex-direction: column;
+}
+
+.columns-steps-video .columns-steps-video-steps,
+.columns-steps-video .columns-steps-video-media {
+  min-width: 0;
+}
+
+.columns-steps-video .columns-steps-video-media {
+  margin-top: 30px;
+}
+
+/* steps timeline (source .loan-steps-ul) */
+.columns-steps-video .columns-steps-video-list {
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+.columns-steps-video .columns-steps-video-step {
+  position: relative;
+  display: flex;
+  margin: 0;
+  padding-bottom: 28px;
+}
+
+.columns-steps-video .columns-steps-video-step::after {
+  content: '';
+  position: absolute;
+  top: 45px;
+  bottom: 6px;
+  left: 19px;
+  width: 2px;
+  background-color: #bfd4e2;
+}
+
+.columns-steps-video .columns-steps-video-step.is-completed::after {
+  background-color: #219653;
+}
+
+.columns-steps-video .columns-steps-video-step:last-child::after {
+  display: none;
+}
+
+.columns-steps-video .columns-steps-video-step-marker {
+  position: relative;
+  z-index: 1;
+  flex: 0 0 40px;
+  width: 40px;
+}
+
+.columns-steps-video .columns-steps-video-step-progress {
+  position: absolute;
+  top: -1px;
+  left: -1px;
+  z-index: -1;
+  width: 40px;
+  height: 40px;
+  border-radius: 50%;
+  background: conic-gradient(#b287d4 var(--step-progress, 0%), #fff var(--step-progress, 0%) 100%);
+  opacity: 0;
+  transition: opacity 0.2s;
+}
+
+.columns-steps-video .columns-steps-video-step.is-active .columns-steps-video-step-progress {
+  opacity: 1;
+}
+
+.columns-steps-video .columns-steps-video-step-icons {
+  box-sizing: border-box;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  width: 38px;
+  height: 38px;
+  padding: 3px;
+  border-radius: 50%;
+  background-color: #fff;
+}
+
+.columns-steps-video .columns-steps-video-step-tick {
+  display: none;
+  width: 32px;
+  height: 32px;
+}
+
+.columns-steps-video .columns-steps-video-step-icon {
+  box-sizing: border-box;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  width: 32px;
+  height: 32px;
+  border: 1px solid #bfd4e2;
+  border-radius: 50%;
+  background-color: #fff;
+}
+
+.columns-steps-video .columns-steps-video-step-icon-img {
+  display: block;
+  width: 18px;
+  height: 18px;
+}
+
+.columns-steps-video .columns-steps-video-step.is-active .columns-steps-video-step-icon {
+  border-color: #b287d4;
+  background-color: #b287d4;
+}
+
+.columns-steps-video .columns-steps-video-step.is-active .columns-steps-video-step-icon-img {
+  filter: brightness(0) invert(1);
+}
+
+.columns-steps-video .columns-steps-video-step.is-completed .columns-steps-video-step-tick {
+  display: block;
+}
+
+.columns-steps-video .columns-steps-video-step.is-completed .columns-steps-video-step-icon {
+  display: none;
+}
+
+.columns-steps-video .columns-steps-video-step-text {
+  flex: 1 1 auto;
+  min-width: 0;
+  padding-left: 19px;
+}
+
+.columns-steps-video .columns-steps-video-step-label {
+  display: block;
+  color: #1268b3;
+  font-size: 13px;
+  font-weight: var(--font-weight-semibold);
+  line-height: 17px;
+  text-transform: uppercase;
+}
+
+.columns-steps-video .columns-steps-video-step-title {
+  display: block;
+  margin-top: 6px;
+  color: var(--text-color);
+  font-size: 16px;
+  font-weight: var(--font-weight-regular);
+  line-height: 20.8px;
+  transition: 0.3s;
+}
+
+.columns-steps-video .columns-steps-video-step.is-active .columns-steps-video-step-title,
+.columns-steps-video .columns-steps-video-step.is-completed .columns-steps-video-step-title {
+  font-weight: var(--font-weight-bold);
+}
+
+/* CTA (source .steps-apply-btn .btn-blue.btn-large.mobile-w-100) */
+.columns-steps-video .columns-steps-video-cta-wrap {
+  display: block;
+  margin: 0;
+  padding-top: 10px;
+}
+
+main .columns-steps-video a.button:any-link,
+main .columns-steps-video a.columns-steps-video-cta:any-link {
+  box-sizing: border-box;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  width: 100%;
+  max-width: 297px;
+  margin: 0;
+  padding: 16px 25px;
+  border: 0;
+  border-radius: var(--button-radius);
+  background-color: var(--brand-blue);
+  color: var(--button-color);
+  font-family: var(--body-font-family);
+  font-size: var(--button-font-size);
+  font-weight: var(--font-weight-semibold);
+  line-height: 19px;
+  text-align: center;
+  text-decoration: none;
+  transition: var(--button-transition);
+}
+
+main .columns-steps-video a.button:hover,
+main .columns-steps-video a.columns-steps-video-cta:hover {
+  background-color: var(--button-background-hover);
+  box-shadow: var(--button-shadow-hover);
+  color: var(--button-color);
+}
+
+/* video poster (source .video-imgs) */
+.columns-steps-video .columns-steps-video-media p {
+  margin: 0;
+}
+
+.columns-steps-video .columns-steps-video-player {
+  position: relative;
+  overflow: hidden;
+  border-radius: 20px;
+}
+
+.columns-steps-video .columns-steps-video-player picture,
+.columns-steps-video .columns-steps-video-player > picture img {
+  display: block;
+  width: 100%;
+  border-radius: 20px;
+  cursor: pointer;
+}
+
+.columns-steps-video .columns-steps-video-player > picture img {
+  height: auto;
+}
+
+.columns-steps-video .columns-steps-video-play {
+  position: absolute;
+  top: 50%;
+  left: 50%;
+  display: block;
+  width: 50px;
+  height: 50px;
+  margin: 0;
+  padding: 0;
+  overflow: hidden;
+  border: 0;
+  border-radius: 100%;
+  background: none;
+  transform: translate(-50%, -50%);
+  cursor: pointer;
+}
+
+.columns-steps-video .columns-steps-video-play-icon {
+  display: block;
+  width: 100%;
+  height: 100%;
+}
+
+/* video modal (source #step-video-modal .popover-modal) */
+.columns-steps-video .columns-steps-video-modal {
+  box-sizing: border-box;
+  width: 100%;
+  max-width: 970px;
+  max-height: none;
+  margin: auto;
+  padding: 0 15px;
+  border: 0;
+  background: none;
+  overflow: visible;
+}
+
+.columns-steps-video .columns-steps-video-modal::backdrop {
+  background-color: rgb(0 0 0 / 70%);
+}
+
+.columns-steps-video .columns-steps-video-modal-content {
+  position: relative;
+  padding-top: 35px;
+  overflow: hidden;
+  border-radius: 18px;
+  outline: none;
+}
+
+.columns-steps-video .columns-steps-video-modal-close {
+  position: absolute;
+  top: 15px;
+  right: 20px;
+  z-index: 2;
+  width: 12px;
+  height: 13px;
+  margin: 0;
+  padding: 0;
+  border: 0;
+  background: none;
+  cursor: pointer;
+}
+
+.columns-steps-video .columns-steps-video-modal-close::before,
+.columns-steps-video .columns-steps-video-modal-close::after {
+  content: '';
+  position: absolute;
+  top: 50%;
+  left: -2px;
+  width: 16px;
+  height: 1.5px;
+  background-color: #fff;
+  transform: rotate(45deg);
+}
+
+.columns-steps-video .columns-steps-video-modal-close::after {
+  transform: rotate(-45deg);
+}
+
+.columns-steps-video .columns-steps-video-modal-frame iframe {
+  display: block;
+  width: 100%;
+  height: auto;
+  aspect-ratio: 940 / 450;
+  border: 0;
+  border-radius: 18px;
+}
+
+body.columns-steps-video-modal-open {
+  overflow: hidden;
+}
+
+@media (width >= 900px) {
+  .columns-steps-video {
+    padding: 32px;
+  }
+
+  .columns-steps-video .columns-steps-video-row {
+    flex-direction: row;
+    align-items: flex-start;
+  }
+
+  .columns-steps-video .columns-steps-video-steps {
+    flex: 0 0 310px;
+    width: 310px;
+  }
+
+  .columns-steps-video .columns-steps-video-media {
+    flex: 1 1 auto;
+    margin-top: 0;
+    padding-left: 60px;
+  }
+
+  .columns-steps-video .columns-steps-video-step-title {
+    font-size: 20px;
+    line-height: 24px;
+  }
+
+  main .columns-steps-video a.button:any-link,
+  main .columns-steps-video a.columns-steps-video-cta:any-link {
+    width: auto;
+    max-width: 100%;
+    font-size: 16px;
+  }
+
+  .columns-steps-video .columns-steps-video-play {
+    width: 70px;
+    height: 70px;
+  }
+}
+
+@media (width >= 1200px) {
+  .columns-steps-video {
+    padding: 45px;
+  }
+}

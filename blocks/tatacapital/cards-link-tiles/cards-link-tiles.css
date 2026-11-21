@@ -1,0 +1,180 @@
+/*
+ * cards-link-tiles — source .cash-loans-box .mx-944 (ul.list-cash-loans > li > a.bg-div.heading20)
+ * Source breakpoints: 1 col < 576, 2 cols 576-991, 3 cols >= 992; type steps up at 768.
+ */
+.cards-link-tiles {
+  /* icomoon "arrow-tail-right" (\e923) */
+  --clt-arrow: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 1024 1024'%3E%3Cpath transform='translate(0 960) scale(1 -1)' d='M956.805 376.781h-892.293c-43.008 0-64.512 32.246-64.512 75.254s32.246 64.512 64.512 64.512h881.551c42.998 0 75.264-32.256 75.264-64.512-0.010-43.008-32.266-75.254-64.522-75.254v0zM505.283-64c-21.504 0-32.246 10.752-53.75 21.504-32.246 32.246-32.246 75.264 0 96.758l397.773 397.773-387.021 387.031c-32.246 32.236-32.246 75.244 0 96.758 32.246 21.504 75.264 32.236 96.758 0l440.781-440.781c32.236-32.256 32.236-75.264 0-96.758l-440.781-440.781c-10.752-21.504-32.256-21.504-53.76-21.504v0z'/%3E%3C/svg%3E");
+
+  max-width: 944px;
+  margin: 0 auto;
+}
+
+.cards-link-tiles .cards-link-tiles-list {
+  display: grid;
+  grid-template-columns: 1fr;
+  gap: 15px 16px;
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+/* tile: source a.bg-div (white panel, 16px radius) */
+.cards-link-tiles .cards-link-tiles-item {
+  position: relative;
+  display: flex;
+  align-items: center;
+  box-sizing: border-box;
+  margin: 0;
+  border-radius: 16px;
+  padding: 15px 50px 15px 45px;
+  background: var(--panel-background);
+  box-shadow: var(--panel-shadow);
+  color: var(--text-color);
+  text-align: left;
+  cursor: pointer;
+}
+
+.cards-link-tiles .cards-link-tiles-item[hidden] {
+  display: none;
+}
+
+/* arrow: source a::before icomoon glyph, right 24px, vertically centred */
+.cards-link-tiles .cards-link-tiles-item::after {
+  content: '';
+  position: absolute;
+  top: 50%;
+  right: 24px;
+  width: 14px;
+  height: 14px;
+  background-color: var(--brand-blue-text);
+  mask: var(--clt-arrow) center / contain no-repeat;
+  transform: translateY(-50%);
+  pointer-events: none;
+}
+
+.cards-link-tiles .cards-link-tiles-item:hover,
+.cards-link-tiles .cards-link-tiles-item:focus-within {
+  background: linear-gradient(134.06deg, rgb(18 104 179 / 71%) 0, rgb(16 141 250 / 95%) 99.11%);
+  box-shadow: rgb(15 157 245 / 2%) 0 124px 49px 0, rgb(15 157 245 / 7%) 0 70px 42px 0, rgb(15 157 245 / 12%) 0 31px 31px 0, rgb(15 157 245 / 14%) 0 8px 17px 0, rgb(15 157 245 / 14%) 0 0 0 0;
+  color: var(--light-color);
+}
+
+.cards-link-tiles .cards-link-tiles-item:hover::after,
+.cards-link-tiles .cards-link-tiles-item:focus-within::after {
+  background-color: var(--light-color);
+}
+
+/* optional icon: source a .rupee-img */
+.cards-link-tiles .cards-link-tiles-image {
+  position: absolute;
+  top: 50%;
+  left: 24px;
+  margin-top: 1px;
+  transform: translateY(-50%);
+}
+
+.cards-link-tiles .cards-link-tiles-image picture,
+.cards-link-tiles .cards-link-tiles-image img {
+  display: block;
+}
+
+.cards-link-tiles .cards-link-tiles-body {
+  min-width: 0;
+}
+
+.cards-link-tiles .cards-link-tiles-body p {
+  margin: 0;
+}
+
+/* label: source .heading20.semibold (16px / 130% below 768) */
+.cards-link-tiles .cards-link-tiles-link,
+.cards-link-tiles .cards-link-tiles-link:any-link {
+  color: inherit;
+  font-family: var(--body-font-family);
+  font-size: 16px;
+  font-weight: var(--font-weight-semibold);
+  line-height: 20.8px;
+  letter-spacing: normal;
+  text-decoration: none;
+}
+
+.cards-link-tiles .cards-link-tiles-link:focus-visible {
+  outline: none;
+}
+
+/* whole tile is the link */
+.cards-link-tiles .cards-link-tiles-link::before {
+  content: '';
+  position: absolute;
+  inset: 0;
+  border-radius: inherit;
+}
+
+/* Read More / Read Less: source .cash-list-load.pd-t30i > button.btn-blue.btn-large */
+.cards-link-tiles .cards-link-tiles-toggle-wrap {
+  padding-top: 30px;
+  text-align: center;
+}
+
+main .cards-link-tiles .cards-link-tiles-toggle {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  min-width: 135px;
+  margin: 0;
+  border: 0;
+  border-radius: 12px;
+  padding: 16px 25px;
+  background-color: var(--brand-blue);
+  color: var(--light-color);
+  font-family: var(--body-font-family);
+  font-size: 14px;
+  font-weight: var(--font-weight-semibold);
+  line-height: 19px;
+  transition: var(--button-transition);
+}
+
+main .cards-link-tiles .cards-link-tiles-toggle:hover {
+  background-color: var(--brand-blue-hover);
+  box-shadow: var(--button-shadow-hover);
+}
+
+main .cards-link-tiles .cards-link-tiles-toggle:focus {
+  background-color: var(--brand-blue);
+}
+
+main .cards-link-tiles .cards-link-tiles-toggle:focus-visible {
+  outline: 2px solid var(--brand-blue);
+  outline-offset: 2px;
+}
+
+@media (width >= 576px) {
+  .cards-link-tiles .cards-link-tiles-list {
+    grid-template-columns: repeat(2, 1fr);
+    gap: 16px;
+  }
+}
+
+@media (width >= 768px) {
+  .cards-link-tiles .cards-link-tiles-item::after {
+    width: 16px;
+    height: 16px;
+  }
+
+  .cards-link-tiles .cards-link-tiles-link,
+  .cards-link-tiles .cards-link-tiles-link:any-link {
+    font-size: 20px;
+    line-height: 24px;
+  }
+
+  main .cards-link-tiles .cards-link-tiles-toggle {
+    font-size: 16px;
+  }
+}
+
+@media (width >= 992px) {
+  .cards-link-tiles .cards-link-tiles-list {
+    grid-template-columns: repeat(3, 1fr);
+  }
+}

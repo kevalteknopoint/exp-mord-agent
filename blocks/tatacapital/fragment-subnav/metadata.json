@@ -1,0 +1,30 @@
+{
+  "variantName": "fragment-subnav",
+  "baseBlock": "fragment",
+  "canonicalModel": "standalone",
+  "visualCharacteristics": {
+    "purpose": "Sticky product sub-navigation shared by product pages",
+    "layout": [
+      "sticky bar",
+      "horizontal link list",
+      "dropdown menus",
+      "active link tracks scroll position",
+      "CTA button on the right (desktop)"
+    ],
+    "description": "Sticky product tab bar: Overview, Required Documents, Application Process, Rates & Charges, Calculators (dropdown), Related Products (dropdown), \"Get Instant Personal Loan\" CTA. Shared by every personal-loan page.",
+    "stylingNotes": "White sticky bar under the global header; dark grey links, active link underlined blue, blue gradient CTA. Hidden Apply Now / OTP / T&C modals inside it are application widgets, not page content."
+  },
+  "contentPattern": {
+    "structure": "One cell holding a link to a fragment page (e.g. /fragments/personal-loan-subnav). The fragment contains a bulleted list of links (anchor links to page sections; nested lists become dropdowns) and an optional CTA link in a paragraph after the list"
+  },
+  "options": [],
+  "memberVariantIds": [],
+  "usage": [
+    {
+      "url": "https://www.tatacapital.com/personal-loan.html",
+      "section": "s2",
+      "sectionName": "Product sub-navigation"
+    }
+  ],
+  "reuseGuidance": "Use for: sticky product sub-navigation shared by product pages. Block code lives in blocks/tatacapital/fragment-subnav/ and is resolved through BLOCK_FOLDERS in scripts/scripts.js."
+}

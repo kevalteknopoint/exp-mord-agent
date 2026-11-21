@@ -1,0 +1,367 @@
+/* cards-blog — source: .js-fi-slider.financial-insights-slider-dots (slick slider of blog cards) */
+
+/* mobile (source < 768px): full-bleed single card with next-card peek, dots only */
+.cards-blog {
+  position: relative;
+  margin: 0 calc(-1 * var(--content-padding)) 30px;
+  color: var(--text-color);
+}
+
+.cards-blog .cards-blog-viewport {
+  overflow: hidden;
+}
+
+.cards-blog .cards-blog-track {
+  display: flex;
+  margin: 0;
+  padding: 0 30px 0 10px;
+  list-style: none;
+  overflow-x: auto;
+  scroll-padding-inline: 10px 30px;
+  scroll-snap-type: x mandatory;
+  scroll-behavior: smooth;
+  scrollbar-width: none;
+}
+
+.cards-blog .cards-blog-track::-webkit-scrollbar {
+  display: none;
+}
+
+/* slide (source .slick-slide: padding 0 7px) */
+.cards-blog .cards-blog-item {
+  flex: 0 0 100%;
+  box-sizing: border-box;
+  min-width: 0;
+  padding: 0 7px;
+  scroll-snap-align: start;
+}
+
+/* photo (source .fi-thumbnail-img img) */
+.cards-blog .cards-blog-item-image p {
+  margin: 0;
+}
+
+.cards-blog .cards-blog-item-image img {
+  display: block;
+  width: 100%;
+  height: 190px;
+  object-fit: cover;
+  border-radius: 20px;
+}
+
+/* overlapping text card (source .fi-overlay-card) */
+.cards-blog .cards-blog-item-body {
+  position: relative;
+  box-sizing: border-box;
+  min-height: 179px;
+  margin: 0 20px;
+  padding: 25px 15px 56px;
+  border: 1px solid #fff;
+  border-radius: 20px;
+  background: radial-gradient(50.79% 52.48% at 48.36% 50.79%, rgb(255 255 255 / 94%) 0, rgb(255 255 255 / 92%) 100%);
+  box-shadow: var(--panel-shadow);
+  transform: translateY(-35px);
+  transition: 0.3s ease-in-out;
+}
+
+.cards-blog .cards-blog-item-body p {
+  margin: 0;
+}
+
+/* tag (source .fi-insight-tag) */
+.cards-blog .cards-blog-item-body .cards-blog-tag {
+  width: fit-content;
+  margin: 0 0 10px;
+  padding: 4px 10px;
+  border-radius: 5px;
+  background-color: #f4faff;
+  color: #1268b3;
+  font-size: 12px;
+  font-weight: var(--font-weight-semibold);
+  line-height: 16px;
+  text-transform: capitalize;
+}
+
+/* title (source .fi-card-mid > a > .financial-insight-title) */
+.cards-blog .cards-blog-item-body h3 {
+  margin: 0 0 11px;
+  color: var(--text-color);
+  font-size: 15px;
+  font-weight: var(--font-weight-semibold);
+  line-height: 19px;
+  letter-spacing: normal;
+}
+
+.cards-blog .cards-blog-item-body h3 a:any-link {
+  color: inherit;
+  text-decoration: none;
+}
+
+/* date + share row (source .fi-card-bottom) */
+.cards-blog .cards-blog-footer {
+  position: absolute;
+  right: 0;
+  bottom: 20px;
+  left: 0;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  padding: 0 10px 0 15px;
+}
+
+.cards-blog .cards-blog-footer .cards-blog-date {
+  padding-right: 8px;
+  color: #8b8b8b;
+  font-size: 12px;
+  font-weight: var(--font-weight-regular);
+  line-height: 18px;
+}
+
+/* share button (source .btn-white.js-fi-share-btn) */
+.cards-blog .cards-blog-share {
+  flex: 0 0 auto;
+  margin: 0;
+  padding: 10px;
+  border: 1px solid #fff;
+  border-radius: 10px;
+  background: radial-gradient(48.39% 149.81% at 48.36% 50.79%, rgb(255 255 255 / 80%) 0, rgb(255 255 255 / 67%) 100%, rgb(255 255 255 / 86%) 100%);
+  color: #000;
+  font-size: 12px;
+  font-weight: var(--font-weight-bold);
+  line-height: 14px;
+  white-space: nowrap;
+}
+
+.cards-blog .cards-blog-share:hover,
+.cards-blog .cards-blog-share:focus {
+  background-color: transparent;
+}
+
+.cards-blog .cards-blog-share svg {
+  margin-left: 8px;
+  vertical-align: -1px;
+}
+
+/* share menu (source .share-bundle-menu) */
+.cards-blog .cards-blog-share-menu {
+  position: absolute;
+  top: calc(100% + 8px);
+  right: 0;
+  z-index: 2;
+  display: flex;
+  align-items: center;
+  padding: 10px 15px;
+  border: 1px solid #fff;
+  border-radius: 12px;
+  background: radial-gradient(48.39% 149.81% at 48.36% 50.79%, rgb(255 255 255 / 80%) 0, rgb(255 255 255 / 67%) 100%, rgb(255 255 255 / 86%) 100%);
+}
+
+.cards-blog .cards-blog-share-menu[hidden] {
+  display: none;
+}
+
+.cards-blog .cards-blog-social {
+  display: flex;
+  align-items: center;
+  height: 22px;
+  margin: 0 13px 0 0;
+}
+
+.cards-blog .cards-blog-social img {
+  display: block;
+  width: auto;
+  height: 22px;
+}
+
+.cards-blog .cards-blog-copy {
+  gap: 4px;
+  margin: 0;
+  padding: 0;
+  border: 0;
+  border-radius: 0;
+  background: none;
+  color: var(--text-color);
+  font-size: 12px;
+  font-weight: var(--font-weight-semibold);
+  line-height: 14px;
+}
+
+.cards-blog .cards-blog-copy:hover,
+.cards-blog .cards-blog-copy:focus {
+  background-color: transparent;
+}
+
+/* controls: arrows and dots are positioned against the block, like the slick siblings */
+.cards-blog .cards-blog-controls {
+  display: contents;
+}
+
+.cards-blog .cards-blog-controls[hidden] {
+  display: none;
+}
+
+/* arrows (source .slider-arrows .slick-arrow, icomoon chevron 14px #333 at 0.75) */
+.cards-blog .cards-blog-prev,
+.cards-blog .cards-blog-next {
+  position: absolute;
+  top: 100px;
+  z-index: 5;
+  display: none;
+  align-items: center;
+  justify-content: center;
+  width: 50px;
+  height: 50px;
+  margin: 0;
+  padding: 0;
+  border: 0;
+  border-radius: 16px;
+  background: linear-gradient(134.06deg, rgb(255 255 255 / 85%) 0, rgb(255 255 255 / 90%) 99.11%);
+  color: var(--text-color);
+  font-size: 0;
+  transform: translateY(-50%);
+}
+
+.cards-blog .cards-blog-prev {
+  left: -15px;
+}
+
+.cards-blog .cards-blog-next {
+  right: -15px;
+}
+
+.cards-blog .cards-blog-prev:hover,
+.cards-blog .cards-blog-prev:focus,
+.cards-blog .cards-blog-prev:disabled,
+.cards-blog .cards-blog-next:hover,
+.cards-blog .cards-blog-next:focus,
+.cards-blog .cards-blog-next:disabled {
+  background-color: transparent;
+}
+
+.cards-blog .cards-blog-prev::before,
+.cards-blog .cards-blog-next::before {
+  content: '';
+  display: block;
+  width: 7px;
+  height: 7px;
+  border-top: 2px solid currentcolor;
+  border-right: 2px solid currentcolor;
+  opacity: 0.75;
+  transform: translateX(-2px) rotate(45deg);
+}
+
+.cards-blog .cards-blog-prev::before {
+  transform: translateX(2px) rotate(-135deg);
+}
+
+.cards-blog .cards-blog-prev:hover::before,
+.cards-blog .cards-blog-prev:focus-visible::before,
+.cards-blog .cards-blog-next:hover::before,
+.cards-blog .cards-blog-next:focus-visible::before {
+  opacity: 1;
+}
+
+.cards-blog .cards-blog-prev:disabled,
+.cards-blog .cards-blog-next:disabled {
+  cursor: default;
+}
+
+/* dots (source .slider-dots .slick-dots: bottom -25px, pulled up by translateY) */
+.cards-blog .cards-blog-dots {
+  position: absolute;
+  right: 0;
+  bottom: -25px;
+  left: 0;
+  margin: 0;
+  padding: 0;
+  font-size: 15px;
+  line-height: 21.6px;
+  text-align: center;
+  list-style: none;
+  transform: translateY(-25px);
+}
+
+.cards-blog .cards-blog-dots li {
+  display: inline-block;
+  margin: 0 5px;
+}
+
+.cards-blog .cards-blog-dots button {
+  display: block;
+  box-sizing: border-box;
+  width: 9px;
+  height: 9px;
+  margin: 0;
+  padding: 2px;
+  border: 0;
+  border-radius: 50%;
+  background-color: rgb(51 51 51 / 10%);
+  transition: 0.4s;
+}
+
+.cards-blog .cards-blog-dots button:hover,
+.cards-blog .cards-blog-dots button:focus {
+  background-color: rgb(51 51 51 / 10%);
+}
+
+.cards-blog .cards-blog-dots button[aria-current='true'] {
+  background-color: #333;
+}
+
+/* tablet (source 768-991px): two cards, arrows */
+@media (width >= 768px) {
+  .cards-blog {
+    margin: 0 0 30px;
+  }
+
+  .cards-blog .cards-blog-track {
+    padding: 0;
+    scroll-padding-inline: 0;
+  }
+
+  .cards-blog .cards-blog-item {
+    flex-basis: 50%;
+  }
+
+  .cards-blog .cards-blog-prev,
+  .cards-blog .cards-blog-next {
+    display: flex;
+  }
+}
+
+/* desktop (source >= 992px): three cards, larger photo, deeper card overlap */
+@media (width >= 992px) {
+  .cards-blog .cards-blog-item {
+    flex-basis: calc(100% / 3);
+    padding: 0 12px;
+  }
+
+  .cards-blog .cards-blog-item-image img {
+    height: 212px;
+  }
+
+  .cards-blog .cards-blog-item-body {
+    min-height: 178px;
+    margin: 0 25px;
+    padding: 25px 20px 56px 25px;
+    transform: translateY(-60px);
+  }
+
+  .cards-blog .cards-blog-item-body .cards-blog-tag {
+    font-size: 14px;
+    line-height: 18.2px;
+  }
+
+  .cards-blog .cards-blog-item-body h3 {
+    font-size: 16px;
+    line-height: 20.8px;
+  }
+
+  .cards-blog .cards-blog-footer {
+    padding: 0 25px;
+  }
+
+  .cards-blog .cards-blog-dots {
+    transform: translateY(-50px);
+  }
+}

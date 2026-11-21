@@ -1,0 +1,232 @@
+/* carousel-features: feature cards slider (source .instant-personal-slider, slick) */
+
+/* mobile (375): full-bleed, one 311px card + peek of the next, no arrows or dots */
+.carousel-features {
+  --cf-visible: 1;
+  --cf-gap: 14px;
+  --cf-inset: 17px;
+  --cf-peek: 30px;
+
+  position: relative;
+  margin-inline: calc(-1 * var(--content-padding));
+}
+
+.carousel-features .carousel-features-viewport {
+  overflow: hidden;
+}
+
+.carousel-features .carousel-features-track {
+  display: flex;
+  gap: var(--cf-gap);
+  margin: 0;
+  padding: 0 var(--cf-inset);
+  list-style: none;
+  overflow-x: auto;
+  scroll-snap-type: x mandatory;
+  scroll-padding-inline: var(--cf-inset);
+  scroll-behavior: smooth;
+  scrollbar-width: none;
+}
+
+.carousel-features .carousel-features-track::-webkit-scrollbar {
+  display: none;
+}
+
+.carousel-features .carousel-features-item {
+  flex: 0 0 calc((100% - var(--cf-peek) - (var(--cf-gap) * (var(--cf-visible) - 1))) / var(--cf-visible));
+  box-sizing: border-box;
+  min-height: 182px;
+  margin: 0;
+  padding: 24px;
+  border-radius: 24px;
+  background-image:
+    linear-gradient(134.06deg, rgb(255 255 255 / 71%) 0, rgb(255 255 255 / 95%) 99.11%),
+    linear-gradient(134.06deg, rgb(255 255 255 / 30%) 0, rgb(255 255 255 / 67%) 99.11%);
+  box-shadow: var(--panel-shadow);
+  scroll-snap-align: start;
+}
+
+/* round icon badge (source .all-icon; glyph was an icon font, so the authored cell may be empty) */
+.carousel-features .carousel-features-item-image {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  width: 40px;
+  height: 40px;
+  margin: 0 0 19px;
+  border-radius: 50%;
+  background-color: #b287d4;
+  overflow: hidden;
+}
+
+.carousel-features .carousel-features-item-image picture {
+  display: contents;
+}
+
+.carousel-features .carousel-features-item-image img {
+  width: 20px;
+  height: 20px;
+  object-fit: contain;
+}
+
+/* default glyph (source icon-handsome-loan) when no icon image is authored */
+.carousel-features .carousel-features-item-image:not(:has(img))::before {
+  content: '';
+  width: 20px;
+  height: 20px;
+  background: url('icons/feature.svg') center / contain no-repeat;
+}
+
+.carousel-features .carousel-features-item-body h3 {
+  margin: 0 0 12px;
+  font-family: var(--heading-font-family);
+  font-size: 20px;
+  font-weight: var(--font-weight-semibold);
+  line-height: 26px;
+  letter-spacing: normal;
+  color: var(--text-color);
+}
+
+.carousel-features .carousel-features-item-body p {
+  margin: 0;
+  font-size: 13px;
+  line-height: 20px;
+  letter-spacing: 0.26px;
+  color: var(--text-color);
+}
+
+/* controls: arrows sit on the slider's vertical centre, dots below */
+.carousel-features .carousel-features-controls {
+  display: none;
+}
+
+.carousel-features .carousel-features-prev,
+.carousel-features .carousel-features-next {
+  position: absolute;
+  top: calc(50% - 15px);
+  z-index: 1;
+  width: 50px;
+  height: 50px;
+  margin: 0;
+  padding: 0;
+  border: 0;
+  border-radius: 16px;
+  background: linear-gradient(134.06deg, rgb(255 255 255 / 85%) 0, rgb(255 255 255 / 90%) 99.11%);
+  color: var(--text-color);
+  transform: translateY(-50%);
+  cursor: pointer;
+}
+
+.carousel-features .carousel-features-prev {
+  left: -15px;
+}
+
+.carousel-features .carousel-features-next {
+  right: -15px;
+}
+
+.carousel-features .carousel-features-prev::after,
+.carousel-features .carousel-features-next::after {
+  content: '';
+  position: absolute;
+  top: 50%;
+  left: 50%;
+  width: 8px;
+  height: 8px;
+  border-top: 2px solid currentcolor;
+  border-right: 2px solid currentcolor;
+  opacity: 0.75;
+  transform: translate(-70%, -50%) rotate(45deg);
+}
+
+.carousel-features .carousel-features-prev::after {
+  transform: translate(-30%, -50%) rotate(-135deg);
+}
+
+.carousel-features .carousel-features-prev:disabled,
+.carousel-features .carousel-features-next:disabled {
+  cursor: default;
+}
+
+.carousel-features .carousel-features-prev:disabled::after,
+.carousel-features .carousel-features-next:disabled::after {
+  opacity: 0.25;
+}
+
+.carousel-features .carousel-features-dots {
+  display: flex;
+  align-items: flex-start;
+  justify-content: center;
+  box-sizing: border-box;
+  height: 21.6px;
+  margin: 0;
+  padding: 11px 0 0;
+  list-style: none;
+}
+
+.carousel-features .carousel-features-dots li {
+  display: block;
+  margin: 0 5px;
+  padding: 0;
+  line-height: 0;
+}
+
+.carousel-features .carousel-features-dots button {
+  display: block;
+  box-sizing: border-box;
+  width: 9px;
+  height: 9px;
+  margin: 0;
+  padding: 0;
+  border: 0;
+  border-radius: 50%;
+  background-color: rgb(51 51 51 / 10%);
+  cursor: pointer;
+}
+
+.carousel-features .carousel-features-dots button[aria-current='true'] {
+  background-color: var(--text-color);
+}
+
+@media (width >= 600px) {
+  .carousel-features {
+    --cf-visible: 2;
+    --cf-gap: 30px;
+    --cf-inset: 15px;
+    --cf-peek: 0px;
+
+    margin-inline: 0;
+  }
+
+  .carousel-features .carousel-features-controls {
+    display: block;
+    margin-top: 8px;
+  }
+
+  .carousel-features .carousel-features-controls[hidden] {
+    display: none;
+  }
+}
+
+/* desktop (1440): 4 cards of 247.5px with 30px gutters inside a 1110px block */
+@media (width >= 900px) {
+  .carousel-features {
+    --cf-visible: 4;
+  }
+
+  .carousel-features .carousel-features-item {
+    padding: 25px;
+    border-radius: 30px;
+  }
+
+  .carousel-features .carousel-features-item-image {
+    width: 47px;
+    height: 47px;
+    margin-bottom: 12px;
+  }
+
+  .carousel-features .carousel-features-item-body p {
+    font-size: 14px;
+    letter-spacing: 0.28px;
+  }
+}

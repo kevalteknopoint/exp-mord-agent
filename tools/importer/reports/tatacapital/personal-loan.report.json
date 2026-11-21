@@ -1,0 +1,25 @@
+{
+  "status": "success",
+  "url": "https://www.tatacapital.com/personal-loan.html",
+  "path": "tatacapital/personal-loan",
+  "timestamp": "2026-10-30T06:48:23.523Z",
+  "title": "Personal Loan Online – Instant Approval Up to ₹35 Lakh | Tata Capital",
+  "template": "personal-loan",
+  "blocks": [
+    "hero-emi-calculator",
+    "fragment-subnav",
+    "columns-stats",
+    "carousel-features",
+    "columns-steps-video",
+    "cards-link-tiles",
+    "tabs-vertical",
+    "cards-city-slider",
+    "cards-profile",
+    "columns-offer",
+    "columns-cta-strip",
+    "accordion-faq",
+    "carousel-testimonial",
+    "cards-blog",
+    "columns-video-list"
+  ]
+}

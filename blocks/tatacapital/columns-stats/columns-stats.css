@@ -1,0 +1,142 @@
+/* columns-stats: blue gradient stats strip (source .product-loan-box .loans-details-per)
+   wrapper selector (0,2,1) beats global `main > .section > div { margin: auto }` */
+main > .section > .columns-stats-wrapper {
+  margin-top: 20px;
+}
+
+.columns-stats {
+  border-radius: 24px;
+  padding: 25px;
+  background-image: linear-gradient(134.06deg, rgb(18 104 179 / 71%) 0, rgb(16 141 250 / 95%) 99.11%);
+  color: var(--light-color);
+}
+
+.columns-stats .columns-stats-row {
+  display: flex;
+  flex-direction: column;
+}
+
+.columns-stats .columns-stats-item {
+  padding: 20px 0;
+}
+
+.columns-stats .columns-stats-item:first-child {
+  padding-top: 0;
+}
+
+.columns-stats .columns-stats-item:last-child {
+  padding-bottom: 0;
+}
+
+.columns-stats .columns-stats-item + .columns-stats-item {
+  border-top: 1px solid rgb(255 255 255 / 32%);
+}
+
+.columns-stats .columns-stats-item p {
+  margin: 0;
+}
+
+/* source p.text16i */
+.columns-stats .columns-stats-item p.columns-stats-label {
+  margin-bottom: 10px;
+  color: rgb(255 255 255 / 80%);
+  font-size: 13px;
+  font-weight: var(--font-weight-regular);
+  line-height: 18.2px;
+  letter-spacing: 0.26px;
+}
+
+/* source p.heading20 (OpenSans-SemiBold) */
+.columns-stats .columns-stats-item p.columns-stats-value {
+  color: var(--light-color);
+  font-size: 16px;
+  font-weight: var(--font-weight-semibold);
+  line-height: 22px;
+}
+
+.columns-stats .columns-stats-item p.columns-stats-value:has(+ .button-container) {
+  padding-bottom: 10px;
+}
+
+/* source p.btn-links.white-links (inline-block inside a 21.6px line box) */
+.columns-stats .columns-stats-item p.button-container {
+  display: block;
+  padding: 3px 0 2px;
+  font-size: 12px;
+  line-height: 16px;
+}
+
+main .columns-stats a.button:any-link {
+  display: inline-block;
+  color: var(--light-color);
+  font-size: 14px;
+  font-weight: var(--font-weight-regular);
+  line-height: 16px;
+  letter-spacing: 0.24px;
+  text-decoration: underline;
+}
+
+main .columns-stats a.button:hover {
+  color: var(--light-color);
+}
+
+@media (width >= 900px) {
+  /* the strip hangs below the white panel via styles.css (.section.white:has(> .columns-stats-wrapper:last-child)) */
+  main > .section > .columns-stats-wrapper {
+    margin-top: 22px;
+  }
+
+  .columns-stats {
+    border-radius: 20px;
+    padding: 20px 0;
+  }
+
+  .columns-stats .columns-stats-row {
+    flex-direction: row;
+  }
+
+  .columns-stats .columns-stats-item,
+  .columns-stats .columns-stats-item:first-child,
+  .columns-stats .columns-stats-item:last-child {
+    display: flex;
+    flex: 1 1 0;
+    flex-wrap: wrap;
+    align-content: flex-start;
+    align-items: center;
+    min-width: 0;
+    padding: 0 30px;
+  }
+
+  .columns-stats .columns-stats-item + .columns-stats-item {
+    border-top: 0;
+    border-left: 1px solid rgb(224 233 241);
+  }
+
+  .columns-stats .columns-stats-item p.columns-stats-label {
+    flex: 0 0 100%;
+    color: var(--light-color);
+    font-size: 15px;
+    line-height: 21px;
+    letter-spacing: 0.3px;
+  }
+
+  .columns-stats .columns-stats-item p.columns-stats-value {
+    font-size: 20px;
+    line-height: 24px;
+  }
+
+  .columns-stats .columns-stats-item p.columns-stats-value:has(+ .button-container) {
+    padding: 0 12px 0 0;
+  }
+
+  .columns-stats .columns-stats-item p.button-container {
+    padding: 0;
+    font-size: 14px;
+    line-height: 19.6px;
+  }
+
+  main .columns-stats a.button:any-link {
+    line-height: 19.6px;
+    letter-spacing: 0.28px;
+  }
+}

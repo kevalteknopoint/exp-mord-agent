@@ -14,13 +14,27 @@ import {
 } from '../../scripts/aem.js';
 
 /**
+ * Resolves a site path for the current host. The local preview serves pages
+ * under /content/ (e.g. /content/tatacapital/personal-loan), so site paths
+ * such as /tatacapital/nav are looked up there too. AEM author keeps the path.
+ * @param {string} path The site path
+ * @returns {string} The path to fetch
+ */
+export function resolveSitePath(path) {
+  const { hostname, pathname } = window.location;
+  if (hostname.includes('adobeaemcloud')) return path;
+  if (pathname.startsWith('/content/') && !path.startsWith('/content/')) return `/content${path}`;
+  return path;
+}
+
+/**
  * Loads a fragment.
  * @param {string} path The path to the fragment
  * @returns {Promise<HTMLElement>} The root element of the fragment
  */
 export async function loadFragment(path) {
   if (path && path.startsWith('/')) {
-    const resp = await fetch(`${path}.plain.html`);
+    const resp = await fetch(`${resolveSitePath(path)}.plain.html`);
     if (resp.ok) {
       const main = document.createElement('main');
       main.innerHTML = await resp.text();

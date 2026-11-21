@@ -1,0 +1,28 @@
+{
+  "variantName": "columns-cta-strip",
+  "baseBlock": "columns",
+  "canonicalModel": "standalone",
+  "visualCharacteristics": {
+    "purpose": "Single-message call-to-action strip",
+    "layout": [
+      "rounded translucent strip",
+      "message left, button right",
+      "centered max-width ~945px"
+    ],
+    "description": "Rounded strip: WhatsApp icon + \"Avail TATA Capital loans directly from WhatsApp\" left, \"Apply via WhatsApp\" button right",
+    "stylingNotes": "White translucent rounded box with thin border, centered at ~945px wide."
+  },
+  "contentPattern": {
+    "structure": "One row, two cells: icon image + message text | CTA link (button)"
+  },
+  "options": [],
+  "memberVariantIds": [],
+  "usage": [
+    {
+      "url": "https://www.tatacapital.com/personal-loan.html",
+      "section": "s21",
+      "sectionName": "Apply via WhatsApp strip"
+    }
+  ],
+  "reuseGuidance": "Use for: single-message call-to-action strip. Block code lives in blocks/tatacapital/columns-cta-strip/ and is resolved through BLOCK_FOLDERS in scripts/scripts.js."
+}

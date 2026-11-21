@@ -1,0 +1,257 @@
+/*
+ * columns-offer: source .check-loan-wrap ("Get Instant Personal Loans with the Best Deals")
+ * intro cell (heading, text, pre-approved CTA) | media cell (watch-in-hand cut-out)
+ * | details cell (highlights + "Get Personalized Offer" CTA) rendered as the theme card.
+ * Mobile values from the source at 375px, desktop values at 1440px.
+ */
+.columns-offer {
+  color: var(--text-color);
+}
+
+.columns-offer .columns-offer-row {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: space-between;
+}
+
+.columns-offer .columns-offer-col {
+  box-sizing: border-box;
+  width: 100%;
+  min-width: 0;
+}
+
+.columns-offer .columns-offer-col > :first-child {
+  margin-top: 0;
+}
+
+/* intro (source .check-loan-eligibility-box-left) */
+.columns-offer .columns-offer-intro {
+  margin: 0 0 35px;
+  text-align: center;
+}
+
+.columns-offer .columns-offer-intro h2 {
+  max-width: 100%;
+  margin: 0 0 12px;
+  color: var(--heading-color);
+  font-size: var(--heading-font-size-xl);
+  font-weight: var(--font-weight-regular);
+  line-height: 29px;
+  letter-spacing: var(--heading-letter-spacing-xl);
+}
+
+.columns-offer .columns-offer-intro p {
+  margin: 0;
+  color: #636363;
+  font-size: 14px;
+  line-height: 20px;
+  letter-spacing: 0.28px;
+}
+
+.columns-offer .columns-offer-col .button-container {
+  display: block;
+  margin: 0;
+}
+
+/* source a.btn-blue.btn-large.check-pre-approve-btn */
+main .columns-offer .columns-offer-intro a.button:any-link {
+  box-sizing: border-box;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  width: 90%;
+  margin: 20px 5% 0;
+  border: 0;
+  border-radius: var(--button-radius);
+  padding: 16px 25px;
+  background-color: var(--brand-blue);
+  color: var(--button-color);
+  font-family: var(--body-font-family);
+  font-size: 14px;
+  font-weight: var(--font-weight-semibold);
+  line-height: 19px;
+  text-align: center;
+  text-decoration: none;
+  transition: var(--button-transition);
+}
+
+main .columns-offer .columns-offer-intro a.button:hover {
+  background-color: var(--button-background-hover);
+  box-shadow: var(--button-shadow-hover);
+  color: var(--button-color);
+}
+
+/* media (source img.check-loan-img, 225x232 above the card on mobile) */
+.columns-offer .columns-offer-media {
+  position: relative;
+  z-index: 1;
+  display: flex;
+  justify-content: center;
+  padding-top: 11px;
+}
+
+.columns-offer .columns-offer-media picture {
+  display: block;
+}
+
+.columns-offer .columns-offer-media img {
+  display: block;
+  width: auto;
+  height: 232px;
+  max-width: 100%;
+}
+
+/* details (source .card.theme-card + .card-body) */
+.columns-offer .columns-offer-details {
+  position: relative;
+  isolation: isolate;
+  margin-top: -11px;
+  border-radius: var(--panel-radius);
+  padding: 36px 24px 24px;
+  box-shadow: var(--panel-shadow);
+}
+
+/* soft purple glow behind the hand (source .theme-card::before) */
+.columns-offer .columns-offer-details::before {
+  content: '';
+  position: absolute;
+  top: 197px;
+  left: -121px;
+  z-index: -1;
+  width: 210px;
+  height: 210px;
+  background-color: rgb(144 125 223);
+  opacity: 0.5;
+  filter: blur(85px);
+  pointer-events: none;
+}
+
+/* highlights (source ul.dot-list.check-loan-eligibility-points) */
+.columns-offer .columns-offer-details ul {
+  margin: 0 0 20px;
+  padding: 0;
+  list-style: none;
+}
+
+.columns-offer .columns-offer-details li {
+  position: relative;
+  margin: 0 0 13px;
+  padding: 0 0 10px 15px;
+  color: rgb(64 64 64 / 90%);
+  font-size: 13px;
+  line-height: 18px;
+  letter-spacing: 0.26px;
+}
+
+.columns-offer .columns-offer-details li::before {
+  content: '';
+  position: absolute;
+  top: 6px;
+  left: 0;
+  width: 7px;
+  height: 7px;
+  border-radius: 50%;
+  background-color: var(--brand-blue);
+}
+
+/* source a.btn-link.btn-big.check-eligibility-btn (white, blue text) */
+main .columns-offer .columns-offer-details a.button:any-link {
+  box-sizing: border-box;
+  display: block;
+  width: 100%;
+  margin: 0;
+  border: 0;
+  border-radius: var(--button-radius);
+  padding: 15px 25px;
+  background-color: var(--button-secondary-background);
+  color: var(--brand-blue);
+  font-family: var(--body-font-family);
+  font-size: 14px;
+  font-weight: var(--font-weight-semibold);
+  line-height: 19px;
+  text-align: center;
+  text-decoration: none;
+  transition: var(--button-transition);
+}
+
+main .columns-offer .columns-offer-details a.button:hover {
+  background-color: var(--button-secondary-background);
+  box-shadow: var(--button-secondary-shadow-hover);
+  color: var(--button-secondary-color-hover);
+}
+
+@media (width >= 900px) {
+  .columns-offer .columns-offer-row {
+    position: relative;
+    flex-direction: row;
+  }
+
+  .columns-offer .columns-offer-intro {
+    flex: 0 1 468px;
+    width: auto;
+    margin: 0 10px 0 0;
+    text-align: start;
+  }
+
+  .columns-offer .columns-offer-intro h2 {
+    max-width: 336px;
+    margin: 0 0 10px;
+    line-height: var(--heading-line-height-xl);
+  }
+
+  .columns-offer .columns-offer-intro p {
+    margin: 0 0 30px;
+    font-size: 15px;
+    line-height: 21.6px;
+    letter-spacing: 0.3px;
+  }
+
+  main .columns-offer .columns-offer-intro a.button:any-link {
+    display: inline-flex;
+    width: auto;
+    margin: 0;
+    font-size: 16px;
+  }
+
+  /* image overlaps the card's left edge: 330x340, 100px left of the card, 42px down */
+  .columns-offer .columns-offer-media {
+    position: absolute;
+    top: 42px;
+    right: 286px;
+    display: block;
+    width: 330px;
+    padding: 0;
+  }
+
+  .columns-offer .columns-offer-media img {
+    width: 330px;
+    height: 340px;
+  }
+
+  .columns-offer .columns-offer-details {
+    flex: 0 0 516px;
+    width: 516px;
+    min-height: 360px;
+    margin: 0;
+    padding: 60px 40px 138px 220px;
+  }
+
+  .columns-offer .columns-offer-details li {
+    font-size: 14px;
+    line-height: 20px;
+    letter-spacing: 0.28px;
+  }
+
+  main .columns-offer .columns-offer-details a.button:any-link {
+    display: inline-block;
+    width: auto;
+    font-size: 16px;
+  }
+}
+
+@media (width >= 1140px) {
+  .columns-offer .columns-offer-intro {
+    padding-right: 100px;
+  }
+}

@@ -24,7 +24,22 @@
       "table",
       "text",
       "title",
-      "video"
+      "video",
+      "hero-emi-calculator",
+      "fragment-subnav",
+      "columns-stats",
+      "carousel-features",
+      "columns-steps-video",
+      "cards-link-tiles",
+      "tabs-vertical",
+      "cards-city-slider",
+      "cards-profile",
+      "columns-offer",
+      "columns-cta-strip",
+      "accordion-faq",
+      "carousel-testimonial",
+      "cards-blog",
+      "columns-video-list"
     ]
   },
   {
@@ -93,5 +108,83 @@
   {
     "id": "video",
     "components": []
+  },
+  {
+    "id": "accordion-faq",
+    "components": [
+      "accordion-faq-item"
+    ]
+  },
+  {
+    "id": "cards-blog",
+    "components": [
+      "cards-blog-card"
+    ]
+  },
+  {
+    "id": "cards-city-slider",
+    "components": [
+      "cards-city-slider-card"
+    ]
+  },
+  {
+    "id": "cards-link-tiles",
+    "components": [
+      "cards-link-tiles-card"
+    ]
+  },
+  {
+    "id": "cards-profile",
+    "components": [
+      "cards-profile-card"
+    ]
+  },
+  {
+    "id": "carousel-features",
+    "components": [
+      "carousel-features-item"
+    ]
+  },
+  {
+    "id": "carousel-testimonial",
+    "components": [
+      "carousel-testimonial-item"
+    ]
+  },
+  {
+    "id": "columns-cta-strip",
+    "components": [
+      "column"
+    ]
+  },
+  {
+    "id": "columns-offer",
+    "components": [
+      "column"
+    ]
+  },
+  {
+    "id": "columns-stats",
+    "components": [
+      "column"
+    ]
+  },
+  {
+    "id": "columns-steps-video",
+    "components": [
+      "column"
+    ]
+  },
+  {
+    "id": "columns-video-list",
+    "components": [
+      "column"
+    ]
+  },
+  {
+    "id": "tabs-vertical",
+    "components": [
+      "tabs-vertical-item"
+    ]
   }
 ]

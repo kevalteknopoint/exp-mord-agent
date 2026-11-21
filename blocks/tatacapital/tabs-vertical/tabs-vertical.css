@@ -1,0 +1,250 @@
+/*
+ * tabs-vertical: source .who-can-take-loan-tabs .cmp-tabs (find-right-loan-tabs)
+ * Values from source computed styles (migration-work/tabs-vertical-extracted.css).
+ * Mobile: stacked blue text tabs with chevrons, active panel below (no card).
+ * Desktop: white gradient tab column (lime active tab, arrows) beside a gradient panel.
+ */
+.tabs-vertical {
+  color: var(--text-color);
+  font-family: var(--body-font-family);
+  font-size: 15px;
+  line-height: var(--body-line-height);
+}
+
+/* tab list */
+.tabs-vertical .tabs-vertical-list {
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+}
+
+.tabs-vertical .tabs-vertical-tab {
+  position: relative;
+  display: block;
+  max-width: 100%;
+  margin: 0;
+  padding: 7.5px 15px;
+  border: 0;
+  border-bottom: 1px solid transparent;
+  border-radius: 0;
+  background: none;
+  color: var(--brand-blue-text);
+  font-family: var(--heading-font-family);
+  font-size: 16px;
+  font-weight: var(--font-weight-semibold);
+  line-height: 34px;
+  letter-spacing: 0.1px;
+  text-align: left;
+  cursor: pointer;
+  transition: none;
+}
+
+.tabs-vertical .tabs-vertical-tab:hover,
+.tabs-vertical .tabs-vertical-tab:focus {
+  background: none;
+}
+
+.tabs-vertical .tabs-vertical-tab:focus-visible {
+  outline: 2px solid var(--brand-blue);
+  outline-offset: -2px;
+}
+
+.tabs-vertical .tabs-vertical-tab p {
+  margin: 0;
+  font-size: inherit;
+  line-height: inherit;
+}
+
+.tabs-vertical .tabs-vertical-tab[aria-selected='true'] {
+  border-bottom-color: var(--brand-blue-text);
+}
+
+/* source icomoon chevron: 10px, flush right inside the 15px padding */
+.tabs-vertical .tabs-vertical-tab::after {
+  content: '';
+  position: absolute;
+  top: 50%;
+  right: 0;
+  width: 10px;
+  height: 10px;
+  margin-top: -5px;
+  background-color: currentcolor;
+  mask: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 10 10'%3E%3Cpath d='M3 1.5 6.5 5 3 8.5' fill='none' stroke='%23000' stroke-width='1.6' stroke-linecap='round' stroke-linejoin='round'/%3E%3C/svg%3E") center / contain no-repeat;
+}
+
+/* panels */
+.tabs-vertical .tabs-vertical-panels {
+  min-width: 0;
+}
+
+.tabs-vertical .tabs-vertical-panel {
+  display: flex;
+  flex-direction: column;
+}
+
+.tabs-vertical .tabs-vertical-panel[aria-hidden='true'] {
+  display: none;
+}
+
+.tabs-vertical .tabs-vertical-panel-content {
+  min-width: 0;
+}
+
+.tabs-vertical .tabs-vertical-panel-content h3 {
+  margin: 0;
+  color: var(--text-color);
+  font-size: 16px;
+  font-weight: var(--font-weight-semibold);
+  line-height: 20.8px;
+  letter-spacing: normal;
+}
+
+.tabs-vertical .tabs-vertical-panel-content p {
+  margin: 0;
+  font-size: var(--body-font-size-m);
+  line-height: var(--body-line-height);
+}
+
+.tabs-vertical .tabs-vertical-panel-content .button-container {
+  display: block;
+  margin: 0;
+}
+
+main .tabs-vertical a.button:any-link {
+  box-sizing: border-box;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  border: 0;
+  border-radius: var(--button-radius);
+  min-width: 135px;
+  padding: 16px 25px;
+  background-color: var(--button-background);
+  color: var(--button-color);
+  font-family: var(--body-font-family);
+  font-size: var(--button-font-size);
+  font-weight: var(--font-weight-semibold);
+  line-height: 19px;
+  letter-spacing: normal;
+  text-align: center;
+  text-decoration: none;
+  transition: var(--button-transition);
+}
+
+main .tabs-vertical a.button:hover {
+  background-color: var(--button-background-hover);
+  box-shadow: var(--button-shadow-hover);
+  color: var(--button-color);
+}
+
+.tabs-vertical .tabs-vertical-panel-media img {
+  display: block;
+  max-width: 100%;
+  height: auto;
+}
+
+@media (width >= 900px) {
+  .tabs-vertical {
+    display: flex;
+    align-items: stretch;
+  }
+
+  .tabs-vertical .tabs-vertical-list {
+    position: relative;
+    z-index: 2;
+    flex: 0 0 359px;
+    align-items: stretch;
+    border-radius: 30px;
+    background-image: radial-gradient(50.79% 52.48% at 48.36% 50.79%, rgb(255 255 255 / 70%) 0, rgb(255 255 255 / 80%) 100%);
+  }
+
+  /* tabs share the column height, which stretches to the panel (source tablist) */
+  .tabs-vertical .tabs-vertical-tab {
+    flex: 1 1 auto;
+    padding: 26px 20px;
+    border-bottom-color: #e0e9f1;
+    color: #bdc9d3;
+    line-height: 20px;
+  }
+
+  .tabs-vertical .tabs-vertical-tab:first-child {
+    padding-top: 29px;
+    border-top-left-radius: 30px;
+  }
+
+  .tabs-vertical .tabs-vertical-tab:last-child {
+    padding-bottom: 29px;
+    border-bottom: 0;
+    border-radius: 0 0 30px 30px;
+  }
+
+  .tabs-vertical .tabs-vertical-tab[aria-selected='true'],
+  .tabs-vertical .tabs-vertical-tab[aria-selected='true']:hover,
+  .tabs-vertical .tabs-vertical-tab[aria-selected='true']:focus {
+    border-bottom-color: #dedc00;
+    background-color: #dedc00;
+    color: var(--text-color);
+  }
+
+  /* source icomoon arrow: 14px, right 17px; inactive tabs rotate it to point up-right */
+  .tabs-vertical .tabs-vertical-tab::after {
+    right: 17px;
+    width: 14px;
+    transform: rotate(-45deg);
+    mask-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 14 10'%3E%3Cpath d='M1 5h11.5M8.5 1l4 4-4 4' fill='none' stroke='%23000' stroke-width='1.5' stroke-linecap='round' stroke-linejoin='round'/%3E%3C/svg%3E");
+  }
+
+  .tabs-vertical .tabs-vertical-tab[aria-selected='true']::after {
+    transform: none;
+  }
+
+  .tabs-vertical .tabs-vertical-panels {
+    position: relative;
+    left: -24px;
+    flex: 1 1 auto;
+    padding-left: 24px;
+    border-radius: 0 40px 40px 0;
+    background-image: radial-gradient(50.79% 52.48% at 48.36% 50.79%, rgb(255 255 255 / 40%) 0, rgb(255 255 255 / 72%) 100%);
+  }
+
+  .tabs-vertical .tabs-vertical-panel {
+    flex-direction: row;
+    align-items: flex-start;
+    padding: 30px 50px 30px 30px;
+  }
+
+  .tabs-vertical .tabs-vertical-panel-content {
+    flex: 1 1 auto;
+  }
+
+  .tabs-vertical .tabs-vertical-panel-content h3 {
+    margin-bottom: 20px;
+    font-size: 20px;
+    line-height: 24px;
+  }
+
+  .tabs-vertical .tabs-vertical-panel-content p {
+    margin-bottom: 20px;
+    font-size: 15px;
+    line-height: 22px;
+    letter-spacing: 0.3px;
+  }
+
+  .tabs-vertical .tabs-vertical-panel-content .button-container {
+    margin: 0;
+  }
+
+  main .tabs-vertical a.button:any-link {
+    font-size: 16px;
+  }
+
+  .tabs-vertical .tabs-vertical-panel-media {
+    flex: 0 0 300px;
+    margin: 0 10px 0 32px;
+  }
+
+  .tabs-vertical .tabs-vertical-panel-media img {
+    width: 100%;
+    border-radius: 30px;
+  }
+}

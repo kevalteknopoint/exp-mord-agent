@@ -19,5 +19,8 @@
   },
   {
     "...": "../blocks/*/_*.json#/models"
+  },
+  {
+    "...": "../blocks/tatacapital/*/_*.json#/models"
   }
 ]

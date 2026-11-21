@@ -1,0 +1,29 @@
+{
+  "variantName": "tabs-vertical",
+  "baseBlock": "tabs",
+  "canonicalModel": "collection",
+  "visualCharacteristics": {
+    "purpose": "Vertical tabs describing product types",
+    "layout": [
+      "tab labels stacked on the left (desktop)",
+      "active tab highlighted with arrow",
+      "panel with text and image side by side",
+      "keyboard navigation"
+    ],
+    "description": "Vertical tabs: 5 labels on the left (Hybrid Term Loan, Wedding, Medical, Travel, Home Renovation; active tab yellow #e1e000 with arrow); each panel has H3, two paragraphs, \"Know More\" CTA and a rounded photo",
+    "stylingNotes": "Tab list column on white, active tab yellow; panel white rounded with image right."
+  },
+  "contentPattern": {
+    "structure": "One row per tab: label cell, content cell (H3, paragraphs, CTA link, image)"
+  },
+  "options": [],
+  "memberVariantIds": [],
+  "usage": [
+    {
+      "url": "https://www.tatacapital.com/personal-loan.html",
+      "section": "s17",
+      "sectionName": "Different types of personal loans"
+    }
+  ],
+  "reuseGuidance": "Use for: vertical tabs describing product types. Block code lives in blocks/tatacapital/tabs-vertical/ and is resolved through BLOCK_FOLDERS in scripts/scripts.js."
+}

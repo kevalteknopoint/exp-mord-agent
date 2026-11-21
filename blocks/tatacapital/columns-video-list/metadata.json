@@ -1,0 +1,28 @@
+{
+  "variantName": "columns-video-list",
+  "baseBlock": "columns",
+  "canonicalModel": "standalone",
+  "visualCharacteristics": {
+    "purpose": "Featured video with a playlist of related videos",
+    "layout": [
+      "two white panels side by side",
+      "play buttons open a YouTube modal",
+      "featured video has a Share menu (WhatsApp, Facebook, X, Copy)"
+    ],
+    "description": "Left featured video card (poster with play, #smartsaving tag, title \"Know more about Personal Loans\", description, 0:50, Share; YouTube by4oFX4hhqI) beside a right playlist of 3 videos (thumbnail, title, duration; YouTube Dcq1Vs1rTM4, chcMOLj0iYE, haqHotxgNtM)",
+    "stylingNotes": "Two white rounded panels side by side."
+  },
+  "contentPattern": {
+    "structure": "One row, two cells. Left (featured): poster image, tag paragraph, H3 title, description, duration paragraph (e.g. \"0:50\"), YouTube link. Right (playlist): for each video an image, title paragraph, duration paragraph and YouTube link (each image starts a new entry; a bulleted list also works)"
+  },
+  "options": [],
+  "memberVariantIds": [],
+  "usage": [
+    {
+      "url": "https://www.tatacapital.com/personal-loan.html",
+      "section": "s25",
+      "sectionName": "Watch and learn videos"
+    }
+  ],
+  "reuseGuidance": "Use for: featured video with a playlist of related videos. Block code lives in blocks/tatacapital/columns-video-list/ and is resolved through BLOCK_FOLDERS in scripts/scripts.js."
+}

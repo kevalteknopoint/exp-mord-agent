@@ -1,0 +1,28 @@
+{
+  "variantName": "columns-offer",
+  "baseBlock": "columns",
+  "canonicalModel": "standalone",
+  "visualCharacteristics": {
+    "purpose": "Promotional offer banner with two CTAs",
+    "layout": [
+      "three columns on desktop",
+      "center cut-out image",
+      "stacks on mobile"
+    ],
+    "description": "Three-part banner: left heading \"Get Instant Personal Loans with the Best Deals\", text and \"Check If You're Pre-approved\" CTA; center hand-with-stopwatch image; right list (Starting at 10.99% interest rate, Processing Fee up to 5% + GST) and \"Get Personalized Offer\" CTA",
+    "stylingNotes": "On the light page background with a soft yellow glow; the image is a cut-out product shot, not a background photo."
+  },
+  "contentPattern": {
+    "structure": "One row, three cells: intro (H2, paragraph, CTA link) | product image | highlights list + CTA link"
+  },
+  "options": [],
+  "memberVariantIds": [],
+  "usage": [
+    {
+      "url": "https://www.tatacapital.com/personal-loan.html",
+      "section": "s20",
+      "sectionName": "Best deals offer banner"
+    }
+  ],
+  "reuseGuidance": "Use for: promotional offer banner with two ctas. Block code lives in blocks/tatacapital/columns-offer/ and is resolved through BLOCK_FOLDERS in scripts/scripts.js."
+}

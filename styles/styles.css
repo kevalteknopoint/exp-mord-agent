@@ -10,77 +10,30 @@
  * governing permissions and limitations under the License.
  */
 
-:root {
-  /* colors */
-  --background-color: white;
-  --light-color: #f8f8f8;
-  --dark-color: #505050;
-  --text-color: #131313;
-  --link-color: #3b63fb;
-  --link-hover-color: #1d3ecf;
-  --overlay-background-color:lightgrey;
+@import url('brand.css');
 
-  /* fonts */
-  --body-font-family: roboto, roboto-fallback, sans-serif;
-  --heading-font-family: roboto-condensed, roboto-condensed-fallback, sans-serif;
-
-  /* body sizes */
-  --body-font-size-m: 22px;
-  --body-font-size-s: 19px;
-  --body-font-size-xs: 17px;
-
-  /* heading sizes */
-  --heading-font-size-xxl: 55px;
-  --heading-font-size-xl: 44px;
-  --heading-font-size-l: 34px;
-  --heading-font-size-m: 27px;
-  --heading-font-size-s: 24px;
-  --heading-font-size-xs: 22px;
-
-  /* nav heights */
-  --nav-height: 64px;
-  --breadcrumbs-height: 34px;
-  --header-height: var(--nav-height);
-}
-
-/* fallback fonts */
+/* fallback font (metrics close to Open Sans) */
 @font-face {
-  font-family: roboto-condensed-fallback;
-  size-adjust: 88.82%;
+  font-family: open-sans-fallback;
+  size-adjust: 105.5%;
+  ascent-override: 101%;
+  descent-override: 27%;
+  line-gap-override: 0%;
   src: local('Arial');
-}
-
-@font-face {
-  font-family: roboto-fallback;
-  size-adjust: 99.529%;
-  src: local('Arial');
-}
-
-@media (width >= 900px) {
-  :root {
-    /* body sizes */
-    --body-font-size-m: 18px;
-    --body-font-size-s: 16px;
-    --body-font-size-xs: 14px;
-
-    /* heading sizes */
-    --heading-font-size-xxl: 45px;
-    --heading-font-size-xl: 36px;
-    --heading-font-size-l: 28px;
-    --heading-font-size-m: 22px;
-    --heading-font-size-s: 20px;
-    --heading-font-size-xs: 18px;
-  }
 }
 
 body {
   display: none;
   margin: 0;
   background-color: var(--background-color);
+  background-image: var(--page-background-image);
+  background-position: 50% 0;
+  background-repeat: repeat-y;
+  background-size: 100%;
   color: var(--text-color);
   font-family: var(--body-font-family);
-  font-size: var(--body-font-size-m);
-  line-height: 1.6;
+  font-size: 15px;
+  line-height: var(--body-line-height);
 }
 
 body.appear {
@@ -107,23 +60,59 @@ footer .footer[data-block-status="loaded"] {
   }
 }
 
+/* typography (source .main-heading / .heading36, .heading20, .tc-rte) */
 h1,
 h2,
 h3,
 h4,
 h5,
 h6 {
-  margin-top: 0.8em;
-  margin-bottom: 0.25em;
+  margin-top: 0;
+  margin-bottom: var(--heading-margin-bottom);
+  color: var(--heading-color);
   font-family: var(--heading-font-family);
-  font-weight: 600;
-  line-height: 1.25;
+  font-weight: var(--font-weight-regular);
   scroll-margin: 40px;
 }
 
-h1 { font-size: var(--heading-font-size-xxl); }
-h2 { font-size: var(--heading-font-size-xl); }
-h3 { font-size: var(--heading-font-size-l); }
+h1 {
+  font-size: var(--heading-font-size-xxl);
+  font-weight: var(--font-weight-light);
+  line-height: var(--heading-line-height-xxl);
+  letter-spacing: var(--heading-letter-spacing-xxl);
+}
+
+h2 {
+  font-size: var(--heading-font-size-xl);
+  line-height: var(--heading-line-height-xl);
+  letter-spacing: var(--heading-letter-spacing-xl);
+}
+
+/* source headings bold their second half: "Why Choose Tata Capital <span>for a Personal Loan?</span>" */
+h1 strong,
+h2 strong,
+h1 b,
+h2 b {
+  font-weight: var(--font-weight-bold);
+}
+
+h3 {
+  margin-bottom: 0;
+  color: var(--subheading-color);
+  font-size: var(--heading-font-size-l);
+  font-weight: var(--font-weight-semibold);
+  line-height: var(--heading-line-height-l);
+  letter-spacing: 0.1px;
+}
+
+h4,
+h5,
+h6 {
+  color: var(--subheading-color);
+  font-weight: var(--font-weight-semibold);
+  line-height: 1.3;
+}
+
 h4 { font-size: var(--heading-font-size-m); }
 h5 { font-size: var(--heading-font-size-s); }
 h6 { font-size: var(--heading-font-size-xs); }
@@ -134,8 +123,87 @@ ol,
 ul,
 pre,
 blockquote {
-  margin-top: 0.8em;
-  margin-bottom: 0.25em;
+  margin-top: 0;
+  margin-bottom: var(--paragraph-margin-bottom);
+}
+
+main p {
+  font-size: var(--body-font-size-m);
+  line-height: var(--body-line-height);
+}
+
+main em,
+main i {
+  font-style: italic;
+  letter-spacing: 0.02em;
+}
+
+main strong,
+main b {
+  font-weight: var(--font-weight-bold);
+}
+
+/* sub-heading that is entirely bold (source h3.heading20 > span OpenSans-SemiBold, e.g. "For Salaried Individuals") */
+main .default-content-wrapper h3:has(> strong:only-child) {
+  margin-bottom: 12px;
+  font-size: 16px;
+  font-weight: var(--font-weight-light);
+  line-height: 22.4px;
+  letter-spacing: normal;
+}
+
+main .default-content-wrapper h3:has(> strong:only-child) > strong {
+  font-weight: var(--font-weight-semibold);
+}
+
+@media (width >= 900px) {
+  main .default-content-wrapper h3:has(> strong:only-child) {
+    margin-bottom: 30px;
+    font-size: 20px;
+    line-height: 24px;
+  }
+}
+
+/* default-content lists: source ul.list-circle-info (5px grey dot bullets) */
+main .default-content-wrapper ul {
+  margin-bottom: var(--paragraph-margin-bottom);
+  padding: 0 0 0 8px;
+  list-style: none;
+}
+
+main .default-content-wrapper ol {
+  padding-left: 22px;
+}
+
+main .default-content-wrapper li {
+  position: relative;
+  margin-bottom: 10px;
+  font-size: var(--body-font-size-m);
+  line-height: var(--list-line-height);
+}
+
+main .default-content-wrapper ul > li {
+  padding-left: 13px;
+}
+
+main .default-content-wrapper ul > li::before {
+  content: '';
+  position: absolute;
+  top: calc(var(--list-line-height) / 2 - 3px);
+  left: 0;
+  width: 5px;
+  height: 5px;
+  border-radius: 50%;
+  background-color: var(--bullet-color);
+}
+
+main .default-content-wrapper li > p {
+  margin: 0;
+}
+
+main .default-content-wrapper > :last-child,
+main .default-content-wrapper li:last-child {
+  margin-bottom: 0;
 }
 
 code,
@@ -151,10 +219,6 @@ pre {
   white-space: pre;
 }
 
-main > div {
-  margin: 40px 16px;
-}
-
 input,
 textarea,
 select,
@@ -162,7 +226,7 @@ button {
   font: inherit;
 }
 
-/* links */
+/* links (source: brand blue, no underline, no hover change, 2px focus outline) */
 a:any-link {
   color: var(--link-color);
   text-decoration: none;
@@ -171,52 +235,120 @@ a:any-link {
 
 a:hover {
   color: var(--link-hover-color);
-  text-decoration: underline;
 }
 
-/* buttons */
-a.button:any-link,
+main a:focus-visible {
+  outline: 2px solid var(--link-color);
+  outline-offset: 2px;
+}
+
+/* buttons: EDS reset, then the Tata Capital .btn-blue look for authored buttons */
+main .button-container {
+  display: inline;
+}
+
+main a.button:any-link {
+  margin: 0;
+  border: none;
+  border-radius: 0;
+  padding: 0;
+  background: none;
+  color: var(--link-color);
+  font-size: inherit;
+  font-weight: inherit;
+  text-decoration: underline;
+  white-space: normal;
+}
+
+main a.button:focus-visible {
+  outline: 2px solid var(--brand-blue);
+  outline-offset: 2px;
+}
+
+/* default / primary (bold link): source a.btn-blue.btn-big */
+main .default-content-wrapper .button-container {
+  display: block;
+}
+
+main .default-content-wrapper a.button:any-link,
+main a.button.primary:any-link,
+main a.button.secondary:any-link {
+  box-sizing: border-box;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  max-width: 100%;
+  border: 0;
+  border-radius: var(--button-radius);
+  padding: var(--button-padding);
+  background-color: var(--button-background);
+  color: var(--button-color);
+  font-family: var(--body-font-family);
+  font-size: var(--button-font-size);
+  font-weight: var(--font-weight-semibold);
+  line-height: var(--button-line-height);
+  text-align: center;
+  text-decoration: none;
+  cursor: pointer;
+  transition: var(--button-transition);
+}
+
+main .default-content-wrapper a.button:hover,
+main a.button.primary:hover {
+  background-color: var(--button-background-hover);
+  box-shadow: var(--button-shadow-hover);
+  color: var(--button-color);
+}
+
+/* secondary (italic link): source a.btn-link (white button, blue text) */
+main a.button.secondary:any-link {
+  background-color: var(--button-secondary-background);
+  color: var(--button-secondary-color);
+}
+
+main a.button.secondary:hover {
+  background-color: var(--button-secondary-background);
+  box-shadow: var(--button-secondary-shadow-hover);
+  color: var(--button-secondary-color-hover);
+}
+
+/* generic buttons (header/footer reset their own) */
 button {
   box-sizing: border-box;
   display: inline-block;
   max-width: 100%;
   margin: 12px 0;
-  border: 2px solid transparent;
-  border-radius: 2.4em;
-  padding: 0.5em 1.2em;
+  border: 0;
+  border-radius: var(--button-radius);
+  padding: var(--button-padding);
   font-family: var(--body-font-family);
+  font-size: var(--button-font-size);
   font-style: normal;
-  font-weight: 500;
-  line-height: 1.25;
+  font-weight: var(--font-weight-semibold);
+  line-height: var(--button-line-height);
   text-align: center;
   text-decoration: none;
-  background-color: var(--link-color);
-  color: var(--background-color);
+  background-color: var(--button-background);
+  color: var(--button-color);
   cursor: pointer;
-  overflow: hidden;
-  text-overflow: ellipsis;
-  white-space: nowrap;
+  transition: var(--button-transition);
 }
 
-a.button:hover,
-a.button:focus,
 button:hover,
 button:focus {
-  background-color: var(--link-hover-color);
+  background-color: var(--button-background-hover);
   cursor: pointer;
 }
 
 button:disabled,
 button:disabled:hover {
-  background-color: var(--light-color);
+  background-color: #bbb;
   cursor: unset;
 }
 
-a.button.secondary,
 button.secondary {
-  background-color: unset;
-  border: 2px solid currentcolor;
-  color: var(--text-color);
+  background-color: var(--button-secondary-background);
+  color: var(--button-secondary-color);
 }
 
 main img {
@@ -236,31 +368,170 @@ main img {
   width: 100%;
 }
 
-/* sections */
+/* sections (source .container: max-width 1140px, 15px gutters; .space-tb40 vertical rhythm) */
 main > .section {
-  margin: 40px 0;
+  margin: 0;
+  padding: var(--section-padding) 0;
 }
 
 main > .section > div {
-  max-width: 1200px;
+  box-sizing: border-box;
+  max-width: var(--content-max-width);
   margin: auto;
-  padding: 0 24px;
+  padding: 0 var(--content-padding);
 }
 
 main > .section:first-of-type {
-  margin-top: 0;
+  padding-top: 0;
+}
+
+/* section metadata: white — content in a white rounded panel (source .bg-div.personal-cards) */
+main > .section.white {
+  position: relative;
+  z-index: 0;
+  box-sizing: border-box;
+  max-width: calc(var(--content-max-width) - 2 * var(--content-padding));
+  margin: 0 var(--content-padding);
+  padding: calc(var(--section-padding) + 24px) 24px;
+}
+
+main > .section.white::before {
+  content: '';
+  position: absolute;
+  inset: var(--section-padding) 0;
+  z-index: -1;
+  border-radius: var(--panel-radius);
+  background: var(--panel-background);
+  box-shadow: var(--panel-shadow);
+}
+
+main > .section.white > div {
+  max-width: none;
+  padding: 0;
 }
 
 @media (width >= 900px) {
-  main > .section > div {
-    padding: 0 32px;
+  main > .section.white {
+    padding: calc(var(--section-padding) + 25px) 40px;
   }
 }
 
-/* section metadata */
+@media (width >= 1140px) {
+  main > .section.white {
+    margin: 0 auto;
+  }
+}
+
+/* white panel ending in the columns-stats strip: the strip hangs below the panel
+   (source .loans-details-per: 47px desktop / 154px mobile below .bg-div, then the normal rhythm) */
+main > .section.white:has(> .columns-stats-wrapper:last-child) {
+  --panel-hang: 154px;
+
+  padding-bottom: var(--section-padding);
+}
+
+main > .section.white:has(> .columns-stats-wrapper:last-child)::before {
+  bottom: calc(var(--section-padding) + var(--panel-hang));
+}
+
+@media (width >= 900px) {
+  main > .section.white:has(> .columns-stats-wrapper:last-child) {
+    --panel-hang: 47px;
+  }
+}
+
+/* section metadata: centered — centered headings/text (source h2.text-center.heading36) */
+main > .section.centered .default-content-wrapper,
+main > .section.columns-video-list-container > .default-content-wrapper:first-child {
+  text-align: center;
+}
+
+main > .section.centered .default-content-wrapper h2,
+main > .section.columns-video-list-container > .default-content-wrapper h2 {
+  max-width: 832px;
+  margin-inline: auto;
+}
+
+/* source .city-cards .container is narrower: the heading wraps at 723px */
+@media (width >= 900px) {
+  main > .section.cards-city-slider-container .default-content-wrapper h2 {
+    max-width: 723px;
+  }
+}
+
+/* heading -> block gap (source: 25px desktop / 34px mobile; testimonials 50/30, blogs 48) */
+main > .section.centered > .default-content-wrapper + div,
+main > .section.columns-video-list-container > .default-content-wrapper + div {
+  margin-top: var(--heading-block-gap);
+}
+
+main > .section.centered > .default-content-wrapper + .carousel-testimonial-wrapper {
+  margin-top: 30px;
+}
+
+/* tabs-vertical's first row carries 8px of its own top padding on mobile (source gap 34px) */
+main > .section.centered > .default-content-wrapper + .tabs-vertical-wrapper {
+  margin-top: calc(var(--heading-block-gap) - 8px);
+}
+
+main > .section.centered > .default-content-wrapper + .cards-blog-wrapper {
+  margin-top: var(--heading-block-gap);
+}
+
+@media (width >= 900px) {
+  main > .section.centered > .default-content-wrapper + .tabs-vertical-wrapper {
+    margin-top: var(--heading-block-gap);
+  }
+
+  main > .section.centered > .default-content-wrapper + .carousel-testimonial-wrapper {
+    margin-top: 50px;
+  }
+
+  /* source slick dots hang into the section padding: dots -> next panel is 51px, not 80px */
+  main > .section.carousel-features-container {
+    padding-bottom: calc(var(--section-padding) - 30px);
+  }
+
+  main > .section.centered > .default-content-wrapper + .cards-blog-wrapper {
+    margin-top: 48px;
+  }
+}
+
+/* default content under the hero (source .rte disclaimer: centred 14px text, 15px below the banner) */
+main > .section.hero-emi-calculator-container > .hero-emi-calculator-wrapper + .default-content-wrapper {
+  margin-top: 15px;
+  text-align: center;
+}
+
+main > .section.hero-emi-calculator-container > .default-content-wrapper p {
+  font-size: 14px;
+  line-height: 20px;
+  letter-spacing: 0.28px;
+}
+
+@media (width >= 900px) {
+  main > .section.hero-emi-calculator-container > .default-content-wrapper p {
+    line-height: 19.6px;
+  }
+}
+
+/* CTA after a block (e.g. "Read All" under the testimonials): source a.btn-blue.btn-large */
+main > .section.centered > div + .default-content-wrapper:last-child {
+  margin-top: 30px;
+}
+
+main > .section.centered > div + .default-content-wrapper:last-child a.button:any-link {
+  min-width: 135px;
+  padding: 16px 25px;
+  line-height: 19px;
+}
+
+/* a section holding only a CTA button sits between panels without extra rhythm (source .white-blue-button) */
+main > .section.centered:has(> .default-content-wrapper:only-child > .button-container:only-child) {
+  padding: 0;
+}
+
 main .section.light,
 main .section.highlight {
   background-color: var(--light-color);
-  margin: 0;
-  padding: 40px 0;
 }

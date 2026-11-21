@@ -1,0 +1,29 @@
+{
+  "variantName": "carousel-features",
+  "baseBlock": "carousel",
+  "canonicalModel": "collection",
+  "visualCharacteristics": {
+    "purpose": "Feature and benefit cards in a slider",
+    "layout": [
+      "multi-item slider (4 visible desktop, 2 tablet, 1.2 mobile)",
+      "round icon",
+      "prev/next arrows",
+      "dot pagination"
+    ],
+    "description": "Slider of 7 feature cards (purple round icon, H3 title, description), prev/next arrows and dot pagination, 4 visible",
+    "stylingNotes": "White rounded tiles on the page background; headline centered."
+  },
+  "contentPattern": {
+    "structure": "One row per feature card: icon image cell, text cell (H3 title + description paragraph)"
+  },
+  "options": [],
+  "memberVariantIds": [],
+  "usage": [
+    {
+      "url": "https://www.tatacapital.com/personal-loan.html",
+      "section": "s5",
+      "sectionName": "Features and benefits carousel"
+    }
+  ],
+  "reuseGuidance": "Use for: feature and benefit cards in a slider. Block code lives in blocks/tatacapital/carousel-features/ and is resolved through BLOCK_FOLDERS in scripts/scripts.js."
+}

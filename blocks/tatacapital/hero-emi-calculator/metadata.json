@@ -1,0 +1,30 @@
+{
+  "variantName": "hero-emi-calculator",
+  "baseBlock": "hero",
+  "canonicalModel": "standalone",
+  "visualCharacteristics": {
+    "purpose": "Product hero with headline and highlights beside an interactive EMI calculator",
+    "layout": [
+      "two-column on desktop",
+      "gradient rounded card",
+      "calculator widget with range sliders",
+      "tenure Yr/Mo toggle",
+      "live monthly EMI"
+    ],
+    "description": "Blue gradient rounded hero: H1 \"Personal Loan\", 3 bullet highlights, 4.8/5 rating link to testimonials; right: Personal Loan EMI Calculator widget (loan amount, tenure Yr/Mo, interest rate, monthly EMI) and \"Apply for Personal Loan\" CTA",
+    "stylingNotes": "Hero card is a blue gradient (#5ab0ff to #1f6fc1) with a decorative yellow/blue swoosh graphic; the section sits on the page background. Breadcrumb (Home > Personal Loan) above it is page chrome and is left out."
+  },
+  "contentPattern": {
+    "structure": "Three rows: optional decorative/background image; content (H1, bullet list of highlights, rating link); calculator cell (heading, optional range lines like \"Loan Amount: 40000 - 3500000, 500000\", \"Tenure: 1 - 6, 3\", \"Interest Rate: 10.99 - 35, 12\", and the Apply CTA link). The calculator inputs and EMI result are built by the block"
+  },
+  "options": [],
+  "memberVariantIds": [],
+  "usage": [
+    {
+      "url": "https://www.tatacapital.com/personal-loan.html",
+      "section": "s1",
+      "sectionName": "Hero with EMI calculator"
+    }
+  ],
+  "reuseGuidance": "Use for: product hero with headline and highlights beside an interactive emi calculator. Block code lives in blocks/tatacapital/hero-emi-calculator/ and is resolved through BLOCK_FOLDERS in scripts/scripts.js."
+}

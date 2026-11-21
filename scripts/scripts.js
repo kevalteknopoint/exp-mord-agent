@@ -13,6 +13,35 @@ import {
   loadCSS,
 } from './aem.js';
 
+// blocks that live in a site sub-folder: blocks/<folder>/<name>/ instead of blocks/<name>/
+// (every new Tata Capital block must be listed here, and in the section filter
+// in models/_section.json)
+const BLOCK_FOLDERS = {
+  tatacapital: [
+    'hero-emi-calculator',
+    'fragment-subnav',
+    'columns-stats',
+    'carousel-features',
+    'columns-steps-video',
+    'cards-link-tiles',
+    'tabs-vertical',
+    'cards-city-slider',
+    'cards-profile',
+    'columns-offer',
+    'columns-cta-strip',
+    'accordion-faq',
+    'carousel-testimonial',
+    'cards-blog',
+    'columns-video-list',
+    'header',
+    'footer',
+  ],
+};
+window.hlx = window.hlx || {};
+window.hlx.blockFolders = Object.fromEntries(
+  Object.entries(BLOCK_FOLDERS).flatMap(([folder, names]) => names.map((name) => [name, folder])),
+);
+
 /**
  * Moves all the attributes from a given elmenet to another given element.
  * @param {Element} from the element to copy attributes from

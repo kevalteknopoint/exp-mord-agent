@@ -1,0 +1,374 @@
+/*
+ * fragment-subnav: product sub-navigation bar
+ * Values from the source .sub-nav (.overviews-tab-box, .overviews-link, .overview-sub-menu,
+ * .mob-overviews-tab, .mob-overviews-accodian, .apply-over-btn) computed styles.
+ * Mobile is the base; desktop (>= 900px) follows.
+ */
+
+/* the bar is full-bleed white; the inner nav carries the source container width */
+main > .section > .fragment-subnav-wrapper {
+  max-width: 100%;
+  padding: 0;
+}
+
+.fragment-subnav {
+  /* offset at which the bar pins (the EDS header is not fixed, so the viewport top) */
+  --fragment-subnav-top: 0px;
+
+  position: relative;
+  z-index: 8;
+  min-height: 47px;
+  color: var(--text-color);
+  font-family: var(--body-font-family);
+}
+
+.fragment-subnav .fragment-subnav-bar {
+  background-color: var(--light-color);
+  box-shadow: rgb(0 0 0 / 6%) 0 13px 18px 0;
+}
+
+.fragment-subnav.is-stuck .fragment-subnav-bar {
+  position: fixed;
+  top: var(--fragment-subnav-top);
+  left: 0;
+  right: 0;
+}
+
+.fragment-subnav .fragment-subnav-nav {
+  position: relative;
+  box-sizing: border-box;
+  padding: 0 15px;
+}
+
+/* ---------- mobile toggle (source .mob-overviews-tab a) ---------- */
+.fragment-subnav .fragment-subnav-toggle {
+  position: relative;
+  display: block;
+  width: 100%;
+  margin: 0;
+  border: 0;
+  border-radius: 0;
+  padding: 15px 20px 15px 0;
+  background: none;
+  color: var(--link-color);
+  font-family: var(--body-font-family);
+  font-size: 13px;
+  font-weight: var(--font-weight-semibold);
+  line-height: 16.9px;
+  text-align: left;
+}
+
+.fragment-subnav .fragment-subnav-toggle:hover,
+.fragment-subnav .fragment-subnav-toggle:focus {
+  background: none;
+}
+
+.fragment-subnav .fragment-subnav-toggle::after,
+.fragment-subnav .fragment-subnav-dropdown::after {
+  content: '';
+  position: absolute;
+  top: 50%;
+  right: 2px;
+  width: 5px;
+  height: 5px;
+  border-right: 1.5px solid currentcolor;
+  border-bottom: 1.5px solid currentcolor;
+  transform: translateY(-75%) rotate(45deg);
+  transition: transform 0.2s;
+}
+
+.fragment-subnav .fragment-subnav-toggle[aria-expanded='true']::after,
+.fragment-subnav .fragment-subnav-dropdown[aria-expanded='true']::after {
+  transform: translateY(-25%) rotate(225deg);
+}
+
+/* ---------- mobile panel (source .mob-overviews-accodian) ---------- */
+.fragment-subnav .fragment-subnav-list {
+  display: none;
+  position: absolute;
+  top: 100%;
+  left: 0;
+  right: 0;
+  z-index: 2;
+  margin: 0;
+  padding: 0;
+  overflow: hidden;
+  list-style: none;
+  border-radius: 0 0 30px 30px;
+  background-color: var(--light-color);
+  box-shadow: rgb(0 0 0 / 14%) 0 13px 25px 0;
+}
+
+.fragment-subnav .fragment-subnav-nav.is-open .fragment-subnav-list {
+  display: block;
+}
+
+.fragment-subnav .fragment-subnav-item {
+  position: relative;
+  margin: 0;
+}
+
+.fragment-subnav .fragment-subnav-item > a,
+.fragment-subnav .fragment-subnav-dropdown {
+  position: relative;
+  display: block;
+  box-sizing: border-box;
+  width: 100%;
+  margin: 0;
+  border: 0;
+  border-radius: 0;
+  padding: 17px 48px 17px 30px;
+  background: none;
+  color: var(--text-color);
+  font-family: var(--body-font-family);
+  font-size: 13px;
+  font-weight: var(--font-weight-semibold);
+  line-height: 16.9px;
+  text-align: left;
+  text-decoration: none;
+  white-space: nowrap;
+  cursor: pointer;
+}
+
+.fragment-subnav .fragment-subnav-dropdown:hover,
+.fragment-subnav .fragment-subnav-dropdown:focus {
+  background: none;
+}
+
+.fragment-subnav .fragment-subnav-dropdown::after {
+  right: 32px;
+}
+
+/* dropdown lists (source .overview-sub-menu) */
+.fragment-subnav .fragment-subnav-submenu {
+  display: none;
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+.fragment-subnav .fragment-subnav-dropdown[aria-expanded='true'] + .fragment-subnav-submenu {
+  display: block;
+}
+
+.fragment-subnav .fragment-subnav-submenu li {
+  margin: 0;
+}
+
+.fragment-subnav .fragment-subnav-submenu a {
+  display: block;
+  padding: 17px 48px;
+  color: var(--text-color);
+  font-size: 13px;
+  font-weight: var(--font-weight-semibold);
+  line-height: 16.9px;
+  text-decoration: none;
+}
+
+/* ---------- CTA (mobile: fixed bottom bar, source .apply-over-btn) ---------- */
+.fragment-subnav .fragment-subnav-cta {
+  position: fixed;
+  left: 0;
+  right: 0;
+  bottom: 0;
+  z-index: 10;
+  display: flex;
+  background-color: var(--brand-blue);
+}
+
+main .fragment-subnav .fragment-subnav-cta a.button:any-link {
+  position: relative;
+  display: flex;
+  flex: 1 1 auto;
+  align-items: center;
+  justify-content: center;
+  box-sizing: border-box;
+  height: 34px;
+  margin: 0;
+  border: 0;
+  border-radius: 8px;
+  padding: 6px 24px;
+  overflow: hidden;
+  background: none;
+  color: var(--light-color);
+  font-family: var(--body-font-family);
+  font-size: 16px;
+  font-weight: var(--font-weight-semibold);
+  line-height: 22px;
+  text-decoration: none;
+  white-space: nowrap;
+}
+
+@media (width >= 900px) {
+  .fragment-subnav {
+    min-height: 55px;
+  }
+
+  .fragment-subnav .fragment-subnav-bar {
+    box-shadow: none;
+  }
+
+  .fragment-subnav.is-stuck .fragment-subnav-bar {
+    box-shadow: rgb(0 0 0 / 15%) 0 2px 18px 0;
+  }
+
+  /* source .custom-container (1294px, 15px gutters) + .np-inner (0 40px 0 50px) */
+  .fragment-subnav .fragment-subnav-nav {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 25px;
+    max-width: 1294px;
+    height: 55px;
+    margin: 0 auto;
+    padding: 0 55px 0 65px;
+  }
+
+  .fragment-subnav .fragment-subnav-toggle {
+    display: none;
+  }
+
+  /* source .overviews-link */
+  .fragment-subnav .fragment-subnav-list {
+    position: static;
+    display: flex;
+    flex-wrap: wrap;
+    gap: 0 25px;
+    overflow: visible;
+    border-radius: 0;
+    background: none;
+    box-shadow: none;
+  }
+
+  .fragment-subnav .fragment-subnav-submenu a {
+    padding: 10px 0;
+    font-size: 14px;
+    line-height: 19px;
+  }
+
+  .fragment-subnav .fragment-subnav-item > a,
+  .fragment-subnav .fragment-subnav-dropdown {
+    width: auto;
+    padding: 18px 0;
+    font-size: 14px;
+    line-height: 19px;
+  }
+
+  /* source span.link-submenu: 15px right padding holds the 8px chevron */
+  .fragment-subnav .fragment-subnav-dropdown {
+    padding-right: 15px;
+  }
+
+  .fragment-subnav .fragment-subnav-dropdown::after {
+    right: 1px;
+  }
+
+  .fragment-subnav .fragment-subnav-has-dropdown:hover > .fragment-subnav-dropdown::after {
+    transform: translateY(-25%) rotate(225deg);
+  }
+
+  .fragment-subnav .fragment-subnav-submenu {
+    position: absolute;
+    top: 100%;
+    left: 0;
+    z-index: 1;
+    box-sizing: border-box;
+    width: 266px;
+    padding: 10px 20px;
+    border-radius: 0 0 20px 20px;
+    background-color: var(--light-color);
+    box-shadow: rgb(0 0 0 / 6%) 0 12px 15px 0;
+  }
+
+  .fragment-subnav .fragment-subnav-has-dropdown:hover > .fragment-subnav-submenu {
+    display: block;
+  }
+
+  .fragment-subnav .fragment-subnav-submenu li + li {
+    border-top: 1px solid #e0e9f1;
+  }
+
+  /* source a.btn-blue.animated-btn */
+  .fragment-subnav .fragment-subnav-cta {
+    position: static;
+    flex: 0 0 auto;
+    background: none;
+  }
+
+  main .fragment-subnav .fragment-subnav-cta a.button:any-link {
+    height: 44px;
+    border-radius: var(--button-radius);
+    padding: 14px 26px;
+    background-color: var(--brand-blue-light);
+    font-size: 14px;
+    line-height: 16px;
+    transition: var(--button-transition);
+  }
+
+  main .fragment-subnav .fragment-subnav-cta a.button:hover {
+    background-color: var(--brand-blue-light);
+    box-shadow: var(--button-shadow-hover);
+    color: var(--light-color);
+  }
+
+  /* light sweep across the button (source .animated-btn::after) */
+  main .fragment-subnav .fragment-subnav-cta a.button::after {
+    content: '';
+    position: absolute;
+    top: -10px;
+    left: -40px;
+    width: 20px;
+    height: 70px;
+    background-color: rgb(255 255 255 / 50%);
+    transform: matrix(0.93, 0.56, -0.33, 0.88, 0, 0);
+    animation: fragment-subnav-sweep 3s cubic-bezier(0.19, 1, 0.22, 1) infinite;
+  }
+}
+
+@keyframes fragment-subnav-sweep {
+  0% {
+    left: -40px;
+  }
+
+  60%,
+  100% {
+    left: calc(100% + 40px);
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  main .fragment-subnav .fragment-subnav-cta a.button::after {
+    animation: none;
+  }
+}
+
+/* states */
+.fragment-subnav .fragment-subnav-item > a:hover,
+.fragment-subnav .fragment-subnav-item > a.active,
+.fragment-subnav .fragment-subnav-submenu a:hover,
+.fragment-subnav .fragment-subnav-submenu a.active {
+  color: var(--link-color);
+}
+
+@media (width >= 900px) {
+  .fragment-subnav .fragment-subnav-item > a.active {
+    text-decoration: underline;
+  }
+}
+
+/* source 900-1199px: .np-inner gutters shrink (links start at 35px, 20px apart) so the bar stays on one row */
+@media (width >= 900px) and (width < 1200px) {
+  .fragment-subnav .fragment-subnav-nav {
+    gap: 8px;
+    padding: 0 15px 0 35px;
+  }
+
+  .fragment-subnav .fragment-subnav-list {
+    gap: 0 20px;
+  }
+
+  /* plain links drop to 13px here (dropdown labels stay 14px) */
+  .fragment-subnav .fragment-subnav-item > a {
+    font-size: 13px;
+  }
+}

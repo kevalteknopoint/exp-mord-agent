@@ -1,0 +1,28 @@
+{
+  "variantName": "accordion-faq",
+  "baseBlock": "accordion",
+  "canonicalModel": "collection",
+  "visualCharacteristics": {
+    "purpose": "Frequently asked questions",
+    "layout": [
+      "white panel with divider lines",
+      "chevron indicator",
+      "first 6 visible with Read More / Read Less toggle"
+    ],
+    "description": "Accordion of 31 questions with answers (paragraphs and lists), 6 visible, \"Read More\"/\"Read Less\" toggle",
+    "stylingNotes": "White rounded panel holds accordion rows separated by thin grey lines; chevron right."
+  },
+  "contentPattern": {
+    "structure": "One row per question: question cell, answer cell (paragraphs and lists)"
+  },
+  "options": [],
+  "memberVariantIds": [],
+  "usage": [
+    {
+      "url": "https://www.tatacapital.com/personal-loan.html",
+      "section": "s22",
+      "sectionName": "FAQs"
+    }
+  ],
+  "reuseGuidance": "Use for: frequently asked questions. Block code lives in blocks/tatacapital/accordion-faq/ and is resolved through BLOCK_FOLDERS in scripts/scripts.js."
+}

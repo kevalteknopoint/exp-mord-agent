@@ -1,0 +1,123 @@
+/*
+ * Tata Capital brand tokens
+ * Extracted from https://www.tatacapital.com/personal-loan.html (computed styles,
+ * see migration-work/brand.json and migration-work/design-phase1/source-*.json).
+ */
+
+:root {
+  /* colors */
+  --background-color: #f5f5f5;
+  --page-background-image: url('images/bg-length-mobile.svg');
+  --panel-background: radial-gradient(50.79% 52.48% at 48.36% 50.79%, rgb(255 255 255 / 88%) 0, #fff 100%);
+  --panel-shadow: rgb(0 0 0 / 1%) -5px 0 10px 0, rgb(0 0 0 / 1%) 5px 0 10px 0, rgb(0 0 0 / 1%) 0 -5px 10px 0, rgb(0 0 0 / 1%) 0 5px 10px 0;
+  --light-color: #fff;
+  --dark-color: #4f4f4f;
+  --text-color: #333;
+  --heading-color: #000;
+  --subheading-color: #333;
+  --bullet-color: #4f4f4f;
+  --link-color: #1961ac;
+  --link-hover-color: #1961ac;
+  --brand-blue: #1961ac;
+  --brand-blue-hover: #165ca4;
+  --brand-blue-text: #126fb3;
+  --brand-blue-light: #1e8ae8;
+  --brand-lime: #d8e024;
+  --brand-purple: #b369ab;
+  --overlay-background-color: rgb(0 0 0 / 50%);
+
+  /* fonts: one "Open Sans" family, weights map to the source's OpenSans-* files */
+  --body-font-family: 'Open Sans', open-sans-fallback, sans-serif;
+  --heading-font-family: 'Open Sans', open-sans-fallback, sans-serif;
+  --font-weight-light: 300;
+  --font-weight-regular: 400;
+  --font-weight-medium: 500;
+  --font-weight-semibold: 600;
+  --font-weight-bold: 700;
+  --font-weight-extrabold: 800;
+
+  /* body sizes (mobile) */
+  --body-font-size-m: 13px;
+  --body-font-size-s: 13px;
+  --body-font-size-xs: 12px;
+  --body-line-height: 21.6px;
+  --list-line-height: 19px;
+
+  /* heading sizes (mobile) */
+  --heading-font-size-xxl: 30px;
+  --heading-font-size-xl: 22px;
+  --heading-font-size-l: 20px;
+  --heading-font-size-m: 18px;
+  --heading-font-size-s: 16px;
+  --heading-font-size-xs: 15px;
+  --heading-line-height-xxl: 39px;
+  --heading-line-height-xl: 28.6px;
+  --heading-line-height-l: 34px;
+  --heading-letter-spacing-xxl: 0.8px;
+  --heading-letter-spacing-xl: 0.44px;
+  --heading-margin-bottom: 12px;
+  --paragraph-margin-bottom: 20px;
+
+  /* buttons (source .btn-blue / .btn-big / .btn-link) */
+  --button-font-size: 14px;
+  --button-line-height: 20px;
+  --button-padding: 13px 30px;
+  --button-radius: 12px;
+  --button-background: var(--brand-blue);
+  --button-background-hover: var(--brand-blue-hover);
+  --button-color: #fff;
+  --button-shadow-hover: rgb(30 109 194 / 2%) 0 38px 15px 0, rgb(30 109 194 / 8%) 0 21px 13px 0, rgb(30 109 194 / 13%) 0 9px 9px 0, rgb(30 109 194 / 15%) 0 2px 5px 0, rgb(30 109 194 / 15%) 0 0 0 0;
+  --button-secondary-background: #fff;
+  --button-secondary-color: var(--brand-blue);
+  --button-secondary-color-hover: #0f5197;
+  --button-secondary-shadow-hover: rgb(0 0 0 / 1%) 0 22px 13px 0, rgb(0 0 0 / 2%) 0 10px 10px 0, rgb(0 0 0 / 2%) 0 2px 5px 0, rgb(0 0 0 / 2%) 0 0 0 0;
+  --button-transition: 0.2s;
+
+  /* spacing / layout (mobile) */
+  --content-max-width: 1140px;
+  --content-padding: 15px;
+  --section-padding: 25px;
+  --panel-padding: 24px;
+  --panel-radius: 24px;
+  --heading-block-gap: 34px;
+
+  /* nav heights */
+  --nav-height: 64px;
+  --breadcrumbs-height: 34px;
+  --header-height: var(--nav-height);
+}
+
+@media (width >= 900px) {
+  :root {
+    --page-background-image: url('images/bg-length-desktop.svg');
+
+    /* body sizes */
+    --body-font-size-m: 15px;
+    --body-font-size-s: 14px;
+    --body-font-size-xs: 12px;
+    --list-line-height: 21.6px;
+
+    /* heading sizes */
+    --heading-font-size-xxl: 40px;
+    --heading-font-size-xl: 34px;
+    --heading-font-size-l: 20px;
+    --heading-font-size-m: 18px;
+    --heading-font-size-s: 16px;
+    --heading-font-size-xs: 15px;
+    --heading-line-height-xxl: 52px;
+    --heading-line-height-xl: 44.2px;
+    --heading-line-height-l: 39px;
+    --heading-letter-spacing-xl: 0.68px;
+    --heading-margin-bottom: 26px;
+    --paragraph-margin-bottom: 25px;
+
+    /* buttons */
+    --button-font-size: 16px;
+
+    /* spacing / layout */
+    --section-padding: 40px;
+    --panel-padding: 25px 40px;
+    --panel-radius: 30px;
+    --heading-block-gap: 25px;
+  }
+}

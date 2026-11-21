@@ -1,0 +1,29 @@
+{
+  "variantName": "cards-city-slider",
+  "baseBlock": "cards",
+  "canonicalModel": "collection",
+  "visualCharacteristics": {
+    "purpose": "Slider of city landing-page links",
+    "layout": [
+      "multi-item slider (3 visible desktop)",
+      "round landmark icon beside link",
+      "arrows and dots",
+      "whole card clickable"
+    ],
+    "description": "Slider of 14 city cards (purple round landmark icon + \"Personal Loan in <City>\" link), 3 visible, arrows and dots",
+    "stylingNotes": "White rounded cards, slider arrows outside."
+  },
+  "contentPattern": {
+    "structure": "One row per city: icon image cell, text cell with link (\"Personal Loan in <City>\")"
+  },
+  "options": [],
+  "memberVariantIds": [],
+  "usage": [
+    {
+      "url": "https://www.tatacapital.com/personal-loan.html",
+      "section": "s18",
+      "sectionName": "Personal loans by city"
+    }
+  ],
+  "reuseGuidance": "Use for: slider of city landing-page links. Block code lives in blocks/tatacapital/cards-city-slider/ and is resolved through BLOCK_FOLDERS in scripts/scripts.js."
+}

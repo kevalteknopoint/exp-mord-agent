@@ -1,0 +1,21 @@
+{
+  "variantName": "cards-promo-tile",
+  "baseBlock": "cards",
+  "canonicalModel": "collection",
+  "sourceUrl": "https://www.indiafirstlife.com/",
+  "path": "blocks/indiafirstlife/cards-promo-tile/",
+  "visualCharacteristics": {
+    "purpose": "Large promo tiles: logo, description with inline links, CTA button and illustration",
+    "layout": "two tiles side by side on desktop, stacked on mobile",
+    "itemLayout": "logo, text, CTA, then illustration"
+  },
+  "contentPattern": {
+    "structure": "illustration image | logo image, description paragraph (inline links), CTA link"
+  },
+  "options": [],
+  "memberVariantIds": [
+    "cards-promo-tile"
+  ],
+  "usage": "Cross-promotion of content hubs (Insurance ki Kitaab, India's Firsts).",
+  "reuseGuidance": "Reuse cards-promo-tile wherever the same content pattern (illustration image | logo image, description paragraph (inline links), CTA link) appears; add an option class instead of forking for colour or spacing differences."
+}

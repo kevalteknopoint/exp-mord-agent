@@ -1,0 +1,99 @@
+/* Cards Pill Links: values measured on www.indiafirstlife.com .frequently-searched-main .fs-main
+   (source breakpoints 767 / 1024 / 1439px). The source list sits in a nested box-container,
+   so it is inset from the title and the toggle by one more gutter below 1440px. */
+
+.cards-pill-links .cards-pill-links-list {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 12px 16px;
+  margin: 0;
+  padding: 0 16px;
+  list-style: none;
+}
+
+.cards-pill-links .cards-pill-links-card {
+  display: flex;
+  margin: 0;
+  border: 0.5px solid #a1cbf1;
+  border-radius: 45px;
+  background-color: #f1f3fc;
+  color: var(--ifl-blue);
+  font-size: 14px;
+  font-weight: 500;
+  line-height: 16px;
+}
+
+.cards-pill-links .cards-pill-links-card-empty {
+  display: none;
+}
+
+.cards-pill-links .cards-pill-links-card-body p {
+  margin: 0;
+}
+
+main .cards-pill-links .cards-pill-links-card-body a:any-link {
+  display: inline-flex;
+  padding: 8px 16px;
+  color: var(--ifl-blue);
+  font-size: inherit;
+  font-weight: inherit;
+  line-height: inherit;
+  text-decoration: none;
+}
+
+.cards-pill-links.cards-pill-links-collapsed .cards-pill-links-extra {
+  display: none;
+}
+
+/* View All / View Less: plain text with a navy arrow disc */
+.cards-pill-links .cards-pill-links-toggle {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  width: max-content;
+  margin: 24px auto 0;
+  padding: 0;
+  border: 0;
+  border-radius: 0;
+  background: none;
+  color: #000;
+  font-size: 16px;
+  font-weight: 500;
+  line-height: 32px;
+  letter-spacing: -0.2px;
+}
+
+.cards-pill-links .cards-pill-links-toggle::after {
+  content: '';
+  display: block;
+  width: 32px;
+  height: 32px;
+  background: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='32' height='32' viewBox='0 0 32 32' fill='none'%3E%3Crect width='32' height='32' rx='16' fill='%2319417A'/%3E%3Cpath d='M16 9v14M23 16l-7 7-7-7' stroke='%23fff' stroke-width='2' stroke-linecap='round' stroke-linejoin='round'/%3E%3C/svg%3E") center / contain no-repeat;
+}
+
+.cards-pill-links .cards-pill-links-toggle[aria-expanded='true']::after {
+  transform: rotate(180deg);
+}
+
+@media (width >= 768px) {
+  .cards-pill-links .cards-pill-links-list {
+    gap: 24px 16px;
+    padding: 0 24px;
+  }
+
+  .cards-pill-links .cards-pill-links-toggle {
+    margin: 32px 0 0;
+  }
+}
+
+@media (width >= 1025px) {
+  .cards-pill-links .cards-pill-links-list {
+    padding: 0 3.5%;
+  }
+}
+
+@media (width >= 1440px) {
+  .cards-pill-links .cards-pill-links-list {
+    padding: 0;
+  }
+}

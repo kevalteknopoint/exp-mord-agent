@@ -1,0 +1,268 @@
+/*
+ * cards-promo-tile: home "Insurance ki Kitaab" (cream) + "India's Firsts" (blue) tiles.
+ * Source: .insurance-kitab .cmp-container, measured at 375 / 768 / 1024 / 1440px
+ * (source breakpoints: max-width 767px and 1024px).
+ *   < 768px     tiles stacked, each tile stacked (copy, then illustration)
+ *   768-1024px  tiles stacked, each tile copy | illustration
+ *   >= 1025px   tiles side by side (49% each)
+ * Odd tiles take the cream look, even tiles the blue gradient look.
+ */
+
+/* stylelint-disable no-descending-specificity -- per-tile rules target disjoint elements */
+
+.cards-promo-tile .cards-promo-tile-list {
+  display: flex;
+  flex-direction: column;
+  gap: 16px;
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+.cards-promo-tile .cards-promo-tile-card {
+  position: relative;
+  display: flex;
+  flex-direction: column;
+  min-width: 0;
+  margin: 0;
+  border-radius: 24px;
+}
+
+.cards-promo-tile .cards-promo-tile-card-empty {
+  display: none;
+}
+
+/* copy column: logo, description, CTA */
+.cards-promo-tile .cards-promo-tile-card-body {
+  position: relative;
+  z-index: 2;
+  display: flex;
+  flex-direction: column;
+  box-sizing: border-box;
+  min-width: 0;
+  padding: 48px 24px 0;
+  font-size: 14px;
+  line-height: 22.4px;
+}
+
+.cards-promo-tile .cards-promo-tile-card-body p {
+  margin: 0;
+}
+
+.cards-promo-tile .cards-promo-tile-card-body a:any-link {
+  color: inherit;
+  text-decoration: underline;
+}
+
+.cards-promo-tile .cards-promo-tile-card-body > p:has(picture) img {
+  display: block;
+}
+
+main .cards-promo-tile .cards-promo-tile-card-body > p.button-container {
+  display: block;
+  margin-top: 16px;
+}
+
+main .cards-promo-tile a.button:any-link {
+  box-sizing: border-box;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  max-width: 100%;
+  height: 40px;
+  padding: 0 24px;
+  border-radius: 24px;
+  background-color: var(--ifl-navy);
+  color: var(--ifl-white);
+  font-size: 14px;
+  font-weight: 500;
+  line-height: 16px;
+  text-decoration: none;
+}
+
+/* illustration column */
+.cards-promo-tile .cards-promo-tile-card-image {
+  min-width: 0;
+}
+
+.cards-promo-tile .cards-promo-tile-card-image p {
+  margin: 0;
+}
+
+.cards-promo-tile .cards-promo-tile-card-image picture,
+.cards-promo-tile .cards-promo-tile-card-image img {
+  display: block;
+}
+
+/* ---------- cream tile ---------- */
+
+.cards-promo-tile .cards-promo-tile-card:nth-child(odd) {
+  background-color: var(--ifl-peach);
+  color: var(--ifl-blue-dark);
+}
+
+/* the source stretches the Kitaab logo to the column width at a fixed 140px height */
+.cards-promo-tile .cards-promo-tile-card:nth-child(odd) .cards-promo-tile-card-body > p:has(picture) {
+  margin-bottom: 46px;
+}
+
+.cards-promo-tile .cards-promo-tile-card:nth-child(odd) .cards-promo-tile-card-body > p:has(picture) img {
+  width: 100%;
+  height: 140px;
+}
+
+.cards-promo-tile .cards-promo-tile-card:nth-child(odd) .cards-promo-tile-card-image {
+  display: flex;
+  justify-content: center;
+  padding: 24px 24px 0;
+}
+
+.cards-promo-tile .cards-promo-tile-card:nth-child(odd) .cards-promo-tile-card-image img {
+  width: 295px;
+  max-width: 100%;
+  height: 216px;
+  border-radius: 0 24px 24px;
+  object-fit: cover;
+}
+
+/* ---------- blue tile: the illustration fades in under the blue gradient ---------- */
+
+.cards-promo-tile .cards-promo-tile-card:nth-child(even) {
+  isolation: isolate;
+  color: var(--ifl-white);
+}
+
+.cards-promo-tile .cards-promo-tile-card:nth-child(even)::before {
+  content: '';
+  position: absolute;
+  inset: 0;
+  z-index: 1;
+  border-radius: inherit;
+  background: linear-gradient(#01aef0 57.46%, transparent 113.68%);
+  pointer-events: none;
+}
+
+.cards-promo-tile .cards-promo-tile-card:nth-child(even) .cards-promo-tile-card-body {
+  line-height: 20px;
+}
+
+.cards-promo-tile .cards-promo-tile-card:nth-child(even) .cards-promo-tile-card-body > p:has(picture) {
+  margin-bottom: 32px;
+}
+
+main .cards-promo-tile .cards-promo-tile-card:nth-child(even) .cards-promo-tile-card-body > p.button-container {
+  margin-top: 15px;
+}
+
+.cards-promo-tile .cards-promo-tile-card:nth-child(even) .cards-promo-tile-card-image {
+  padding-bottom: 4px; /* the source image sits on a text line: 4px descender gap below */
+}
+
+.cards-promo-tile .cards-promo-tile-card:nth-child(even) .cards-promo-tile-card-image img {
+  width: 100%;
+  height: 245px;
+  border-radius: 0 24px 24px;
+  object-fit: cover;
+}
+
+@media (width >= 768px) {
+  .cards-promo-tile .cards-promo-tile-list {
+    gap: 24px;
+  }
+
+  .cards-promo-tile .cards-promo-tile-card {
+    flex-direction: row;
+  }
+
+  .cards-promo-tile .cards-promo-tile-card-body {
+    flex: 0 0 51%;
+    padding: 32px 0 32px 40px;
+  }
+
+  .cards-promo-tile .cards-promo-tile-card-image {
+    flex: 1 1 auto;
+  }
+
+  main .cards-promo-tile .cards-promo-tile-card-body > p.button-container {
+    margin-top: auto;
+  }
+
+  main .cards-promo-tile a.button:any-link {
+    max-width: 178px;
+    height: 48px;
+    font-size: 16px;
+    line-height: 18.56px;
+  }
+
+  .cards-promo-tile .cards-promo-tile-card:nth-child(odd) {
+    gap: 5px;
+  }
+
+  .cards-promo-tile .cards-promo-tile-card:nth-child(odd) .cards-promo-tile-card-body > p:has(picture) {
+    margin-bottom: 30px;
+  }
+
+  .cards-promo-tile .cards-promo-tile-card:nth-child(odd) .cards-promo-tile-card-body > p:not(:has(picture), .button-container) {
+    margin-bottom: 24px;
+  }
+
+  .cards-promo-tile .cards-promo-tile-card:nth-child(odd) .cards-promo-tile-card-image {
+    display: block;
+    padding: 0 0 4px;
+  }
+
+  /* tablet: the illustration keeps its natural size inside the column (scale-down) */
+  .cards-promo-tile .cards-promo-tile-card:nth-child(odd) .cards-promo-tile-card-image img {
+    width: 100%;
+    height: auto;
+    border-radius: 0 24px 24px 0;
+    object-fit: scale-down;
+  }
+
+  /* below 1024px the source swaps in a landscape (347 x 254) crop of the illustration */
+  @media (width < 1024px) {
+    .cards-promo-tile .cards-promo-tile-card:nth-child(odd) .cards-promo-tile-card-image img {
+      aspect-ratio: 347 / 254;
+    }
+  }
+
+  .cards-promo-tile .cards-promo-tile-card:nth-child(even)::before {
+    background: linear-gradient(90deg, #01aef0 52.42%, transparent 108.03%);
+  }
+
+  .cards-promo-tile .cards-promo-tile-card:nth-child(even) .cards-promo-tile-card-body {
+    flex-basis: 48%;
+    line-height: 22.4px;
+  }
+
+  .cards-promo-tile .cards-promo-tile-card:nth-child(even) .cards-promo-tile-card-body > p:has(picture) {
+    margin-bottom: 36px;
+  }
+
+  main .cards-promo-tile .cards-promo-tile-card:nth-child(even) .cards-promo-tile-card-body > p.button-container {
+    margin-top: auto;
+  }
+
+  .cards-promo-tile .cards-promo-tile-card:nth-child(even) .cards-promo-tile-card-image img {
+    height: 340px;
+    border-radius: 24px;
+  }
+}
+
+@media (width >= 1025px) {
+  .cards-promo-tile .cards-promo-tile-list {
+    flex-direction: row;
+  }
+
+  .cards-promo-tile .cards-promo-tile-card {
+    width: 49%;
+  }
+
+  .cards-promo-tile .cards-promo-tile-card:nth-child(odd) .cards-promo-tile-card-image img {
+    object-fit: fill;
+  }
+
+  .cards-promo-tile .cards-promo-tile-card:nth-child(even) .cards-promo-tile-card-body {
+    flex-basis: 51%;
+  }
+}

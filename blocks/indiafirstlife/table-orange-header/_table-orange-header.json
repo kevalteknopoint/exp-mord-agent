@@ -1,0 +1,271 @@
+{
+  "definitions": [
+    {
+      "title": "Table Orange Header",
+      "id": "table-orange-header",
+      "plugins": {
+        "xwalk": {
+          "page": {
+            "resourceType": "core/franklin/components/block/v1/block",
+            "template": {
+              "name": "Table Orange Header",
+              "model": "table-orange-header",
+              "filter": "table-orange-header"
+            }
+          }
+        }
+      }
+    },
+    {
+      "title": "Row",
+      "id": "table-orange-header-row",
+      "plugins": {
+        "xwalk": {
+          "page": {
+            "resourceType": "core/franklin/components/block/v1/block/item",
+            "template": {
+              "name": "Row",
+              "model": "table-orange-header-row",
+              "column1text": "Column1"
+            }
+          }
+        }
+      }
+    },
+    {
+      "title": "Row",
+      "id": "table-orange-header-col-2",
+      "plugins": {
+        "xwalk": {
+          "page": {
+            "resourceType": "core/franklin/components/block/v1/block/item",
+            "template": {
+              "name": "Row",
+              "model": "table-orange-header-col-2",
+              "column1text": "Column1",
+              "column2text": "Column2"
+            }
+          }
+        }
+      }
+    },
+    {
+      "title": "Row",
+      "id": "table-orange-header-col-3",
+      "plugins": {
+        "xwalk": {
+          "page": {
+            "resourceType": "core/franklin/components/block/v1/block/item",
+            "template": {
+              "name": "Row",
+              "model": "table-orange-header-col-3",
+              "column1text": "Column1",
+              "column2text": "Column2",
+              "column3text": "Column3"
+            }
+          }
+        }
+      }
+    },
+    {
+      "title": "Row",
+      "id": "table-orange-header-col-4",
+      "plugins": {
+        "xwalk": {
+          "page": {
+            "resourceType": "core/franklin/components/block/v1/block/item",
+            "template": {
+              "name": "Row",
+              "model": "table-orange-header-col-4",
+              "column1text": "Column1",
+              "column2text": "Column2",
+              "column3text": "Column3",
+              "column4text": "Column4"
+            }
+          }
+        }
+      }
+    }
+  ],
+  "models": [
+    {
+      "id": "table-orange-header",
+      "fields": [
+        {
+          "component": "multiselect",
+          "name": "classes",
+          "value": "",
+          "label": "Options",
+          "valueType": "string",
+          "options": [
+            {
+              "name": "Border",
+              "children": [
+                {
+                  "name": "Striped",
+                  "value": "striped"
+                },
+                {
+                  "name": "Bordered",
+                  "value": "bordered"
+                }
+              ]
+            },
+            {
+              "name": "Header",
+              "children": [
+                {
+                  "name": "No Header",
+                  "value": "no-header"
+                }
+              ]
+            },
+            {
+              "name": "Width",
+              "children": [
+                {
+                  "name": "Narrow",
+                  "value": "narrow"
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "component": "select",
+          "name": "filter",
+          "label": "Columns",
+          "valueType": "string",
+          "value": "table-orange-header",
+          "options": [
+            {
+              "name": "1 Column",
+              "value": "table-orange-header"
+            },
+            {
+              "name": "2 Columns",
+              "value": "table-orange-header-2-columns"
+            },
+            {
+              "name": "3 Columns",
+              "value": "table-orange-header-3-columns"
+            },
+            {
+              "name": "4 Columns",
+              "value": "table-orange-header-4-columns"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "table-orange-header-row",
+      "fields": [
+        {
+          "component": "richtext",
+          "valueType": "string",
+          "name": "column1text",
+          "label": "Column1"
+        }
+      ]
+    },
+    {
+      "id": "table-orange-header-col-2",
+      "fields": [
+        {
+          "component": "richtext",
+          "valueType": "string",
+          "name": "column1text",
+          "label": "Column1"
+        },
+        {
+          "component": "richtext",
+          "valueType": "string",
+          "name": "column2text",
+          "label": "Column2"
+        }
+      ]
+    },
+    {
+      "id": "table-orange-header-col-3",
+      "fields": [
+        {
+          "component": "richtext",
+          "valueType": "string",
+          "name": "column1text",
+          "label": "Column1"
+        },
+        {
+          "component": "richtext",
+          "valueType": "string",
+          "name": "column2text",
+          "label": "Column2"
+        },
+        {
+          "component": "richtext",
+          "valueType": "string",
+          "name": "column3text",
+          "label": "Column3"
+        }
+      ]
+    },
+    {
+      "id": "table-orange-header-col-4",
+      "fields": [
+        {
+          "component": "richtext",
+          "valueType": "string",
+          "name": "column1text",
+          "label": "Column1"
+        },
+        {
+          "component": "richtext",
+          "valueType": "string",
+          "name": "column2text",
+          "label": "Column2"
+        },
+        {
+          "component": "richtext",
+          "valueType": "string",
+          "name": "column3text",
+          "label": "Column3"
+        },
+        {
+          "component": "richtext",
+          "valueType": "string",
+          "name": "column4text",
+          "label": "Column4"
+        }
+      ]
+    }
+  ],
+  "filters": [
+    {
+      "id": "table-orange-header",
+      "components": [
+        "table-orange-header-row",
+        "table-orange-header-col-2",
+        "table-orange-header-col-3",
+        "table-orange-header-col-4"
+      ]
+    },
+    {
+      "id": "table-orange-header-2-columns",
+      "components": [
+        "table-orange-header-col-2"
+      ]
+    },
+    {
+      "id": "table-orange-header-3-columns",
+      "components": [
+        "table-orange-header-col-3"
+      ]
+    },
+    {
+      "id": "table-orange-header-4-columns",
+      "components": [
+        "table-orange-header-col-4"
+      ]
+    }
+  ]
+}

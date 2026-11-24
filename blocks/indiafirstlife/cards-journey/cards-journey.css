@@ -1,0 +1,118 @@
+/*
+ * cards-journey: "Illustration" story on /term-insurance-plans. A horizontally scrolling row of
+ * step cards under a dashed arrow track; cards shade from peach to deep orange and back.
+ * Values measured on the source at 1440 / 1024 / 375.
+ */
+
+.cards-journey {
+  margin: 32px calc(-1 * var(--content-gutter)) 0 0;
+  padding: 11px 0 32px;
+  overflow-x: auto;
+}
+
+.cards-journey .cards-journey-list {
+  display: flex;
+  gap: 16px;
+  margin: 0;
+  padding: 30px 0 32px;
+  list-style: none;
+  background: url('./cards-journey-arrow.png') no-repeat 0 0 / 100% 26px;
+}
+
+.cards-journey .cards-journey-card {
+  display: flex;
+  flex-direction: column;
+  flex: 0 0 290px;
+  gap: 12px;
+  box-sizing: border-box;
+  min-width: 0;
+  margin: 0;
+  padding: 16px;
+  border-radius: 8px;
+  background-color: var(--ifl-peach);
+}
+
+.cards-journey .cards-journey-card-image p {
+  margin: 0;
+}
+
+.cards-journey .cards-journey-card-image img {
+  display: block;
+  width: 32px;
+  height: 32px;
+}
+
+.cards-journey .cards-journey-card-empty {
+  display: none;
+}
+
+.cards-journey .cards-journey-card-body h3 {
+  margin: 0;
+  color: var(--ifl-ink);
+  font-size: 16px;
+  font-weight: 500;
+  line-height: 22px;
+}
+
+.cards-journey .cards-journey-card-body p {
+  margin: 12px 0 0;
+  color: #aa3800;
+  font-size: 16px;
+  line-height: 24px;
+  letter-spacing: -0.2px;
+}
+
+/* shading per step: orange 50 / 100 / 200 / 600 / 50 / 100 */
+.cards-journey .cards-journey-card:nth-child(6n + 2),
+.cards-journey .cards-journey-card:nth-child(6n) {
+  background-color: var(--ifl-dark-peach);
+}
+
+.cards-journey .cards-journey-card:nth-child(6n + 3) {
+  background-color: #ffb17e;
+}
+
+.cards-journey .cards-journey-card:nth-child(6n + 4) {
+  background-color: #c64a00;
+}
+
+.cards-journey .cards-journey-card:nth-child(6n + 4) .cards-journey-card-body h3 {
+  color: var(--ifl-peach);
+}
+
+.cards-journey .cards-journey-card:nth-child(6n + 4) .cards-journey-card-body p {
+  color: #ffb17e;
+}
+
+@media (width >= 768px) {
+  .cards-journey {
+    /* the source scroller sits inside a 24px inset, so cards clip at the inset, not the edge */
+    margin: 8px 24px 0;
+    padding: 43px 0 32px;
+  }
+
+  .cards-journey .cards-journey-list {
+    padding-bottom: 24px;
+  }
+
+  .cards-journey .cards-journey-card {
+    flex-basis: 296px;
+    gap: 16px;
+  }
+
+  .cards-journey .cards-journey-card-image img {
+    width: 40px;
+    height: 40px;
+  }
+
+  .cards-journey .cards-journey-card-body h3 {
+    font-size: 20px;
+    line-height: 23.2px;
+  }
+
+  .cards-journey .cards-journey-card-body p {
+    margin-top: 16px;
+    font-size: 14px;
+    line-height: 19.6px;
+  }
+}

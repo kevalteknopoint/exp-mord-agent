@@ -1,0 +1,149 @@
+/* cards-goal-tiles: peach goal tiles (source .banner-cards on indiafirstlife.com) */
+.cards-goal-tiles {
+  margin-bottom: 40px;
+}
+
+.cards-goal-tiles .cards-goal-tiles-list {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 10px 8px;
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+/* mobile: three icon-over-label tiles per row */
+.cards-goal-tiles .cards-goal-tiles-card {
+  position: relative;
+  box-sizing: border-box;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: flex-start;
+  gap: 12px;
+  width: 31.6%;
+  min-width: 0;
+  margin: 0;
+  padding: 12px 16px;
+  border-radius: 16px;
+  background-color: #ffeae1;
+}
+
+.cards-goal-tiles .cards-goal-tiles-card p {
+  margin: 0;
+}
+
+.cards-goal-tiles .cards-goal-tiles-card-image {
+  display: flex;
+  flex: 0 0 auto;
+  align-items: center;
+  width: 32px;
+  height: 32px;
+}
+
+.cards-goal-tiles .cards-goal-tiles-card-image p,
+.cards-goal-tiles .cards-goal-tiles-card-image picture,
+.cards-goal-tiles .cards-goal-tiles-card-image img {
+  display: block;
+  width: 100%;
+  height: 100%;
+}
+
+.cards-goal-tiles .cards-goal-tiles-card-empty {
+  display: none;
+}
+
+.cards-goal-tiles .cards-goal-tiles-card-body {
+  display: flex;
+  align-items: center;
+  width: auto;
+  min-width: 0;
+  color: var(--ifl-ink);
+  font-size: var(--body-font-size-s);
+  font-weight: 400;
+  line-height: 20.72px;
+  letter-spacing: -0.1px;
+  text-align: center;
+}
+
+main .cards-goal-tiles .cards-goal-tiles-card-body a.button:any-link,
+main .cards-goal-tiles .cards-goal-tiles-card-body a:any-link {
+  color: inherit;
+  font: inherit;
+  letter-spacing: inherit;
+  text-decoration: none;
+}
+
+/* the whole tile is the link */
+.cards-goal-tiles .cards-goal-tiles-card-linked .cards-goal-tiles-card-body a[href]:first-of-type::after {
+  content: '';
+  position: absolute;
+  inset: 0;
+  z-index: 1;
+  border-radius: inherit;
+}
+
+/* tablet: two icon-beside-label tiles per row with the arrow */
+@media (width >= 768px) {
+  .cards-goal-tiles .cards-goal-tiles-list {
+    gap: 15px 12px;
+    margin-bottom: 40px;
+  }
+
+  .cards-goal-tiles .cards-goal-tiles-card {
+    flex-direction: row;
+    gap: 10px;
+    width: 48.4%;
+    min-height: 64px;
+    padding: 8px 16px;
+  }
+
+  .cards-goal-tiles .cards-goal-tiles-card::after {
+    content: url('./banner-arrow.png');
+    position: absolute;
+    top: 33%;
+    right: 8px;
+    display: block;
+    width: 24px;
+    height: 24px;
+  }
+
+  .cards-goal-tiles .cards-goal-tiles-card-body {
+    width: 66%;
+    font-weight: 500;
+    line-height: 24px;
+    letter-spacing: -0.28px;
+    text-align: start;
+  }
+}
+
+/* desktop: 40px icons and tighter label leading */
+@media (width >= 1025px) {
+  .cards-goal-tiles .cards-goal-tiles-list {
+    margin-bottom: 0;
+  }
+
+  .cards-goal-tiles .cards-goal-tiles-card {
+    min-height: 0;
+  }
+
+  .cards-goal-tiles .cards-goal-tiles-card-image {
+    display: block;
+    width: 40px;
+    height: 40px;
+  }
+
+  .cards-goal-tiles .cards-goal-tiles-card-body {
+    line-height: 16.24px;
+  }
+}
+
+@media (width >= 1401px) {
+  .cards-goal-tiles .cards-goal-tiles-card {
+    padding: 12px 16px;
+  }
+
+  .cards-goal-tiles .cards-goal-tiles-card::after {
+    right: 16px;
+  }
+}

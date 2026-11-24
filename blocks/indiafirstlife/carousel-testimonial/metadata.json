@@ -1,0 +1,29 @@
+{
+  "variantName": "carousel-testimonial",
+  "baseBlock": "carousel",
+  "canonicalModel": "collection",
+  "sourceUrl": "https://www.indiafirstlife.com/",
+  "path": "blocks/indiafirstlife/carousel-testimonial/",
+  "visualCharacteristics": {
+    "purpose": "Testimonial slider: portrait, eyebrow, title, quotation and attribution per slide",
+    "layout": "single-slide slider with arrows and dots",
+    "itemLayout": "portrait left, quote right on desktop"
+  },
+  "contentPattern": {
+    "structure": "portrait image | eyebrow paragraph, bold title, quotation paragraph, bold name, place/date paragraph"
+  },
+  "options": [],
+  "memberVariantIds": [
+    "carousel-testimonial"
+  ],
+  "usage": {
+    "description": "Customer testimonials.",
+    "pagesUsing": [
+      "/index",
+      "/term-insurance-plans"
+    ],
+    "reuseCount": 1,
+    "lastUsed": "2026-11-21"
+  },
+  "reuseGuidance": "Reuse carousel-testimonial wherever the same content pattern (portrait image | eyebrow paragraph, bold title, quotation paragraph, bold name, place/date paragraph) appears; add an option class instead of forking for colour or spacing differences."
+}

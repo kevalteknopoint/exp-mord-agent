@@ -1,0 +1,214 @@
+/* Tabs Pill Cards: values measured on www.indiafirstlife.com .knowledgecenter-main
+   (source breakpoints 767 / 1400px) */
+
+/* pill tabs */
+.tabs-pill-cards .tabs-pill-cards-list {
+  display: flex;
+  align-items: center;
+  gap: 16px;
+  max-width: 100%;
+  margin-bottom: 24px;
+  overflow-x: auto;
+  scrollbar-width: none;
+}
+
+.tabs-pill-cards .tabs-pill-cards-list::-webkit-scrollbar {
+  display: none;
+}
+
+.tabs-pill-cards .tabs-pill-cards-list .tabs-pill-cards-tab {
+  flex: 0 0 auto;
+  margin: 0;
+  padding: 12px 16px;
+  border: 0.5px solid #a1cbf1;
+  border-radius: 45px;
+  background-color: #f1f3fc;
+  color: var(--ifl-blue-dark);
+  font-family: var(--body-font-family);
+  font-size: 14px;
+  font-weight: 700;
+  line-height: 16px;
+  letter-spacing: -0.2px;
+  text-align: center;
+  white-space: nowrap;
+}
+
+.tabs-pill-cards .tabs-pill-cards-list .tabs-pill-cards-tab[aria-selected='true'] {
+  background-color: #324a7c;
+  color: var(--ifl-white);
+}
+
+.tabs-pill-cards .tabs-pill-cards-panel[aria-hidden='true'] {
+  display: none;
+}
+
+/* cards: horizontal slider on mobile (1.3 cards visible, bleeds to the viewport edge) */
+.tabs-pill-cards .tabs-pill-cards-cards {
+  display: grid;
+  grid-auto-columns: calc((100% + 8px) / 1.3 - 16px);
+  grid-auto-flow: column;
+  gap: 16px;
+  margin: 0 -16px 0 0;
+  padding: 0;
+  list-style: none;
+  overflow-x: auto;
+  scroll-snap-type: x mandatory;
+  scrollbar-width: none;
+}
+
+.tabs-pill-cards .tabs-pill-cards-cards::-webkit-scrollbar {
+  display: none;
+}
+
+.tabs-pill-cards .tabs-pill-cards-card {
+  position: relative;
+  display: flex;
+  flex-direction: column;
+  gap: 16px;
+  min-width: 0;
+  max-width: 410px;
+  margin: 0;
+  scroll-snap-align: start;
+}
+
+.tabs-pill-cards .tabs-pill-cards-card-image {
+  position: relative;
+}
+
+.tabs-pill-cards .tabs-pill-cards-card-image p {
+  margin: 0;
+}
+
+.tabs-pill-cards .tabs-pill-cards-card-image img {
+  display: block;
+  width: 100%;
+  height: 125px;
+  border-radius: 8px;
+  object-fit: cover;
+  object-position: center top;
+}
+
+/* video cards: translucent play button over the thumbnail */
+.tabs-pill-cards .tabs-pill-cards-card-video .tabs-pill-cards-card-image::after {
+  content: '';
+  position: absolute;
+  top: 22%;
+  left: 32%;
+  width: 80px;
+  height: 80px;
+  background: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='80' height='80' viewBox='0 0 80 80'%3E%3Ccircle cx='40' cy='40' r='40' fill='%239F9B9B' fill-opacity='.6'/%3E%3Ccircle cx='40' cy='40' r='39.6' fill='none' stroke='%23C1C1C1' stroke-opacity='.29' stroke-width='.8'/%3E%3Cpath fill='%23fff' d='M56.95 40a2.6 2.6 0 0 1-1.23 2.2L32.41 56.57a2.57 2.57 0 0 1-3.93-2.2V25.64a2.57 2.57 0 0 1 3.93-2.2L55.72 37.8A2.6 2.6 0 0 1 56.95 40Z'/%3E%3C/svg%3E") center / contain no-repeat;
+  transform: scale(0.5);
+  pointer-events: none;
+}
+
+.tabs-pill-cards .tabs-pill-cards-card-body {
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+}
+
+.tabs-pill-cards .tabs-pill-cards-card-body > * {
+  margin: 0;
+}
+
+.tabs-pill-cards .tabs-pill-cards-card-tag {
+  align-self: flex-start;
+  padding: 8px;
+  border-radius: 45px;
+  background-color: var(--ifl-light-blue);
+  color: var(--ifl-navy);
+  font-size: 12px;
+  font-weight: 700;
+  line-height: 19.2px;
+  letter-spacing: -0.1px;
+}
+
+.tabs-pill-cards .tabs-pill-cards-card-title {
+  color: var(--ifl-ink);
+  font-size: 14px;
+  font-weight: 500;
+  line-height: 16px;
+}
+
+main .tabs-pill-cards .tabs-pill-cards-card-title a:any-link {
+  color: inherit;
+  font-size: inherit;
+  font-weight: inherit;
+  line-height: inherit;
+  text-decoration: none;
+}
+
+/* the whole card is the link on the source */
+.tabs-pill-cards .tabs-pill-cards-card-title a::after {
+  content: '';
+  position: absolute;
+  inset: 0;
+}
+
+.tabs-pill-cards .tabs-pill-cards-card-meta {
+  display: none;
+  color: var(--ifl-grey-border);
+  font-size: 12px;
+  line-height: 16px;
+  letter-spacing: -0.1px;
+}
+
+@media (width >= 768px) {
+  .tabs-pill-cards .tabs-pill-cards-list {
+    justify-content: flex-end;
+  }
+
+  .tabs-pill-cards .tabs-pill-cards-list .tabs-pill-cards-tab {
+    letter-spacing: normal;
+  }
+
+  .tabs-pill-cards .tabs-pill-cards-cards {
+    grid-auto-flow: row;
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+    gap: 24px;
+    margin: 0;
+    overflow: visible;
+  }
+
+  .tabs-pill-cards .tabs-pill-cards-card {
+    gap: 20px;
+  }
+
+  .tabs-pill-cards .tabs-pill-cards-card-image img {
+    height: 240px;
+  }
+
+  .tabs-pill-cards .tabs-pill-cards-card-video .tabs-pill-cards-card-image::after {
+    top: 36%;
+    left: 40%;
+    transform: scale(0.7);
+  }
+
+  .tabs-pill-cards .tabs-pill-cards-card-tag {
+    font-size: 14px;
+    line-height: 22px;
+  }
+
+  .tabs-pill-cards .tabs-pill-cards-card-title {
+    font-size: 16px;
+    line-height: 18px;
+  }
+
+  .tabs-pill-cards .tabs-pill-cards-card-meta {
+    display: block;
+  }
+}
+
+@media (width >= 1401px) {
+  .tabs-pill-cards .tabs-pill-cards-list {
+    margin-bottom: 34px;
+  }
+
+  .tabs-pill-cards .tabs-pill-cards-card {
+    gap: 27px;
+  }
+
+  .tabs-pill-cards .tabs-pill-cards-card-image img {
+    height: 269px;
+  }
+}

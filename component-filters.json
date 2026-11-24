@@ -24,7 +24,30 @@
       "table",
       "text",
       "title",
-      "video"
+      "video",
+      "cards-goal-tiles",
+      "cards-announce",
+      "carousel-hero-promo",
+      "cards-contact",
+      "cards-product",
+      "cards-stats",
+      "cards-quick-links",
+      "columns-stat-chart",
+      "carousel-icon-cards",
+      "carousel-testimonial",
+      "tabs-faq-accordion",
+      "cards-promo-tile",
+      "tabs-pill-cards",
+      "cards-pill-links",
+      "form-newsletter",
+      "form-lead-capture",
+      "columns-media",
+      "carousel-product",
+      "cards-journey",
+      "columns-promo-box",
+      "table-orange-header",
+      "cards-icon-feature",
+      "columns-highlights"
     ]
   },
   {
@@ -93,5 +116,152 @@
   {
     "id": "video",
     "components": []
+  },
+  {
+    "id": "cards-announce",
+    "components": [
+      "cards-announce-item"
+    ]
+  },
+  {
+    "id": "cards-contact",
+    "components": [
+      "cards-contact-item"
+    ]
+  },
+  {
+    "id": "cards-goal-tiles",
+    "components": [
+      "cards-goal-tiles-item"
+    ]
+  },
+  {
+    "id": "cards-icon-feature",
+    "components": [
+      "cards-icon-feature-item"
+    ]
+  },
+  {
+    "id": "cards-journey",
+    "components": [
+      "cards-journey-item"
+    ]
+  },
+  {
+    "id": "cards-pill-links",
+    "components": [
+      "cards-pill-links-item"
+    ]
+  },
+  {
+    "id": "cards-product",
+    "components": [
+      "cards-product-item"
+    ]
+  },
+  {
+    "id": "cards-promo-tile",
+    "components": [
+      "cards-promo-tile-item"
+    ]
+  },
+  {
+    "id": "cards-quick-links",
+    "components": [
+      "cards-quick-links-item"
+    ]
+  },
+  {
+    "id": "cards-stats",
+    "components": [
+      "cards-stats-item"
+    ]
+  },
+  {
+    "id": "carousel-hero-promo",
+    "components": [
+      "carousel-hero-promo-item"
+    ]
+  },
+  {
+    "id": "carousel-icon-cards",
+    "components": [
+      "carousel-icon-cards-item"
+    ]
+  },
+  {
+    "id": "carousel-product",
+    "components": [
+      "carousel-product-item"
+    ]
+  },
+  {
+    "id": "carousel-testimonial",
+    "components": [
+      "carousel-testimonial-item"
+    ]
+  },
+  {
+    "id": "columns-highlights",
+    "components": [
+      "column"
+    ]
+  },
+  {
+    "id": "columns-media",
+    "components": [
+      "column"
+    ]
+  },
+  {
+    "id": "columns-promo-box",
+    "components": [
+      "column"
+    ]
+  },
+  {
+    "id": "columns-stat-chart",
+    "components": [
+      "column"
+    ]
+  },
+  {
+    "id": "table-orange-header",
+    "components": [
+      "table-orange-header-row",
+      "table-orange-header-col-2",
+      "table-orange-header-col-3",
+      "table-orange-header-col-4"
+    ]
+  },
+  {
+    "id": "table-orange-header-2-columns",
+    "components": [
+      "table-orange-header-col-2"
+    ]
+  },
+  {
+    "id": "table-orange-header-3-columns",
+    "components": [
+      "table-orange-header-col-3"
+    ]
+  },
+  {
+    "id": "table-orange-header-4-columns",
+    "components": [
+      "table-orange-header-col-4"
+    ]
+  },
+  {
+    "id": "tabs-faq-accordion",
+    "components": [
+      "tabs-faq-accordion-item"
+    ]
+  },
+  {
+    "id": "tabs-pill-cards",
+    "components": [
+      "tabs-pill-cards-item"
+    ]
   }
 ]

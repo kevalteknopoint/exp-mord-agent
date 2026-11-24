@@ -1,0 +1,266 @@
+/* carousel-hero-promo: values measured on https://www.indiafirstlife.com/ (#jsBannerSlider) at 375px and 1440px */
+
+.carousel-hero-promo {
+  position: relative;
+  margin: 0 0 30px;
+}
+
+.carousel-hero-promo .carousel-hero-promo-slides-container {
+  position: relative;
+}
+
+.carousel-hero-promo .carousel-hero-promo-slides,
+.carousel-hero-promo .carousel-hero-promo-indicators {
+  list-style: none;
+  margin: 0;
+  padding: 0;
+}
+
+/* fade slider: every slide sits in the same grid cell, the tallest sets the height */
+.carousel-hero-promo .carousel-hero-promo-slides {
+  display: grid;
+}
+
+.carousel-hero-promo .carousel-hero-promo-slide {
+  grid-area: 1 / 1;
+  display: flex;
+  flex-direction: column;
+  margin: 0;
+  opacity: 0;
+  visibility: hidden;
+  transition: opacity 500ms, visibility 0s 500ms;
+}
+
+.carousel-hero-promo .carousel-hero-promo-slide.active {
+  z-index: 1;
+  opacity: 1;
+  visibility: visible;
+  transition: opacity 500ms, visibility 0s;
+}
+
+/* image: shaped corners are part of the source artwork */
+.carousel-hero-promo .carousel-hero-promo-slide-image p {
+  margin: 0;
+}
+
+.carousel-hero-promo .carousel-hero-promo-slide-image picture {
+  display: flex;
+  justify-content: flex-end;
+}
+
+.carousel-hero-promo .carousel-hero-promo-slide-image img {
+  display: block;
+  width: 100%;
+  height: auto;
+}
+
+/* content: grey shaped panel under the image */
+.carousel-hero-promo .carousel-hero-promo-slide-content {
+  display: grid;
+  align-items: center;
+  padding: 32px 32px 48px;
+  background: url('icons/banner-gray-bg.png') 0 0 repeat;
+  color: var(--ifl-ink);
+}
+
+.carousel-hero-promo .carousel-hero-promo-slide-content > * {
+  margin: 0;
+}
+
+.carousel-hero-promo .carousel-hero-promo-description {
+  order: 1;
+  margin: 0 0 12px;
+  font-size: 20px;
+  font-weight: 500;
+  line-height: 23.2px;
+}
+
+.carousel-hero-promo .carousel-hero-promo-title {
+  order: 2;
+  font-size: var(--body-font-size-s);
+  font-weight: 500;
+  line-height: 16.24px;
+  letter-spacing: -0.2px;
+  color: var(--ifl-ink);
+}
+
+.carousel-hero-promo .carousel-hero-promo-actions {
+  order: 3;
+  display: flex;
+  gap: 10px;
+  padding: 16px 0;
+  border-bottom: 1px solid #d3d3d3;
+}
+
+.carousel-hero-promo .carousel-hero-promo-pretitle {
+  order: 4;
+  margin: 8px 0 0;
+  font-size: var(--body-font-size-xs);
+  font-weight: 500;
+  line-height: 13.92px;
+  color: #9e9a9b;
+}
+
+.carousel-hero-promo .carousel-hero-promo-actions > p {
+  display: flex;
+  flex: 1 1 0;
+  margin: 0;
+}
+
+/* CTAs: first is a filled navy pill, second an outlined pill */
+main .carousel-hero-promo .carousel-hero-promo-actions a.button:any-link {
+  box-sizing: border-box;
+  display: flex;
+  flex: 1 1 auto;
+  align-items: center;
+  justify-content: center;
+  height: 40px;
+  border: 1px solid rgb(0 0 0);
+  border-radius: 24px;
+  padding: 12px 16px;
+  background-color: transparent;
+  color: rgb(0 0 0);
+  font-size: var(--body-font-size-s);
+  font-weight: 400;
+  line-height: 16px;
+  text-align: center;
+  text-decoration: none;
+}
+
+main .carousel-hero-promo .carousel-hero-promo-actions > p:first-child a.button:any-link {
+  border: 0;
+  background-color: var(--ifl-blue-dark);
+  color: var(--ifl-white);
+}
+
+/* dots (below 768px on the source) */
+.carousel-hero-promo .carousel-hero-promo-indicators {
+  position: absolute;
+  top: calc(100% + 16px);
+  left: 0;
+  right: 0;
+  display: flex;
+  justify-content: center;
+  gap: 16px;
+  line-height: 0;
+}
+
+.carousel-hero-promo .carousel-hero-promo-indicator {
+  position: relative;
+  width: 8px;
+  height: 8px;
+}
+
+.carousel-hero-promo .carousel-hero-promo-indicator button {
+  display: block;
+  width: 8px;
+  height: 8px;
+  margin: 0;
+  padding: 0;
+  border: 0;
+  border-radius: 0;
+  background: none;
+  font-size: 0;
+}
+
+.carousel-hero-promo .carousel-hero-promo-indicator button::before {
+  content: '';
+  position: absolute;
+  top: 0;
+  left: 0;
+  width: 8px;
+  height: 8px;
+  border-radius: 50%;
+  background-color: var(--ifl-peach);
+}
+
+.carousel-hero-promo .carousel-hero-promo-indicator button[aria-current='true']::before {
+  width: 10px;
+  height: 10px;
+  background-color: var(--ifl-orange);
+}
+
+/* arrows (768px and up on the source) */
+.carousel-hero-promo .carousel-hero-promo-navigation {
+  display: none;
+}
+
+/* stylelint-disable-next-line no-descending-specificity */
+.carousel-hero-promo .carousel-hero-promo-navigation button {
+  position: absolute;
+  top: calc(70% - 10px);
+  width: 40px;
+  height: 41px;
+  margin: 0;
+  padding: 0;
+  border: 0;
+  border-radius: 0;
+  background: url('icons/left-arrow-btn.png') center / 40px 41px no-repeat;
+  font-size: 0;
+  cursor: pointer;
+}
+
+.carousel-hero-promo .carousel-hero-promo-navigation .carousel-hero-promo-prev {
+  left: 75px;
+}
+
+.carousel-hero-promo .carousel-hero-promo-navigation .carousel-hero-promo-next {
+  /* source: 20px box at right 75px with a 40px icon overflowing it */
+  right: 55px;
+  background-image: url('icons/right-arrow-btn.png');
+}
+
+.carousel-hero-promo .carousel-hero-promo-navigation button[aria-disabled='true'] {
+  opacity: 0.25;
+  cursor: default;
+}
+
+@media (width >= 768px) {
+  .carousel-hero-promo .carousel-hero-promo-navigation {
+    position: absolute;
+    inset: 0;
+    z-index: 2;
+    display: block;
+    pointer-events: none;
+  }
+
+  .carousel-hero-promo .carousel-hero-promo-navigation button {
+    pointer-events: auto;
+  }
+
+  .carousel-hero-promo .carousel-hero-promo-controls {
+    display: none;
+  }
+}
+
+@media (width >= 900px) {
+  .carousel-hero-promo .carousel-hero-promo-slide-image img {
+    width: 93%;
+    aspect-ratio: 679 / 292;
+  }
+
+  .carousel-hero-promo .carousel-hero-promo-slide-content {
+    justify-content: center;
+    padding: 40px 108px 40px 160px;
+    background: url('icons/banner-gray-bg.png') 100% 50% / 97.2% 100% no-repeat;
+  }
+
+  .carousel-hero-promo .carousel-hero-promo-description {
+    margin: 0 0 8px;
+    font-size: var(--heading-font-size-xl);
+    line-height: 34.56px;
+  }
+
+  .carousel-hero-promo .carousel-hero-promo-actions {
+    gap: 16px;
+    padding: 16px 0 24px;
+  }
+
+  .carousel-hero-promo .carousel-hero-promo-actions > p {
+    flex: 0 0 auto;
+  }
+
+  main .carousel-hero-promo .carousel-hero-promo-actions a.button:any-link {
+    padding: 12px 24px;
+  }
+}

@@ -1,0 +1,21 @@
+{
+  "variantName": "columns-promo-box",
+  "baseBlock": "columns",
+  "canonicalModel": "standalone",
+  "sourceUrl": "https://www.indiafirstlife.com/term-insurance-plans",
+  "path": "blocks/indiafirstlife/columns-promo-box/",
+  "visualCharacteristics": {
+    "purpose": "Promotional call-to-action box: illustration beside an optional eyebrow, heading, paragraph and one or two CTA buttons",
+    "layout": "contained rounded box; two columns desktop (illustration ~30%), stacked mobile",
+    "itemLayout": "illustration left, text and CTAs right"
+  },
+  "contentPattern": {
+    "structure": "one row, two columns: column 1: illustration | column 2: optional eyebrow paragraph, H2, paragraph, 1-2 CTA links (bold = primary, italic = secondary)"
+  },
+  "options": [],
+  "memberVariantIds": [
+    "columns-promo-box"
+  ],
+  "usage": "\"Explore IndiaFirst Life Super Protection Plan\", \"Calculate Your Term Insurance Premiums Now\" and \"Talk to an Advisor\" promo boxes on /term-insurance-plans.",
+  "reuseGuidance": "Reuse columns-promo-box for any boxed illustration + heading + CTA promo; add an option class instead of forking for colour or spacing differences."
+}

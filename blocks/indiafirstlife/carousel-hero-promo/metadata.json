@@ -1,0 +1,21 @@
+{
+  "variantName": "carousel-hero-promo",
+  "baseBlock": "carousel",
+  "canonicalModel": "collection",
+  "sourceUrl": "https://www.indiafirstlife.com/",
+  "path": "blocks/indiafirstlife/carousel-hero-promo/",
+  "visualCharacteristics": {
+    "purpose": "Promotional banner slider: image, title, eyebrow/date and two CTAs per slide, with prev/next and dot controls",
+    "layout": "single-slide slider with arrows and dots",
+    "itemLayout": "image on top, text and CTAs below"
+  },
+  "contentPattern": {
+    "structure": "banner image | H2 title, eyebrow/date paragraph, two CTA links"
+  },
+  "options": [],
+  "memberVariantIds": [
+    "carousel-hero-promo"
+  ],
+  "usage": "Homepage promo slider.",
+  "reuseGuidance": "Reuse carousel-hero-promo wherever the same content pattern (banner image | H2 title, eyebrow/date paragraph, two CTA links) appears; add an option class instead of forking for colour or spacing differences."
+}

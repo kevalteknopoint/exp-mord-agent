@@ -1,0 +1,1132 @@
+{
+  "templates": [
+    {
+      "name": "home",
+      "urls": [
+        "https://www.indiafirstlife.com/"
+      ],
+      "representativeUrl": "https://www.indiafirstlife.com/",
+      "description": "IndiaFirst Life homepage: goal tiles + promo slider hero, product plans, stats, service desk, calculators, testimonials, FAQs, knowledge center, newsletter",
+      "blocks": [
+        {
+          "name": "cards-goal-tiles",
+          "instances": [
+            ".banner-cards"
+          ]
+        },
+        {
+          "name": "cards-announce",
+          "instances": [
+            ".banner-desclaimer"
+          ]
+        },
+        {
+          "name": "carousel-hero-promo",
+          "instances": [
+            "#jsBannerSlider",
+            ".jsBannerSlider .cmp-container"
+          ]
+        },
+        {
+          "name": "cards-contact",
+          "instances": [
+            ".contact-info-main",
+            ".cmp-experiencefragment--contact-details-cards .layoutCont"
+          ]
+        },
+        {
+          "name": "cards-product",
+          "instances": [
+            ".contentfragmentlist.insurance-container"
+          ]
+        },
+        {
+          "name": "cards-stats",
+          "instances": [
+            ".why-ifl-container .ifl-teaser-wrap"
+          ]
+        },
+        {
+          "name": "cards-quick-links",
+          "instances": [
+            ".redirection-card .rc-card-wrapper"
+          ]
+        },
+        {
+          "name": "columns-stat-chart",
+          "instances": [
+            ".compassionate-claim-main-container .teaser-with-picture-tag"
+          ]
+        },
+        {
+          "name": "carousel-icon-cards",
+          "instances": [
+            ".calci-card-section .calci-card-section__wrapper"
+          ]
+        },
+        {
+          "name": "carousel-testimonial",
+          "instances": [
+            ".reallifestories-cmp"
+          ]
+        },
+        {
+          "name": "tabs-faq-accordion",
+          "instances": [
+            ".faq-component .tabs.panelcontainer"
+          ]
+        },
+        {
+          "name": "cards-promo-tile",
+          "instances": [
+            ".insurance-kitab .cmp-container"
+          ]
+        },
+        {
+          "name": "tabs-pill-cards",
+          "instances": [
+            ".knowledgecenter .knowledgecenter-main"
+          ]
+        },
+        {
+          "name": "cards-pill-links",
+          "instances": [
+            ".frequently-searched-main .fs-main"
+          ]
+        },
+        {
+          "name": "form-newsletter",
+          "instances": [
+            ".ifl-newsletter"
+          ]
+        }
+      ],
+      "urlPattern": "/",
+      "sections": [
+        {
+          "id": "section-1",
+          "name": "Hero: goals and promo slider",
+          "selector": [
+            ".box-container.banner"
+          ],
+          "style": "split",
+          "blocks": [
+            "cards-goal-tiles",
+            "cards-announce",
+            "carousel-hero-promo"
+          ],
+          "defaultContent": [
+            ".banner__left-text"
+          ]
+        },
+        {
+          "id": "section-2",
+          "name": "Contact strip",
+          "selector": [
+            ".contact-info"
+          ],
+          "style": "dark-blue",
+          "blocks": [
+            "cards-contact"
+          ],
+          "defaultContent": []
+        },
+        {
+          "id": "section-3",
+          "name": "Our Life Insurance Plans",
+          "selector": [
+            ".ifl-insurance-plans"
+          ],
+          "style": "peach",
+          "blocks": [
+            "cards-product"
+          ],
+          "defaultContent": [
+            ".ifl-insurance-plans .ifl-title"
+          ]
+        },
+        {
+          "id": "section-4",
+          "name": "Why Choose IndiaFirst Life",
+          "selector": [
+            ".why-ifl-container"
+          ],
+          "style": null,
+          "blocks": [
+            "cards-stats"
+          ],
+          "defaultContent": [
+            ".why-ifl-container .title-with-buttons"
+          ]
+        },
+        {
+          "id": "section-5",
+          "name": "Customer Service Desk",
+          "selector": [
+            ".redirection-card"
+          ],
+          "style": "peach",
+          "blocks": [
+            "cards-quick-links"
+          ],
+          "defaultContent": [
+            ".redirection-card .rc-title"
+          ]
+        },
+        {
+          "id": "section-6",
+          "name": "Claim settlement ratio",
+          "selector": [
+            ".compassionate-claim-main-container"
+          ],
+          "style": null,
+          "blocks": [
+            "columns-stat-chart"
+          ],
+          "defaultContent": []
+        },
+        {
+          "id": "section-7",
+          "name": "Calculators slider",
+          "selector": [
+            ".calci-card-section"
+          ],
+          "style": null,
+          "blocks": [
+            "carousel-icon-cards"
+          ],
+          "defaultContent": [
+            ".calci-card-section .ifl-title"
+          ]
+        },
+        {
+          "id": "section-8",
+          "name": "Testimonials",
+          "selector": [
+            ".reallifestories-cmp"
+          ],
+          "style": null,
+          "blocks": [
+            "carousel-testimonial"
+          ],
+          "defaultContent": []
+        },
+        {
+          "id": "section-9",
+          "name": "Life Insurance FAQs",
+          "selector": [
+            ".faq-component"
+          ],
+          "style": null,
+          "blocks": [
+            "tabs-faq-accordion"
+          ],
+          "defaultContent": [
+            ".faq-component > .cmp-container > .teaser",
+            ".faq-component .button"
+          ]
+        },
+        {
+          "id": "section-10",
+          "name": "Insurance ki Kitaab and India's Firsts promos",
+          "selector": [
+            ".insurance-kitab"
+          ],
+          "style": null,
+          "blocks": [
+            "cards-promo-tile"
+          ],
+          "defaultContent": []
+        },
+        {
+          "id": "section-11",
+          "name": "Knowledge Center",
+          "selector": [
+            ".knowledgecenter"
+          ],
+          "style": null,
+          "blocks": [
+            "tabs-pill-cards"
+          ],
+          "defaultContent": [
+            ".knowledgecenter .kldc-title"
+          ]
+        },
+        {
+          "id": "section-12",
+          "name": "Most Searched Terms",
+          "selector": [
+            ".frequently-searched-main"
+          ],
+          "style": null,
+          "blocks": [
+            "cards-pill-links"
+          ],
+          "defaultContent": [
+            ".frequently-searched-main > .cmp-container > .teaser"
+          ]
+        },
+        {
+          "id": "section-13",
+          "name": "Contact cards",
+          "selector": [
+            ".cmp-experiencefragment--contact-details-cards"
+          ],
+          "style": null,
+          "blocks": [
+            "cards-contact"
+          ],
+          "defaultContent": []
+        },
+        {
+          "id": "section-14",
+          "name": "Newsletter subscribe",
+          "selector": [
+            ".ifl-newsletter"
+          ],
+          "style": "peach",
+          "blocks": [
+            "form-newsletter"
+          ],
+          "defaultContent": []
+        }
+      ]
+    },
+    {
+      "name": "term-insurance-plans",
+      "urls": [
+        "https://www.indiafirstlife.com/term-insurance-plans"
+      ],
+      "representativeUrl": "https://www.indiafirstlife.com/term-insurance-plans",
+      "description": "IndiaFirst Life term insurance product/category page: intro + quote form hero, anchor nav, long-form guide sections with orange-header tables, icon-card sliders, product slider, journey cards, promo boxes, FAQs, calculators, reviews, knowledge center, pill links, contact cards, newsletter",
+      "blocks": [
+        {
+          "name": "form-lead-capture",
+          "instances": [
+            ".category-page-form .category-form-wrapper",
+            ".banner-form-container .get-back-tab"
+          ]
+        },
+        {
+          "name": "columns-media",
+          "instances": [
+            ".features-term-insu-container-revamp .features-term-insu-container",
+            ".term-plan-work .teaser",
+            ".new-insurance-plan-section .teaser",
+            ".left_right_section:has(.right_container-disclaimer)"
+          ]
+        },
+        {
+          "name": "carousel-icon-cards",
+          "instances": [
+            ".banner-cards-carousel",
+            ".calci-card-section__wrapper:not(:has(> #container-82c21637f3))",
+            "#benefits .how-to-buy-main"
+          ]
+        },
+        {
+          "name": "cards-icon-feature",
+          "instances": [
+            ".how-to-buyspacing .how-to-buy-main",
+            ".calci-card-section__wrapper:has(> #container-82c21637f3)",
+            ".cards-with-direction-cont",
+            ".how-to-buybg-light .how-to-buy-main"
+          ]
+        },
+        {
+          "name": "carousel-product",
+          "instances": [
+            ".explore-our-term-plan-container .term-plan-main"
+          ]
+        },
+        {
+          "name": "cards-journey",
+          "instances": [
+            ".visualize-your-plan-container .visualize-your-plan-tabs"
+          ]
+        },
+        {
+          "name": "columns-promo-box",
+          "instances": [
+            ".calculate-premium-with-bg .teaser",
+            ".talk-to-advisory .teaser"
+          ]
+        },
+        {
+          "name": "table-orange-header",
+          "instances": [
+            ".document_table table"
+          ]
+        },
+        {
+          "name": "tabs-faq-accordion",
+          "instances": [
+            ".faq-component .tabs.panelcontainer"
+          ]
+        },
+        {
+          "name": "columns-highlights",
+          "instances": [
+            ".benefit-light-orange-container .teaser-with-picture-tag"
+          ]
+        },
+        {
+          "name": "carousel-testimonial",
+          "instances": [
+            ".cmp-experiencefragment--customer-reviews .customerReviews"
+          ]
+        },
+        {
+          "name": "tabs-pill-cards",
+          "instances": [
+            ".knowledgecenter .knowledgecenter-main"
+          ]
+        },
+        {
+          "name": "cards-pill-links",
+          "instances": [
+            ".frequently-searched-main .fs-main"
+          ]
+        },
+        {
+          "name": "cards-contact",
+          "instances": [
+            ".cmp-experiencefragment--contact-details-cards .layoutCont"
+          ]
+        },
+        {
+          "name": "form-newsletter",
+          "instances": [
+            ".ifl-newsletter"
+          ]
+        }
+      ],
+      "urlPattern": "/*",
+      "sections": [
+        {
+          "id": "section-1",
+          "name": "Hero: term insurance intro + quote form",
+          "selector": [
+            ".box-container:has(> .cmp-container #overview)",
+            "body > div.container.responsivegrid.aem-GridColumn.aem-GridColumn--default--12:nth-of-type(3) > div.cmp-container > div.aem-Grid.aem-Grid--12.aem-Grid--default--12 > div:has(h1)"
+          ],
+          "style": "split",
+          "blocks": [
+            "form-lead-capture"
+          ],
+          "defaultContent": [
+            ".term-insurance-banner-left .radiance-smart-invest-plan-teser"
+          ]
+        },
+        {
+          "id": "section-2",
+          "name": "In-page anchor navigation",
+          "selector": [
+            ".learn-over-view-filter-cont",
+            "body > div.container.responsivegrid.aem-GridColumn.aem-GridColumn--default--12:nth-of-type(3) > div.cmp-container > div.aem-Grid.aem-Grid--12.aem-Grid--default--12 > div.learn-over-view-filter-cont"
+          ],
+          "style": "anchor-nav",
+          "blocks": [],
+          "defaultContent": [
+            ".learn-over-view-filter-cont .learno-filter-main-container"
+          ]
+        },
+        {
+          "id": "section-3",
+          "name": "What is Term Insurance? (peach band)",
+          "selector": [
+            ".features-term-insu-container-revamp",
+            "body > div.container.responsivegrid.aem-GridColumn.aem-GridColumn--default--12:nth-of-type(3) > div.cmp-container > div.aem-Grid.aem-Grid--12.aem-Grid--default--12 > div.features-term-insu-container"
+          ],
+          "style": "peach",
+          "blocks": [
+            "columns-media",
+            "carousel-icon-cards"
+          ],
+          "defaultContent": []
+        },
+        {
+          "id": "section-4",
+          "name": "What are the Benefits of Term Insurance?",
+          "selector": [
+            ".cards-describing-points:has(> #features)",
+            "body > div.container.responsivegrid.aem-GridColumn.aem-GridColumn--default--12:nth-of-type(3) > div.cmp-container > div.aem-Grid.aem-Grid--12.aem-Grid--default--12 > div.cards-describing-points"
+          ],
+          "style": null,
+          "blocks": [
+            "carousel-icon-cards"
+          ],
+          "defaultContent": [
+            "#features .features-title-fullwidth"
+          ]
+        },
+        {
+          "id": "section-5",
+          "name": "Protect Their Tomorrow - call-back form",
+          "selector": [
+            ".box-container.left_right_section:has(.right_container)",
+            "body > div.container.responsivegrid.aem-GridColumn.aem-GridColumn--default--12:nth-of-type(3) > div.cmp-container > div.aem-Grid.aem-Grid--12.aem-Grid--default--12 > div.left_right_section"
+          ],
+          "style": "split-heading",
+          "blocks": [
+            "form-lead-capture"
+          ],
+          "defaultContent": [
+            ".box-container.left_right_section:has(.right_container) .left_container",
+            ".box-container.left_right_section .right_container"
+          ]
+        },
+        {
+          "id": "section-6",
+          "name": "Explore IndiaFirst Term Insurance Plans",
+          "selector": [
+            ".explore-our-term-plan-container",
+            "body > div.container.responsivegrid.aem-GridColumn.aem-GridColumn--default--12:nth-of-type(3) > div.cmp-container > div.container.responsivegrid.box-container.pdtb-32-mb-16.explore-our-term-plan-container.aem-GridColumn.aem-GridColumn--default--12"
+          ],
+          "style": "peach",
+          "blocks": [
+            "carousel-product"
+          ],
+          "defaultContent": [
+            ".explore-our-term-plan-teaser-text"
+          ]
+        },
+        {
+          "id": "section-7",
+          "name": "Why Should You Buy Term Insurance?",
+          "selector": [
+            ".cards-describing-points:has(> #things)",
+            "body > div.container.responsivegrid.aem-GridColumn.aem-GridColumn--default--12:nth-of-type(3) > div.cmp-container > div.container.responsivegrid.pdtb-32-mb-16.cards-describing-points.calci-card-section-bg.jsBannerSlider.aem-GridColumn.aem-GridColumn--default--12:nth-of-type(3)"
+          ],
+          "style": "light-grey",
+          "blocks": [
+            "carousel-icon-cards"
+          ],
+          "defaultContent": [
+            "#things .features-term-insu-container"
+          ]
+        },
+        {
+          "id": "section-8",
+          "name": "How Does A Term Plan Work?",
+          "selector": [
+            ".term-plan-work",
+            "body > div.container.responsivegrid.aem-GridColumn.aem-GridColumn--default--12:nth-of-type(3) > div.cmp-container > div.container.responsivegrid.box-container.pdtb-40-mb-24.term-plan-work.aem-GridColumn.aem-GridColumn--default--12"
+          ],
+          "style": null,
+          "blocks": [
+            "columns-media"
+          ],
+          "defaultContent": [
+            "#explore > .text"
+          ]
+        },
+        {
+          "id": "section-9",
+          "name": "Illustration: Ronith's story",
+          "selector": [
+            ".visualize-your-plan-container",
+            "body > div.container.responsivegrid.aem-GridColumn.aem-GridColumn--default--12:nth-of-type(3) > div.cmp-container > div.container.responsivegrid.box-container.visualize-your-plan-container.aem-GridColumn.aem-GridColumn--default--12"
+          ],
+          "style": null,
+          "blocks": [
+            "cards-journey"
+          ],
+          "defaultContent": [
+            ".visualize-your-plan-text"
+          ]
+        },
+        {
+          "id": "section-10",
+          "name": "Explore IndiaFirst Life Super Protection Plan (promo box)",
+          "selector": [
+            "div.container.responsivegrid:has(> #container-9ad5e35d05)",
+            "body > div.container.responsivegrid.aem-GridColumn.aem-GridColumn--default--12:nth-of-type(3) > div.cmp-container > div.container.responsivegrid.box-container.pdtb-32-mb-16.calculate-premium-with-bg.aem-GridColumn.aem-GridColumn--default--12"
+          ],
+          "style": "light-blue",
+          "blocks": [
+            "columns-promo-box"
+          ],
+          "defaultContent": []
+        },
+        {
+          "id": "section-11",
+          "name": "What are the Types of Term Insurance Plans?",
+          "selector": [
+            "div.container.responsivegrid:has(> #howbuy #container-d2e8a533dd)",
+            "body > div.container.responsivegrid.aem-GridColumn.aem-GridColumn--default--12:nth-of-type(3) > div.cmp-container > div.container.responsivegrid.aem-GridColumn.aem-GridColumn--default--12:nth-of-type(8)"
+          ],
+          "style": "light-blue",
+          "blocks": [
+            "table-orange-header"
+          ],
+          "defaultContent": [
+            "div.container.responsivegrid:has(> #howbuy #container-d2e8a533dd) > .cmp-container > .box-container:not(.document_table_container)"
+          ]
+        },
+        {
+          "id": "section-12",
+          "name": "Payout Options in Term Life Insurance",
+          "selector": [
+            "div.container.responsivegrid:has(> #howbuy #container-5cf9eda4b7)",
+            "body > div.container.responsivegrid.aem-GridColumn.aem-GridColumn--default--12:nth-of-type(3) > div.cmp-container > div.container.responsivegrid.aem-GridColumn.aem-GridColumn--default--12:nth-of-type(10)"
+          ],
+          "style": "light-blue",
+          "blocks": [
+            "table-orange-header"
+          ],
+          "defaultContent": [
+            "div.container.responsivegrid:has(> #howbuy #container-5cf9eda4b7) > .cmp-container > .box-container:not(.document_table_container)"
+          ]
+        },
+        {
+          "id": "section-13",
+          "name": "What is a Term Insurance Rider?",
+          "selector": [
+            "div.container.responsivegrid:has(> #container-464755633f)",
+            "body > div.container.responsivegrid.aem-GridColumn.aem-GridColumn--default--12:nth-of-type(3) > div.cmp-container > div.container.responsivegrid.box-container.pdtb-32-mb-16.aem-GridColumn.aem-GridColumn--default--12:nth-of-type(11)"
+          ],
+          "style": null,
+          "blocks": [],
+          "defaultContent": [
+            "#container-464755633f > .title",
+            "#container-464755633f > .teaser"
+          ]
+        },
+        {
+          "id": "section-14",
+          "name": "Common Types Of Term Insurance Riders",
+          "selector": [
+            "div.container.responsivegrid:has(> #container-8ce3c8cf7f)",
+            "body > div.container.responsivegrid.aem-GridColumn.aem-GridColumn--default--12:nth-of-type(3) > div.cmp-container > div.container.responsivegrid.box-container.aem-GridColumn.aem-GridColumn--default--12:nth-of-type(12)"
+          ],
+          "style": null,
+          "blocks": [],
+          "defaultContent": [
+            "#container-8ce3c8cf7f > .title",
+            "#container-8ce3c8cf7f > .teaser"
+          ]
+        },
+        {
+          "id": "section-15",
+          "name": "Inclusions & Exclusions of Term Insurance",
+          "selector": [
+            "div.container.responsivegrid:has(> #howbuy #container-cbc87adbd0)",
+            "body > div.container.responsivegrid.aem-GridColumn.aem-GridColumn--default--12:nth-of-type(3) > div.cmp-container > div.container.responsivegrid.aem-GridColumn.aem-GridColumn--default--12:nth-of-type(13)"
+          ],
+          "style": "light-blue",
+          "blocks": [
+            "table-orange-header"
+          ],
+          "defaultContent": [
+            "div.container.responsivegrid:has(> #howbuy #container-cbc87adbd0) > .cmp-container > .box-container:not(.document_table_container)",
+            "div.container.responsivegrid:has(> #howbuy #container-cbc87adbd0) .document_table h3"
+          ]
+        },
+        {
+          "id": "section-16",
+          "name": "Who should buy a Term Insurance Plan?",
+          "selector": [
+            ".cards-describing-points:has(> #whobuy)",
+            "body > div.container.responsivegrid.aem-GridColumn.aem-GridColumn--default--12:nth-of-type(3) > div.cmp-container > div.container.responsivegrid.pdtb-32-mb-16.cards-describing-points.calci-card-section-bg.jsBannerSlider.aem-GridColumn.aem-GridColumn--default--12:nth-of-type(14)"
+          ],
+          "style": "light-grey",
+          "blocks": [
+            "carousel-icon-cards"
+          ],
+          "defaultContent": [
+            "#whobuy .features-term-insu-container"
+          ]
+        },
+        {
+          "id": "section-17",
+          "name": "Important Life Stages to Buy Term Life Insurance",
+          "selector": [
+            "div.container.responsivegrid:has(> #container-08734ea5cb)",
+            "body > div.container.responsivegrid.aem-GridColumn.aem-GridColumn--default--12:nth-of-type(3) > div.cmp-container > div.container.responsivegrid.box-container.pdtb-32-mb-16.aem-GridColumn.aem-GridColumn--default--12:nth-of-type(15)"
+          ],
+          "style": null,
+          "blocks": [],
+          "defaultContent": [
+            "#container-08734ea5cb > .title",
+            "#container-08734ea5cb > .teaser"
+          ]
+        },
+        {
+          "id": "section-18",
+          "name": "When Should I Buy a Term Insurance Plan?",
+          "selector": [
+            "div.container.responsivegrid:has(> #glossary #container-85d39705ec)",
+            "body > div.container.responsivegrid.aem-GridColumn.aem-GridColumn--default--12:nth-of-type(3) > div.cmp-container > div.container.responsivegrid.aem-GridColumn.aem-GridColumn--default--12:nth-of-type(16)"
+          ],
+          "style": "light-blue",
+          "blocks": [
+            "table-orange-header"
+          ],
+          "defaultContent": [
+            "div.container.responsivegrid:has(> #glossary #container-85d39705ec) > .cmp-container > .box-container:not(.document_table_container)",
+            "div.container.responsivegrid:has(> #glossary #container-85d39705ec) .document_table table ~ p"
+          ]
+        },
+        {
+          "id": "section-19",
+          "name": "How to Buy the Best Term Insurance Plan in India?",
+          "selector": [
+            ".how-to-buybg:has(> #benefits)",
+            "body > div.container.responsivegrid.aem-GridColumn.aem-GridColumn--default--12:nth-of-type(3) > div.cmp-container > div.container.responsivegrid.pdtb-40-mb-24.key-features-main.how-to-buybg.aem-GridColumn.aem-GridColumn--default--12:nth-of-type(17)"
+          ],
+          "style": "dark-peach",
+          "blocks": [
+            "carousel-icon-cards"
+          ],
+          "defaultContent": [
+            "#benefits > .box-container > .cmp-container > .title",
+            "#benefits > .box-container > .cmp-container > .text"
+          ]
+        },
+        {
+          "id": "section-20",
+          "name": "What are Documents Required for Term Insurance?",
+          "selector": [
+            "div.container.responsivegrid:has(> #pensionvsppf)",
+            "body > div.container.responsivegrid.aem-GridColumn.aem-GridColumn--default--12:nth-of-type(3) > div.cmp-container > div.container.responsivegrid.aem-GridColumn.aem-GridColumn--default--12:nth-of-type(18)"
+          ],
+          "style": "light-blue",
+          "blocks": [
+            "table-orange-header"
+          ],
+          "defaultContent": [
+            "div.container.responsivegrid:has(> #pensionvsppf) > .cmp-container > .box-container:not(.document_table_container)"
+          ]
+        },
+        {
+          "id": "section-21",
+          "name": "KYC Documents Required for Term Insurance",
+          "selector": [
+            "div.container.responsivegrid:has(> #glossary #container-50b620de86)",
+            "body > div.container.responsivegrid.aem-GridColumn.aem-GridColumn--default--12:nth-of-type(3) > div.cmp-container > div.container.responsivegrid.aem-GridColumn.aem-GridColumn--default--12:nth-of-type(20)"
+          ],
+          "style": "light-blue",
+          "blocks": [
+            "table-orange-header"
+          ],
+          "defaultContent": [
+            "div.container.responsivegrid:has(> #glossary #container-50b620de86) > .cmp-container > .box-container:not(.document_table_container)"
+          ]
+        },
+        {
+          "id": "section-22",
+          "name": "Common Mistakes to Avoid",
+          "selector": [
+            "div.container.responsivegrid:has(> #glossary #container-b7a2827137)",
+            "body > div.container.responsivegrid.aem-GridColumn.aem-GridColumn--default--12:nth-of-type(3) > div.cmp-container > div.container.responsivegrid.aem-GridColumn.aem-GridColumn--default--12:nth-of-type(21)"
+          ],
+          "style": "light-blue",
+          "blocks": [
+            "table-orange-header"
+          ],
+          "defaultContent": [
+            "div.container.responsivegrid:has(> #glossary #container-b7a2827137) > .cmp-container > .box-container:not(.document_table_container)"
+          ]
+        },
+        {
+          "id": "section-23",
+          "name": "Calculate Your Term Insurance Premiums Now (promo box)",
+          "selector": [
+            ".calculate-premium-with-bg:has(> #advisor)",
+            "body > div.container.responsivegrid.aem-GridColumn.aem-GridColumn--default--12:nth-of-type(3) > div.cmp-container > div.container.responsivegrid.box-container.pdtb-40-mb-24.calculate-premium-with-bg.aem-GridColumn.aem-GridColumn--default--12"
+          ],
+          "style": "light-blue",
+          "blocks": [
+            "columns-promo-box"
+          ],
+          "defaultContent": []
+        },
+        {
+          "id": "section-24",
+          "name": "How Can I Determine the Right Term Insurance Cover Amount?",
+          "selector": [
+            ".how-to-buyspacing",
+            "body > div.container.responsivegrid.aem-GridColumn.aem-GridColumn--default--12:nth-of-type(3) > div.cmp-container > div.container.responsivegrid.how-to-buyspacing.aem-GridColumn.aem-GridColumn--default--12"
+          ],
+          "style": "dark-peach",
+          "blocks": [
+            "cards-icon-feature"
+          ],
+          "defaultContent": [
+            "#steps .box-container > .cmp-container > .title",
+            "#steps .box-container > .cmp-container > .text"
+          ]
+        },
+        {
+          "id": "section-25",
+          "name": "Which Factors Affect Term Insurance Premiums?",
+          "selector": [
+            "div.container.responsivegrid:has(> #glossary #container-f30fa490fa)",
+            "body > div.container.responsivegrid.aem-GridColumn.aem-GridColumn--default--12:nth-of-type(3) > div.cmp-container > div.container.responsivegrid.aem-GridColumn.aem-GridColumn--default--12:nth-of-type(24)"
+          ],
+          "style": "light-blue",
+          "blocks": [
+            "table-orange-header"
+          ],
+          "defaultContent": [
+            "div.container.responsivegrid:has(> #glossary #container-f30fa490fa) > .cmp-container > .box-container:not(.document_table_container)"
+          ]
+        },
+        {
+          "id": "section-26",
+          "name": "Tips to lower premiums",
+          "selector": [
+            "div.container.responsivegrid:has(> #container-ac3ed3faca)",
+            "body > div.container.responsivegrid.aem-GridColumn.aem-GridColumn--default--12:nth-of-type(3) > div.cmp-container > div.container.responsivegrid.box-container.pdtb-40-mb-24.aem-GridColumn.aem-GridColumn--default--12:nth-of-type(25)"
+          ],
+          "style": null,
+          "blocks": [],
+          "defaultContent": [
+            "#container-ac3ed3faca > .text"
+          ]
+        },
+        {
+          "id": "section-27",
+          "name": "What Are the Term Insurance Eligibility Criteria?",
+          "selector": [
+            ".cards-describing-points:has(> #types)",
+            "body > div.container.responsivegrid.aem-GridColumn.aem-GridColumn--default--12:nth-of-type(3) > div.cmp-container > div.container.responsivegrid.pdtb-32-mb-16.cards-describing-points.calci-card-section-bg.jsBannerSlider.aem-GridColumn.aem-GridColumn--default--12:nth-of-type(26)"
+          ],
+          "style": "light-grey",
+          "blocks": [
+            "carousel-icon-cards"
+          ],
+          "defaultContent": [
+            "#types .features-term-insu-container",
+            "#types .calci-card-section > .cmp-container > .text"
+          ]
+        },
+        {
+          "id": "section-28",
+          "name": "How to Choose the Best Term Insurance Plan in India?",
+          "selector": [
+            "div.container.responsivegrid:has(> #benefits #container-6bd4f35612)",
+            "body > div.container.responsivegrid.aem-GridColumn.aem-GridColumn--default--12:nth-of-type(3) > div.cmp-container > div.container.responsivegrid.box-container.pdtb-32-mb-16.cards-describing-points.jsBannerSlider.aem-GridColumn.aem-GridColumn--default--12:nth-of-type(27)"
+          ],
+          "style": null,
+          "blocks": [
+            "carousel-icon-cards"
+          ],
+          "defaultContent": [
+            "#container-6496972ecf > .title",
+            "#container-6496972ecf > .text"
+          ]
+        },
+        {
+          "id": "section-29",
+          "name": "Choose the Best Term Insurance Plan as per Your Needs",
+          "selector": [
+            "div.container.responsivegrid:has(> #benefits #container-68c3b9b032)",
+            "body > div.container.responsivegrid.aem-GridColumn.aem-GridColumn--default--12:nth-of-type(3) > div.cmp-container > div.container.responsivegrid.box-container.pdtb-32-mb-16.cards-describing-points.jsBannerSlider.aem-GridColumn.aem-GridColumn--default--12:nth-of-type(28)"
+          ],
+          "style": null,
+          "blocks": [
+            "cards-icon-feature"
+          ],
+          "defaultContent": [
+            "#container-d8cb905bb7 > .title"
+          ]
+        },
+        {
+          "id": "section-30",
+          "name": "Factors to Consider Before Buying a Term Insurance Plan",
+          "selector": [
+            "div.container.responsivegrid:has(> #benefits #container-a5d9d06da5)",
+            "body > div.container.responsivegrid.aem-GridColumn.aem-GridColumn--default--12:nth-of-type(3) > div.cmp-container > div.container.responsivegrid.box-container.pdtb-32-mb-16.cards-describing-points.jsBannerSlider.aem-GridColumn.aem-GridColumn--default--12:nth-of-type(29)"
+          ],
+          "style": null,
+          "blocks": [
+            "carousel-icon-cards"
+          ],
+          "defaultContent": [
+            "#container-fd2155edf3 > .title",
+            "#container-fd2155edf3 > .text"
+          ]
+        },
+        {
+          "id": "section-31",
+          "name": "How To Choose the Right Duration",
+          "selector": [
+            "div.container.responsivegrid:has(> #glossary #container-2b287897f4)",
+            "body > div.container.responsivegrid.aem-GridColumn.aem-GridColumn--default--12:nth-of-type(3) > div.cmp-container > div.container.responsivegrid.aem-GridColumn.aem-GridColumn--default--12:nth-of-type(30)"
+          ],
+          "style": "light-blue",
+          "blocks": [
+            "table-orange-header"
+          ],
+          "defaultContent": [
+            "div.container.responsivegrid:has(> #glossary #container-2b287897f4) > .cmp-container > .box-container:not(.document_table_container)"
+          ]
+        },
+        {
+          "id": "section-32",
+          "name": "Tips for choosing duration",
+          "selector": [
+            "div.container.responsivegrid:has(> #container-e40bd4a9ff)",
+            "body > div.container.responsivegrid.aem-GridColumn.aem-GridColumn--default--12:nth-of-type(3) > div.cmp-container > div.container.responsivegrid.box-container.aem-GridColumn.aem-GridColumn--default--12:nth-of-type(31)"
+          ],
+          "style": null,
+          "blocks": [],
+          "defaultContent": [
+            "#container-e40bd4a9ff > .teaser"
+          ]
+        },
+        {
+          "id": "section-33",
+          "name": "Claim Settlement Process",
+          "selector": [
+            "div.container.responsivegrid:has(> #claims)",
+            "body > div.container.responsivegrid.aem-GridColumn.aem-GridColumn--default--12:nth-of-type(3) > div.cmp-container > div.container.responsivegrid.aem-GridColumn.aem-GridColumn--default--12:nth-of-type(32)"
+          ],
+          "style": "peach",
+          "blocks": [
+            "cards-icon-feature"
+          ],
+          "defaultContent": [
+            "#claims .box-container > .cmp-container > .title",
+            "#claims .box-container > .cmp-container > .text"
+          ]
+        },
+        {
+          "id": "section-34",
+          "name": "Documents Required To Process A Term Insurance Claim",
+          "selector": [
+            ".new-insurance-plan-section",
+            "body > div.container.responsivegrid.aem-GridColumn.aem-GridColumn--default--12:nth-of-type(3) > div.cmp-container > div.container.responsivegrid.box-container.pdtb-40-mb-24.new-insurance-plan-section.aem-GridColumn.aem-GridColumn--default--12"
+          ],
+          "style": null,
+          "blocks": [
+            "columns-media"
+          ],
+          "defaultContent": [
+            ".new-insurance-plan-section .cards-main-title"
+          ]
+        },
+        {
+          "id": "section-35",
+          "name": "Additional Documents (depending on how the death occurred)",
+          "selector": [
+            ".how-to-buybg-light",
+            "body > div.container.responsivegrid.aem-GridColumn.aem-GridColumn--default--12:nth-of-type(3) > div.cmp-container > div.container.responsivegrid.pdtb-40-mb-24.key-features-main.how-to-buybg.how-to-buybg-light.aem-GridColumn.aem-GridColumn--default--12"
+          ],
+          "style": "peach",
+          "blocks": [
+            "cards-icon-feature"
+          ],
+          "defaultContent": [
+            ".how-to-buybg-light .box-container > .cmp-container > .title",
+            ".how-to-buybg-light .box-container > .cmp-container > .text"
+          ]
+        },
+        {
+          "id": "section-36",
+          "name": "How to Avoid Claim Rejection?",
+          "selector": [
+            "div.container.responsivegrid:has(> #container-af4cff1950)",
+            "body > div.container.responsivegrid.aem-GridColumn.aem-GridColumn--default--12:nth-of-type(3) > div.cmp-container > div.container.responsivegrid.box-container.pdtb-32-mb-16.aem-GridColumn.aem-GridColumn--default--12:nth-of-type(35)"
+          ],
+          "style": null,
+          "blocks": [],
+          "defaultContent": [
+            "#container-af4cff1950 > .title",
+            "#container-af4cff1950 > .teaser"
+          ]
+        },
+        {
+          "id": "section-37",
+          "name": "How Long Does It Take for the Claim Approval?",
+          "selector": [
+            "div.container.responsivegrid:has(> #container-f82d9717f7)",
+            "body > div.container.responsivegrid.aem-GridColumn.aem-GridColumn--default--12:nth-of-type(3) > div.cmp-container > div.container.responsivegrid.box-container.aem-GridColumn.aem-GridColumn--default--12:nth-of-type(36)"
+          ],
+          "style": null,
+          "blocks": [],
+          "defaultContent": [
+            "#container-f82d9717f7 > .title",
+            "#container-f82d9717f7 > .text"
+          ]
+        },
+        {
+          "id": "section-38",
+          "name": "Compare IndiaFirst Life Term Insurance Plans",
+          "selector": [
+            "div.container.responsivegrid:has(> #whychoose #container-6d176482a0)",
+            "body > div.container.responsivegrid.aem-GridColumn.aem-GridColumn--default--12:nth-of-type(3) > div.cmp-container > div.container.responsivegrid.aem-GridColumn.aem-GridColumn--default--12:nth-of-type(37)"
+          ],
+          "style": "light-blue",
+          "blocks": [
+            "table-orange-header"
+          ],
+          "defaultContent": [
+            "div.container.responsivegrid:has(> #whychoose #container-6d176482a0) > .cmp-container > .box-container:not(.document_table_container)"
+          ]
+        },
+        {
+          "id": "section-39",
+          "name": "Explain Term Insurance Terminology",
+          "selector": [
+            "div.container.responsivegrid:has(> #glossary #container-247323a496)",
+            "body > div.container.responsivegrid.aem-GridColumn.aem-GridColumn--default--12:nth-of-type(3) > div.cmp-container > div.container.responsivegrid.aem-GridColumn.aem-GridColumn--default--12:nth-of-type(38)"
+          ],
+          "style": "light-blue",
+          "blocks": [
+            "table-orange-header"
+          ],
+          "defaultContent": [
+            "div.container.responsivegrid:has(> #glossary #container-247323a496) > .cmp-container > .box-container:not(.document_table_container)"
+          ]
+        },
+        {
+          "id": "section-40",
+          "name": "Frequently Asked Questions",
+          "selector": [
+            ".faq-component",
+            "body > div.container.responsivegrid.aem-GridColumn.aem-GridColumn--default--12:nth-of-type(3) > div.cmp-container > div.extended-container.container.responsivegrid.box-container.pdtb-56-mb-32.faq-component.aem-GridColumn.aem-GridColumn--default--12"
+          ],
+          "style": null,
+          "blocks": [
+            "tabs-faq-accordion"
+          ],
+          "defaultContent": [
+            ".faq-component > .cmp-container > .teaser"
+          ]
+        },
+        {
+          "id": "section-41",
+          "name": "Talk to an Advisor (promo box)",
+          "selector": [
+            ".talk-to-advisory",
+            "body > div.container.responsivegrid.aem-GridColumn.aem-GridColumn--default--12:nth-of-type(3) > div.cmp-container > div.container.responsivegrid.box-container.pdtb-40-mb-24.talk-to-advisory.aem-GridColumn.aem-GridColumn--default--12"
+          ],
+          "style": "light-blue",
+          "blocks": [
+            "columns-promo-box"
+          ],
+          "defaultContent": []
+        },
+        {
+          "id": "section-42",
+          "name": "Build your financial future with our calculator",
+          "selector": [
+            "div.container.responsivegrid:has(> #container-4c77a5e4d3)",
+            "body > div.container.responsivegrid.aem-GridColumn.aem-GridColumn--default--12:nth-of-type(3) > div.cmp-container > div.container.responsivegrid.aem-GridColumn.aem-GridColumn--default--12:nth-of-type(41)"
+          ],
+          "style": null,
+          "blocks": [
+            "carousel-icon-cards"
+          ],
+          "defaultContent": [
+            ".cmp-experiencefragment--future-with-our-calculators .calci-card-section > .cmp-container > .title"
+          ]
+        },
+        {
+          "id": "section-43",
+          "name": "Why Choose IndiaFirst Life?",
+          "selector": [
+            ".benefit-light-orange-container",
+            "body > div.container.responsivegrid.aem-GridColumn.aem-GridColumn--default--12:nth-of-type(3) > div.cmp-container > div.container.responsivegrid.box-container.pdtb-40-mb-24.faq-without-tabs-conatiner.benefit-light-orange-container.aem-GridColumn.aem-GridColumn--default--12"
+          ],
+          "style": "peach",
+          "blocks": [
+            "columns-highlights"
+          ],
+          "defaultContent": []
+        },
+        {
+          "id": "section-44",
+          "name": "Customer Reviews",
+          "selector": [
+            "div.container.responsivegrid:has(> #testimonials)",
+            "body > div.container.responsivegrid.aem-GridColumn.aem-GridColumn--default--12:nth-of-type(3) > div.cmp-container > div.container.responsivegrid.box-container.pdtb-32-mb-16.aem-GridColumn.aem-GridColumn--default--12:nth-of-type(43)"
+          ],
+          "style": null,
+          "blocks": [
+            "carousel-testimonial"
+          ],
+          "defaultContent": [
+            ".customerReviews .customerReviews-title"
+          ]
+        },
+        {
+          "id": "section-45",
+          "name": "Learn More About Term Insurance",
+          "selector": [
+            "div.container.responsivegrid:has(> #container-df8693017c)",
+            "body > div.container.responsivegrid.aem-GridColumn.aem-GridColumn--default--12:nth-of-type(3) > div.cmp-container > div.container.responsivegrid.box-container.pdtb-32-mb-16.aem-GridColumn.aem-GridColumn--default--12:nth-of-type(44)"
+          ],
+          "style": null,
+          "blocks": [
+            "tabs-pill-cards"
+          ],
+          "defaultContent": [
+            ".knowledgecenter .kldc-title",
+            ".knowledgecenter .adp-view"
+          ]
+        },
+        {
+          "id": "section-46",
+          "name": "Choose the Best Term Insurance Plans as per Age, Salary and Policy Term",
+          "selector": [
+            ".frequently-searched-main",
+            "body > div.container.responsivegrid.aem-GridColumn.aem-GridColumn--default--12:nth-of-type(3) > div.cmp-container > div.container.responsivegrid.box-container.pdtb-32-mb-16.frequently-searched-main.aem-GridColumn.aem-GridColumn--default--12"
+          ],
+          "style": null,
+          "blocks": [
+            "cards-pill-links"
+          ],
+          "defaultContent": [
+            ".frequently-searched-main > .cmp-container > .teaser"
+          ]
+        },
+        {
+          "id": "section-47",
+          "name": "Disclaimer",
+          "selector": [
+            "div.container.responsivegrid:has(> #container-aea5661428)",
+            "body > div.container.responsivegrid.aem-GridColumn.aem-GridColumn--default--12:nth-of-type(3) > div.cmp-container > div.container.responsivegrid.aem-GridColumn.aem-GridColumn--default--12:nth-of-type(46)"
+          ],
+          "style": null,
+          "blocks": [
+            "columns-media"
+          ],
+          "defaultContent": []
+        },
+        {
+          "id": "section-48",
+          "name": "Contact cards",
+          "selector": [
+            "div.container.responsivegrid:has(> #container-65ef0d1862)",
+            "body > div.container.responsivegrid.aem-GridColumn.aem-GridColumn--default--12:nth-of-type(3) > div.cmp-container > div.container.responsivegrid.box-container.pdtb-32-mb-16.aem-GridColumn.aem-GridColumn--default--12:nth-of-type(47)"
+          ],
+          "style": null,
+          "blocks": [
+            "cards-contact"
+          ],
+          "defaultContent": []
+        },
+        {
+          "id": "section-49",
+          "name": "Newsletter subscription",
+          "selector": [
+            ".cmp-experiencefragment--subscribe-our-newsletter",
+            ".ifl-newsletter"
+          ],
+          "style": "peach",
+          "blocks": [
+            "form-newsletter"
+          ],
+          "defaultContent": []
+        }
+      ]
+    }
+  ],
+  "metadata": {
+    "projectType": "xwalk"
+  }
+}

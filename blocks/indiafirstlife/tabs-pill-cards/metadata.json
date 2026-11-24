@@ -1,0 +1,29 @@
+{
+  "variantName": "tabs-pill-cards",
+  "baseBlock": "tabs",
+  "canonicalModel": "collection",
+  "sourceUrl": "https://www.indiafirstlife.com/",
+  "path": "blocks/indiafirstlife/tabs-pill-cards/",
+  "visualCharacteristics": {
+    "purpose": "Pill tabs (Blogs, Podcasts, Videos) whose panels show a grid of article teaser cards",
+    "layout": "pill tab list, 3-column card grid per panel",
+    "itemLayout": "image on top, tag, title, meta"
+  },
+  "contentPattern": {
+    "structure": "one row per card: tab name | image | text (tag, linked title, author/date); cards with the same tab name form one tab"
+  },
+  "options": [],
+  "memberVariantIds": [
+    "tabs-pill-cards"
+  ],
+  "usage": {
+    "description": "Knowledge Center teasers.",
+    "pagesUsing": [
+      "/index",
+      "/term-insurance-plans"
+    ],
+    "reuseCount": 1,
+    "lastUsed": "2026-11-21"
+  },
+  "reuseGuidance": "Reuse tabs-pill-cards wherever tabbed teaser-card grids appear (one row per card: tab name | image | text)."
+}

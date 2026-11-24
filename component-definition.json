@@ -153,7 +153,6 @@
                 "resourceType": "core/franklin/components/block/v1/block",
                 "template": {
                   "name": "Carousel",
-                  "model": "carousel",
                   "filter": "carousel"
                 }
               }
@@ -425,6 +424,671 @@
                   "name": "Video",
                   "model": "video",
                   "filter": "video"
+                }
+              }
+            }
+          }
+        },
+        {
+          "title": "Cards Announce",
+          "id": "cards-announce",
+          "plugins": {
+            "xwalk": {
+              "page": {
+                "resourceType": "core/franklin/components/block/v1/block",
+                "template": {
+                  "name": "Cards Announce",
+                  "filter": "cards-announce"
+                }
+              }
+            }
+          }
+        },
+        {
+          "title": "Cards Announce Item",
+          "id": "cards-announce-item",
+          "plugins": {
+            "xwalk": {
+              "page": {
+                "resourceType": "core/franklin/components/block/v1/block/item",
+                "template": {
+                  "name": "Announcement",
+                  "model": "cards-announce-item"
+                }
+              }
+            }
+          }
+        },
+        {
+          "title": "Cards Contact",
+          "id": "cards-contact",
+          "plugins": {
+            "xwalk": {
+              "page": {
+                "resourceType": "core/franklin/components/block/v1/block",
+                "template": {
+                  "name": "Cards Contact",
+                  "filter": "cards-contact"
+                }
+              }
+            }
+          }
+        },
+        {
+          "title": "Cards Contact Item",
+          "id": "cards-contact-item",
+          "plugins": {
+            "xwalk": {
+              "page": {
+                "resourceType": "core/franklin/components/block/v1/block/item",
+                "template": {
+                  "name": "Contact Item",
+                  "model": "cards-contact-item"
+                }
+              }
+            }
+          }
+        },
+        {
+          "title": "Cards Goal Tiles",
+          "id": "cards-goal-tiles",
+          "plugins": {
+            "xwalk": {
+              "page": {
+                "resourceType": "core/franklin/components/block/v1/block",
+                "template": {
+                  "name": "Cards Goal Tiles",
+                  "filter": "cards-goal-tiles"
+                }
+              }
+            }
+          }
+        },
+        {
+          "title": "Cards Goal Tiles Item",
+          "id": "cards-goal-tiles-item",
+          "plugins": {
+            "xwalk": {
+              "page": {
+                "resourceType": "core/franklin/components/block/v1/block/item",
+                "template": {
+                  "name": "Goal Tile",
+                  "model": "cards-goal-tiles-item"
+                }
+              }
+            }
+          }
+        },
+        {
+          "title": "Cards Icon Feature",
+          "id": "cards-icon-feature",
+          "plugins": {
+            "xwalk": {
+              "page": {
+                "resourceType": "core/franklin/components/block/v1/block",
+                "template": {
+                  "name": "Cards Icon Feature",
+                  "filter": "cards-icon-feature"
+                }
+              }
+            }
+          }
+        },
+        {
+          "title": "Cards Icon Feature Item",
+          "id": "cards-icon-feature-item",
+          "plugins": {
+            "xwalk": {
+              "page": {
+                "resourceType": "core/franklin/components/block/v1/block/item",
+                "template": {
+                  "name": "Feature Card",
+                  "model": "cards-icon-feature-item"
+                }
+              }
+            }
+          }
+        },
+        {
+          "title": "Cards Journey",
+          "id": "cards-journey",
+          "plugins": {
+            "xwalk": {
+              "page": {
+                "resourceType": "core/franklin/components/block/v1/block",
+                "template": {
+                  "name": "Cards Journey",
+                  "filter": "cards-journey"
+                }
+              }
+            }
+          }
+        },
+        {
+          "title": "Cards Journey Item",
+          "id": "cards-journey-item",
+          "plugins": {
+            "xwalk": {
+              "page": {
+                "resourceType": "core/franklin/components/block/v1/block/item",
+                "template": {
+                  "name": "Journey Step",
+                  "model": "cards-journey-item"
+                }
+              }
+            }
+          }
+        },
+        {
+          "title": "Cards Pill Links",
+          "id": "cards-pill-links",
+          "plugins": {
+            "xwalk": {
+              "page": {
+                "resourceType": "core/franklin/components/block/v1/block",
+                "template": {
+                  "name": "Cards Pill Links",
+                  "filter": "cards-pill-links"
+                }
+              }
+            }
+          }
+        },
+        {
+          "title": "Cards Pill Links Item",
+          "id": "cards-pill-links-item",
+          "plugins": {
+            "xwalk": {
+              "page": {
+                "resourceType": "core/franklin/components/block/v1/block/item",
+                "template": {
+                  "name": "Pill Link",
+                  "model": "cards-pill-links-item"
+                }
+              }
+            }
+          }
+        },
+        {
+          "title": "Cards Product",
+          "id": "cards-product",
+          "plugins": {
+            "xwalk": {
+              "page": {
+                "resourceType": "core/franklin/components/block/v1/block",
+                "template": {
+                  "name": "Cards Product",
+                  "filter": "cards-product"
+                }
+              }
+            }
+          }
+        },
+        {
+          "title": "Cards Product Item",
+          "id": "cards-product-item",
+          "plugins": {
+            "xwalk": {
+              "page": {
+                "resourceType": "core/franklin/components/block/v1/block/item",
+                "template": {
+                  "name": "Product",
+                  "model": "cards-product-item"
+                }
+              }
+            }
+          }
+        },
+        {
+          "title": "Cards Promo Tile",
+          "id": "cards-promo-tile",
+          "plugins": {
+            "xwalk": {
+              "page": {
+                "resourceType": "core/franklin/components/block/v1/block",
+                "template": {
+                  "name": "Cards Promo Tile",
+                  "filter": "cards-promo-tile"
+                }
+              }
+            }
+          }
+        },
+        {
+          "title": "Cards Promo Tile Item",
+          "id": "cards-promo-tile-item",
+          "plugins": {
+            "xwalk": {
+              "page": {
+                "resourceType": "core/franklin/components/block/v1/block/item",
+                "template": {
+                  "name": "Promo Tile",
+                  "model": "cards-promo-tile-item"
+                }
+              }
+            }
+          }
+        },
+        {
+          "title": "Cards Quick Links",
+          "id": "cards-quick-links",
+          "plugins": {
+            "xwalk": {
+              "page": {
+                "resourceType": "core/franklin/components/block/v1/block",
+                "template": {
+                  "name": "Cards Quick Links",
+                  "filter": "cards-quick-links"
+                }
+              }
+            }
+          }
+        },
+        {
+          "title": "Cards Quick Links Item",
+          "id": "cards-quick-links-item",
+          "plugins": {
+            "xwalk": {
+              "page": {
+                "resourceType": "core/franklin/components/block/v1/block/item",
+                "template": {
+                  "name": "Quick Link",
+                  "model": "cards-quick-links-item"
+                }
+              }
+            }
+          }
+        },
+        {
+          "title": "Cards Stats",
+          "id": "cards-stats",
+          "plugins": {
+            "xwalk": {
+              "page": {
+                "resourceType": "core/franklin/components/block/v1/block",
+                "template": {
+                  "name": "Cards Stats",
+                  "filter": "cards-stats"
+                }
+              }
+            }
+          }
+        },
+        {
+          "title": "Cards Stats Item",
+          "id": "cards-stats-item",
+          "plugins": {
+            "xwalk": {
+              "page": {
+                "resourceType": "core/franklin/components/block/v1/block/item",
+                "template": {
+                  "name": "Stat",
+                  "model": "cards-stats-item"
+                }
+              }
+            }
+          }
+        },
+        {
+          "title": "Carousel Hero Promo",
+          "id": "carousel-hero-promo",
+          "plugins": {
+            "xwalk": {
+              "page": {
+                "resourceType": "core/franklin/components/block/v1/block",
+                "template": {
+                  "name": "Carousel Hero Promo",
+                  "filter": "carousel-hero-promo"
+                }
+              }
+            }
+          }
+        },
+        {
+          "title": "Carousel Hero Promo Item",
+          "id": "carousel-hero-promo-item",
+          "plugins": {
+            "xwalk": {
+              "page": {
+                "resourceType": "core/franklin/components/block/v1/block/item",
+                "template": {
+                  "name": "Carousel Hero Promo Item",
+                  "model": "carousel-hero-promo-item"
+                }
+              }
+            }
+          }
+        },
+        {
+          "title": "Carousel Icon Cards",
+          "id": "carousel-icon-cards",
+          "plugins": {
+            "xwalk": {
+              "page": {
+                "resourceType": "core/franklin/components/block/v1/block",
+                "template": {
+                  "name": "Carousel Icon Cards",
+                  "filter": "carousel-icon-cards"
+                }
+              }
+            }
+          }
+        },
+        {
+          "title": "Carousel Icon Cards Item",
+          "id": "carousel-icon-cards-item",
+          "plugins": {
+            "xwalk": {
+              "page": {
+                "resourceType": "core/franklin/components/block/v1/block/item",
+                "template": {
+                  "name": "Carousel Icon Cards Item",
+                  "model": "carousel-icon-cards-item"
+                }
+              }
+            }
+          }
+        },
+        {
+          "title": "Carousel Product",
+          "id": "carousel-product",
+          "plugins": {
+            "xwalk": {
+              "page": {
+                "resourceType": "core/franklin/components/block/v1/block",
+                "template": {
+                  "name": "Carousel Product",
+                  "filter": "carousel-product"
+                }
+              }
+            }
+          }
+        },
+        {
+          "title": "Carousel Product Slide",
+          "id": "carousel-product-item",
+          "plugins": {
+            "xwalk": {
+              "page": {
+                "resourceType": "core/franklin/components/block/v1/block/item",
+                "template": {
+                  "name": "Product Slide",
+                  "model": "carousel-product-item"
+                }
+              }
+            }
+          }
+        },
+        {
+          "title": "Carousel Testimonial",
+          "id": "carousel-testimonial",
+          "plugins": {
+            "xwalk": {
+              "page": {
+                "resourceType": "core/franklin/components/block/v1/block",
+                "template": {
+                  "name": "Carousel Testimonial",
+                  "filter": "carousel-testimonial"
+                }
+              }
+            }
+          }
+        },
+        {
+          "title": "Carousel Testimonial Item",
+          "id": "carousel-testimonial-item",
+          "plugins": {
+            "xwalk": {
+              "page": {
+                "resourceType": "core/franklin/components/block/v1/block/item",
+                "template": {
+                  "name": "Carousel Testimonial Item",
+                  "model": "carousel-testimonial-item"
+                }
+              }
+            }
+          }
+        },
+        {
+          "title": "Columns Highlights",
+          "id": "columns-highlights",
+          "plugins": {
+            "xwalk": {
+              "page": {
+                "resourceType": "core/franklin/components/columns/v1/columns",
+                "template": {
+                  "name": "Columns Highlights",
+                  "columns": "2",
+                  "rows": "1"
+                }
+              }
+            }
+          }
+        },
+        {
+          "title": "Columns Media",
+          "id": "columns-media",
+          "plugins": {
+            "xwalk": {
+              "page": {
+                "resourceType": "core/franklin/components/columns/v1/columns",
+                "template": {
+                  "name": "Columns Media",
+                  "columns": "2",
+                  "rows": "1"
+                }
+              }
+            }
+          }
+        },
+        {
+          "title": "Columns Promo Box",
+          "id": "columns-promo-box",
+          "plugins": {
+            "xwalk": {
+              "page": {
+                "resourceType": "core/franklin/components/columns/v1/columns",
+                "template": {
+                  "name": "Columns Promo Box",
+                  "columns": "2",
+                  "rows": "1"
+                }
+              }
+            }
+          }
+        },
+        {
+          "title": "Columns Stat Chart",
+          "id": "columns-stat-chart",
+          "plugins": {
+            "xwalk": {
+              "page": {
+                "resourceType": "core/franklin/components/columns/v1/columns",
+                "template": {
+                  "name": "Columns Stat Chart",
+                  "columns": "2",
+                  "rows": "1"
+                }
+              }
+            }
+          }
+        },
+        {
+          "title": "Form Lead Capture",
+          "id": "form-lead-capture",
+          "plugins": {
+            "xwalk": {
+              "page": {
+                "resourceType": "core/franklin/components/block/v1/block",
+                "template": {
+                  "name": "Form Lead Capture",
+                  "model": "form-lead-capture",
+                  "buttonLabel": "Submit",
+                  "successMessage": "Thank you! Our team will get in touch with you shortly."
+                }
+              }
+            }
+          }
+        },
+        {
+          "title": "Form Newsletter",
+          "id": "form-newsletter",
+          "plugins": {
+            "xwalk": {
+              "page": {
+                "resourceType": "core/franklin/components/block/v1/block",
+                "template": {
+                  "name": "Form Newsletter",
+                  "model": "form-newsletter",
+                  "placeholder": "Enter email ID",
+                  "buttonLabel": "Subscribe"
+                }
+              }
+            }
+          }
+        },
+        {
+          "title": "Table Orange Header",
+          "id": "table-orange-header",
+          "plugins": {
+            "xwalk": {
+              "page": {
+                "resourceType": "core/franklin/components/block/v1/block",
+                "template": {
+                  "name": "Table Orange Header",
+                  "model": "table-orange-header",
+                  "filter": "table-orange-header"
+                }
+              }
+            }
+          }
+        },
+        {
+          "title": "Row",
+          "id": "table-orange-header-row",
+          "plugins": {
+            "xwalk": {
+              "page": {
+                "resourceType": "core/franklin/components/block/v1/block/item",
+                "template": {
+                  "name": "Row",
+                  "model": "table-orange-header-row",
+                  "column1text": "Column1"
+                }
+              }
+            }
+          }
+        },
+        {
+          "title": "Row",
+          "id": "table-orange-header-col-2",
+          "plugins": {
+            "xwalk": {
+              "page": {
+                "resourceType": "core/franklin/components/block/v1/block/item",
+                "template": {
+                  "name": "Row",
+                  "model": "table-orange-header-col-2",
+                  "column1text": "Column1",
+                  "column2text": "Column2"
+                }
+              }
+            }
+          }
+        },
+        {
+          "title": "Row",
+          "id": "table-orange-header-col-3",
+          "plugins": {
+            "xwalk": {
+              "page": {
+                "resourceType": "core/franklin/components/block/v1/block/item",
+                "template": {
+                  "name": "Row",
+                  "model": "table-orange-header-col-3",
+                  "column1text": "Column1",
+                  "column2text": "Column2",
+                  "column3text": "Column3"
+                }
+              }
+            }
+          }
+        },
+        {
+          "title": "Row",
+          "id": "table-orange-header-col-4",
+          "plugins": {
+            "xwalk": {
+              "page": {
+                "resourceType": "core/franklin/components/block/v1/block/item",
+                "template": {
+                  "name": "Row",
+                  "model": "table-orange-header-col-4",
+                  "column1text": "Column1",
+                  "column2text": "Column2",
+                  "column3text": "Column3",
+                  "column4text": "Column4"
+                }
+              }
+            }
+          }
+        },
+        {
+          "title": "Tabs Faq Accordion",
+          "id": "tabs-faq-accordion",
+          "plugins": {
+            "xwalk": {
+              "page": {
+                "resourceType": "core/franklin/components/block/v1/block",
+                "template": {
+                  "name": "Tabs Faq Accordion",
+                  "filter": "tabs-faq-accordion"
+                }
+              }
+            }
+          }
+        },
+        {
+          "title": "Tabs Faq Accordion Item",
+          "id": "tabs-faq-accordion-item",
+          "plugins": {
+            "xwalk": {
+              "page": {
+                "resourceType": "core/franklin/components/block/v1/block/item",
+                "template": {
+                  "name": "Tabs Faq Accordion Item",
+                  "model": "tabs-faq-accordion-item",
+                  "title": "Tab Name"
+                }
+              }
+            }
+          }
+        },
+        {
+          "title": "Tabs Pill Cards",
+          "id": "tabs-pill-cards",
+          "plugins": {
+            "xwalk": {
+              "page": {
+                "resourceType": "core/franklin/components/block/v1/block",
+                "template": {
+                  "name": "Tabs Pill Cards",
+                  "filter": "tabs-pill-cards"
+                }
+              }
+            }
+          }
+        },
+        {
+          "title": "Tabs Pill Cards Card",
+          "id": "tabs-pill-cards-item",
+          "plugins": {
+            "xwalk": {
+              "page": {
+                "resourceType": "core/franklin/components/block/v1/block/item",
+                "template": {
+                  "name": "Tabs Pill Cards Card",
+                  "model": "tabs-pill-cards-item"
                 }
               }
             }

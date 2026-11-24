@@ -1,0 +1,21 @@
+{
+  "variantName": "columns-media",
+  "baseBlock": "columns",
+  "canonicalModel": "standalone",
+  "sourceUrl": "https://www.indiafirstlife.com/term-insurance-plans",
+  "path": "blocks/indiafirstlife/columns-media/",
+  "visualCharacteristics": {
+    "purpose": "Two-column text and image layout; image may sit left or right, or be absent (heading left, small print right)",
+    "layout": "two columns desktop, stacked mobile",
+    "itemLayout": "text column (H2, paragraphs, numbered steps or bullet lists) beside an illustration or photo"
+  },
+  "contentPattern": {
+    "structure": "one row, two columns: column 1: text (H2, paragraphs, ordered/unordered lists) or image | column 2: image or text"
+  },
+  "options": [],
+  "memberVariantIds": [
+    "columns-media"
+  ],
+  "usage": "\"What is Term Insurance?\", \"How Does A Term Plan Work?\", \"Documents Required To Process A Term Insurance Claim\" and \"Disclaimer\" on /term-insurance-plans.",
+  "reuseGuidance": "Reuse columns-media wherever text sits beside a single image (either side) or two text columns sit side by side; add an option class instead of forking for colour or spacing differences."
+}

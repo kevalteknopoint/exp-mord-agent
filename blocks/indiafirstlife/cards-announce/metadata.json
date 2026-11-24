@@ -1,0 +1,21 @@
+{
+  "variantName": "cards-announce",
+  "baseBlock": "cards",
+  "canonicalModel": "collection",
+  "sourceUrl": "https://www.indiafirstlife.com/",
+  "path": "blocks/indiafirstlife/cards-announce/",
+  "visualCharacteristics": {
+    "purpose": "Boxed announcement teaser: icon plus a short linked message",
+    "layout": "single tinted box",
+    "itemLayout": "icon left, text right"
+  },
+  "contentPattern": {
+    "structure": "icon image | message paragraph (bold amounts) with link"
+  },
+  "options": [],
+  "memberVariantIds": [
+    "cards-announce"
+  ],
+  "usage": "Short promotional announcement linking to a buy-online journey.",
+  "reuseGuidance": "Reuse cards-announce wherever the same content pattern (icon image | message paragraph (bold amounts) with link) appears; add an option class instead of forking for colour or spacing differences."
+}

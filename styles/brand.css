@@ -1,0 +1,96 @@
+/*
+ * IndiaFirst Life brand tokens
+ * Values measured (computed styles) on https://www.indiafirstlife.com/ and
+ * https://www.indiafirstlife.com/term-insurance-plans at 1440px and 375px.
+ * Source font Gotham Pro is commercial: Inter (local, fonts.css) is used instead.
+ */
+
+:root {
+  /* palette */
+  --ifl-ink: #221f20; /* headings + body copy */
+  --ifl-ink-soft: #3b3939; /* pretitles, intro copy */
+  --ifl-ink-muted: #4d4b4c; /* small print, list copy */
+  --ifl-navy: #19417a; /* primary buttons, footer band */
+  --ifl-blue-dark: #00427e; /* contact strip, card buttons */
+  --ifl-blue: #00517f; /* pill links */
+  --ifl-blue-ink: #1c2945; /* outline buttons, anchor nav */
+  --ifl-sky: #c7e0f8; /* active tab, soft buttons */
+  --ifl-orange: #f26e10; /* accent / calculator buttons */
+  --ifl-grey-border: #757172; /* outline button border */
+  --ifl-peach: #ffefe4;
+  --ifl-dark-peach: #ffd0af;
+  --ifl-light-grey: #f6f6f6;
+  --ifl-light-blue: #edf4fd;
+  --ifl-white: #fff;
+
+  /* semantic colors (used by styles.css) */
+  --background-color: var(--ifl-white);
+  --light-color: var(--ifl-light-grey);
+  --dark-color: var(--ifl-blue-dark);
+  --text-color: var(--ifl-ink);
+  --text-secondary-color: var(--ifl-ink-soft);
+
+  /* in-copy links are unstyled on the source (UA blue, no underline, no hover change) */
+  --link-color: #00e;
+  --link-hover-color: #00e;
+  --button-primary-background: var(--ifl-navy);
+  --button-primary-color: var(--ifl-white);
+  --button-secondary-color: var(--ifl-blue-ink);
+  --button-secondary-border: var(--ifl-grey-border);
+
+  /* fonts */
+  --body-font-family: inter, inter-fallback, sans-serif;
+  --heading-font-family: inter, inter-fallback, sans-serif;
+  --heading-font-weight: 500;
+
+  /* body sizes (mobile) */
+  --body-font-size-m: 16px;
+  --body-font-size-s: 14px;
+  --body-font-size-xs: 12px;
+  --body-line-height: 1.6;
+
+  /* heading sizes (mobile, source at 375px) */
+  --heading-font-size-xxl: 28px;
+  --heading-font-size-xl: 24px;
+  --heading-font-size-l: 18px;
+  --heading-font-size-m: 16px;
+  --heading-font-size-s: 16px;
+  --heading-font-size-xs: 14px;
+
+  /* layout */
+  --content-max-width: 1280px;
+  --content-gutter: 16px;
+
+  /* the source pads every section band (pdtb-32-mb-16 / pdtb-40-mb-24 / pdtb-56-mb-32) and the
+     bands butt against each other, so section spacing is padding, never collapsing margin */
+  --section-spacing: 16px; /* default band: 32px desktop / 16px mobile */
+  --section-spacing-m: 24px; /* 40 / 24 */
+  --section-spacing-l: 32px; /* 56 / 32 */
+  --section-padding: 24px;
+
+  /* nav: header is fixed and 116px tall on every viewport */
+  --nav-height: 116px;
+}
+
+@media (width >= 768px) {
+  :root {
+    /* heading sizes (desktop, source at 1440px) */
+    --heading-font-size-xxl: 46px;
+    --heading-font-size-xl: 32px;
+    --heading-font-size-l: 20px;
+    --heading-font-size-m: 18px;
+    --heading-font-size-s: 16px;
+    --heading-font-size-xs: 14px;
+    --content-gutter: 24px;
+    --section-spacing: 32px;
+    --section-spacing-m: 40px;
+    --section-spacing-l: 56px;
+    --section-padding: 40px;
+  }
+}
+
+@media (width >= 1200px) {
+  :root {
+    --content-gutter: 40px;
+  }
+}

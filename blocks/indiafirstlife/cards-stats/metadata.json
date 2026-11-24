@@ -1,0 +1,21 @@
+{
+  "variantName": "cards-stats",
+  "baseBlock": "cards",
+  "canonicalModel": "collection",
+  "sourceUrl": "https://www.indiafirstlife.com/",
+  "path": "blocks/indiafirstlife/cards-stats/",
+  "visualCharacteristics": {
+    "purpose": "Row of key figures: icon, emphasized stat value and caption",
+    "layout": "4 columns desktop, 2 tablet, 1 mobile",
+    "itemLayout": "icon above value above caption"
+  },
+  "contentPattern": {
+    "structure": "icon image | stat value (bold paragraph), caption paragraph"
+  },
+  "options": [],
+  "memberVariantIds": [
+    "cards-stats"
+  ],
+  "usage": "Trust/achievement stats (\"Why Choose IndiaFirst Life\").",
+  "reuseGuidance": "Reuse cards-stats wherever the same content pattern (icon image | stat value (bold paragraph), caption paragraph) appears; add an option class instead of forking for colour or spacing differences."
+}

@@ -1,3 +1,5 @@
+@import url('brand.css');
+
 /*
  * Copyright 2020 Adobe. All rights reserved.
  * This file is licensed to you under the Apache License, Version 2.0 (the "License");
@@ -10,67 +12,24 @@
  * governing permissions and limitations under the License.
  */
 
+/* IndiaFirst Life global styles. Tokens live in brand.css (measured on www.indiafirstlife.com). */
+
+/* stylelint-disable no-descending-specificity -- section variants target disjoint elements */
+
 :root {
-  /* colors */
-  --background-color: white;
-  --light-color: #f8f8f8;
-  --dark-color: #505050;
-  --text-color: #131313;
-  --link-color: #3b63fb;
-  --link-hover-color: #1d3ecf;
-  --overlay-background-color:lightgrey;
-
-  /* fonts */
-  --body-font-family: roboto, roboto-fallback, sans-serif;
-  --heading-font-family: roboto-condensed, roboto-condensed-fallback, sans-serif;
-
-  /* body sizes */
-  --body-font-size-m: 22px;
-  --body-font-size-s: 19px;
-  --body-font-size-xs: 17px;
-
-  /* heading sizes */
-  --heading-font-size-xxl: 55px;
-  --heading-font-size-xl: 44px;
-  --heading-font-size-l: 34px;
-  --heading-font-size-m: 27px;
-  --heading-font-size-s: 24px;
-  --heading-font-size-xs: 22px;
-
-  /* nav heights */
-  --nav-height: 64px;
+  --overlay-background-color: rgb(0 0 0 / 50%);
   --breadcrumbs-height: 34px;
   --header-height: var(--nav-height);
 }
 
-/* fallback fonts */
+/* metric-compatible fallback for Inter while the woff2 files load */
 @font-face {
-  font-family: roboto-condensed-fallback;
-  size-adjust: 88.82%;
+  font-family: inter-fallback;
   src: local('Arial');
-}
-
-@font-face {
-  font-family: roboto-fallback;
-  size-adjust: 99.529%;
-  src: local('Arial');
-}
-
-@media (width >= 900px) {
-  :root {
-    /* body sizes */
-    --body-font-size-m: 18px;
-    --body-font-size-s: 16px;
-    --body-font-size-xs: 14px;
-
-    /* heading sizes */
-    --heading-font-size-xxl: 45px;
-    --heading-font-size-xl: 36px;
-    --heading-font-size-l: 28px;
-    --heading-font-size-m: 22px;
-    --heading-font-size-s: 20px;
-    --heading-font-size-xs: 18px;
-  }
+  size-adjust: 107.4%;
+  ascent-override: 90.2%;
+  descent-override: 22.48%;
+  line-gap-override: 0%;
 }
 
 body {
@@ -80,15 +39,31 @@ body {
   color: var(--text-color);
   font-family: var(--body-font-family);
   font-size: var(--body-font-size-m);
-  line-height: 1.6;
+  line-height: var(--body-line-height);
 }
 
 body.appear {
   display: block;
 }
 
+/* the header block keeps its own 116px in-flow box under the fixed bar (header.css),
+   so main starts below the bar without extra body padding */
 header {
   height: var(--header-height);
+}
+
+/* the header/footer blocks were measured against the boilerplate's inherited body size
+   (22px below 900px, 18px above); keep it so they render unchanged */
+header,
+footer {
+  font-size: 22px;
+}
+
+@media (width >= 900px) {
+  header,
+  footer {
+    font-size: 18px;
+  }
 }
 
 header .header,
@@ -107,22 +82,35 @@ footer .footer[data-block-status="loaded"] {
   }
 }
 
+/* typography */
 h1,
 h2,
 h3,
 h4,
 h5,
 h6 {
-  margin-top: 0.8em;
-  margin-bottom: 0.25em;
+  margin-top: 24px;
+  margin-bottom: 16px;
   font-family: var(--heading-font-family);
-  font-weight: 600;
-  line-height: 1.25;
-  scroll-margin: 40px;
+  font-weight: var(--heading-font-weight);
+  line-height: 1.16;
+  scroll-margin-top: calc(var(--nav-height) + 16px);
 }
 
-h1 { font-size: var(--heading-font-size-xxl); }
-h2 { font-size: var(--heading-font-size-xl); }
+h1 {
+  font-size: var(--heading-font-size-xxl);
+  line-height: 1.08;
+}
+
+@media (width >= 768px) {
+  h1 { line-height: 1.16; }
+}
+
+h2 {
+  font-size: var(--heading-font-size-xl);
+  line-height: 1.08;
+}
+
 h3 { font-size: var(--heading-font-size-l); }
 h4 { font-size: var(--heading-font-size-m); }
 h5 { font-size: var(--heading-font-size-s); }
@@ -134,8 +122,30 @@ ol,
 ul,
 pre,
 blockquote {
-  margin-top: 0.8em;
-  margin-bottom: 0.25em;
+  margin-top: 16px;
+  margin-bottom: 16px;
+}
+
+main :is(h1, h2, h3, h4, h5, h6, p, ul, ol, dl, blockquote):first-child {
+  margin-top: 0;
+}
+
+main :is(h1, h2, h3, h4, h5, h6, p, ul, ol, dl, blockquote):last-child {
+  margin-bottom: 0;
+}
+
+ul,
+ol {
+  padding-left: 24px;
+}
+
+main li + li {
+  margin-top: 5px;
+}
+
+strong,
+b {
+  font-weight: 700;
 }
 
 code,
@@ -151,10 +161,6 @@ pre {
   white-space: pre;
 }
 
-main > div {
-  margin: 40px 16px;
-}
-
 input,
 textarea,
 select,
@@ -162,7 +168,7 @@ button {
   font: inherit;
 }
 
-/* links */
+/* links: in-copy links on the source keep the UA blue, no underline, no hover change */
 a:any-link {
   color: var(--link-color);
   text-decoration: none;
@@ -171,52 +177,102 @@ a:any-link {
 
 a:hover {
   color: var(--link-hover-color);
-  text-decoration: underline;
 }
 
 /* buttons */
-a.button:any-link,
 button {
   box-sizing: border-box;
   display: inline-block;
   max-width: 100%;
-  margin: 12px 0;
-  border: 2px solid transparent;
-  border-radius: 2.4em;
-  padding: 0.5em 1.2em;
+  margin: 0;
+  border: 0;
+  border-radius: 100px;
+  padding: 14.5px 24px;
   font-family: var(--body-font-family);
-  font-style: normal;
+  font-size: var(--body-font-size-m);
   font-weight: 500;
-  line-height: 1.25;
+  line-height: 1.16;
   text-align: center;
-  text-decoration: none;
-  background-color: var(--link-color);
-  color: var(--background-color);
-  cursor: pointer;
-  overflow: hidden;
-  text-overflow: ellipsis;
-  white-space: nowrap;
-}
-
-a.button:hover,
-a.button:focus,
-button:hover,
-button:focus {
-  background-color: var(--link-hover-color);
+  background-color: var(--button-primary-background);
+  color: var(--button-primary-color);
   cursor: pointer;
 }
 
 button:disabled,
 button:disabled:hover {
-  background-color: var(--light-color);
-  cursor: unset;
+  opacity: 0.5;
+  cursor: not-allowed;
 }
 
-a.button.secondary,
-button.secondary {
-  background-color: unset;
-  border: 2px solid currentcolor;
-  color: var(--text-color);
+/* EDS button reset: a lone link (a.button) stays a plain link */
+main .button-container {
+  display: inline;
+}
+
+main a.button:any-link {
+  background: none;
+  border: none;
+  border-radius: 0;
+  color: var(--link-color);
+  font-size: inherit;
+  font-weight: inherit;
+  padding: 0;
+  margin: 0;
+  text-decoration: underline;
+  white-space: normal;
+}
+
+/* the source's lone CTA links ("Know More", "View All") are plain, un-underlined text links */
+main a.button:not(.primary, .secondary):any-link {
+  text-decoration: none;
+}
+
+main p.button-container:has(> strong > a.button, > em > a.button) {
+  display: block;
+  margin-top: 24px;
+}
+
+/* strong > a: filled navy pill; em > a: outlined pill (source: no hover change, UA focus ring) */
+main a.button.primary:any-link,
+main a.button.secondary:any-link {
+  box-sizing: border-box;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  max-width: 100%;
+  min-height: 48px;
+  border: 1px solid transparent;
+  border-radius: 100px;
+  padding: 0 24px;
+  font-family: var(--body-font-family);
+  font-size: var(--body-font-size-m);
+  font-style: normal;
+  font-weight: 500;
+  line-height: 1.16;
+  text-align: center;
+  text-decoration: none;
+  cursor: pointer;
+}
+
+main a.button.primary:any-link,
+main a.button.primary:hover,
+main a.button.primary:focus {
+  background-color: var(--button-primary-background);
+  color: var(--button-primary-color);
+}
+
+main a.button.secondary:any-link,
+main a.button.secondary:hover,
+main a.button.secondary:focus {
+  background-color: transparent;
+  border-color: var(--button-secondary-border);
+  color: var(--button-secondary-color);
+}
+
+main a.button:focus-visible,
+button:focus-visible {
+  outline: 2px solid var(--ifl-blue-ink);
+  outline-offset: 2px;
 }
 
 main img {
@@ -236,31 +292,624 @@ main img {
   width: 100%;
 }
 
-/* sections */
+/* sections: 1280px content column, 16 / 24 / 40px gutters (80px at 1440).
+   The source pads every band (32/16, 40/24 or 56/32 px) and bands butt against each other,
+   so sections use padding and no margin */
 main > .section {
-  margin: 40px 0;
+  margin: 0;
+  padding: var(--section-spacing) 0;
 }
 
 main > .section > div {
-  max-width: 1200px;
-  margin: auto;
-  padding: 0 24px;
+  max-width: var(--content-max-width);
+  margin: 0 auto;
+  padding: 0 var(--content-gutter);
 }
 
+/* hero band: 16px inset (20px under the fixed header) */
 main > .section:first-of-type {
-  margin-top: 0;
+  padding: 20px 0 16px;
 }
 
-@media (width >= 900px) {
-  main > .section > div {
-    padding: 0 32px;
+/* a heading-3 that opens a section is the section title on the source (32px / 24px) */
+main > .section > .default-content-wrapper:first-child > h3:first-child {
+  font-size: var(--heading-font-size-xl);
+  line-height: 1.08;
+}
+
+/* section metadata: colored bands are full bleed (peach / light-grey 32/16, dark-peach 40/24) */
+main > .section.peach { background-color: var(--ifl-peach); }
+
+main > .section.dark-peach {
+  padding: var(--section-spacing-m) 0;
+  background-color: var(--ifl-dark-peach);
+}
+
+main > .section:is(.light-grey, .light, .highlight) {
+  background-color: var(--ifl-light-grey);
+}
+
+/* light-blue bands: 16px inset, a 64px (32px mobile) white gap between two consecutive bands */
+main > .section.light-blue {
+  background-color: var(--ifl-light-blue);
+  padding: 16px 0;
+}
+
+main > .section.light-blue:not(.columns-promo-box-container) + .section.light-blue:not(.columns-promo-box-container) {
+  margin-top: calc(2 * var(--section-spacing));
+}
+
+/* a colored style on a section holding one boxed block (promo box, newsletter) is a rounded
+   1280px box inside a white band on the source, not a full-bleed band */
+main > .section:is(.light-blue.columns-promo-box-container, .peach.form-newsletter-container) {
+  padding: var(--section-spacing-m) 0;
+  background-color: transparent;
+}
+
+/* the first promo box (after the journey illustration) and the newsletter sit in 32/16 bands */
+main > .section.cards-journey-container + .section.light-blue.columns-promo-box-container,
+main > .section.peach.form-newsletter-container {
+  padding: var(--section-spacing) 0;
+}
+
+/* the promo box block brings its own inner spacing (the source box has no padding) */
+main > .section:is(.light-blue.columns-promo-box-container, .peach.form-newsletter-container) > div {
+  box-sizing: border-box;
+  max-width: min(var(--content-max-width), calc(100% - 2 * var(--content-gutter)));
+  padding: 0;
+  border-radius: 16px;
+  background-color: var(--ifl-light-blue);
+}
+
+main > .section.peach.form-newsletter-container > div {
+  padding: 24px;
+  background-color: var(--ifl-peach);
+}
+
+/* dark-blue: the home contact strip, a navy rounded box overlapping the next band */
+main > .section.dark-blue {
+  position: relative;
+  z-index: 1;
+  padding: 0;
+  color: var(--ifl-white);
+}
+
+main > .section.dark-blue > div {
+  box-sizing: border-box;
+  max-width: min(var(--content-max-width), calc(100% - 2 * var(--content-gutter)));
+  padding: 24px 16px;
+  border-radius: 24px;
+  background-color: var(--ifl-blue-dark);
+}
+
+main > .section.dark-blue :is(h1, h2, h3, h4, h5, h6, p, a:any-link) {
+  color: inherit;
+}
+
+/* split: hero with default content beside a block (promo carousel or lead form) */
+main > .section.split h1 + p {
+  margin-top: 20px;
+}
+
+main > .section.split > .default-content-wrapper {
+  margin-bottom: 24px;
+}
+
+/* home hero h1 is smaller than the term hero h1 */
+main > .section.split.cards-goal-tiles-container h1 {
+  line-height: 1.08;
+}
+
+/* term hero: pretitle above the h1 */
+main > .section.split .default-content-wrapper > p:first-child:has(+ h1) {
+  margin-bottom: 16px;
+  color: var(--text-secondary-color);
+  font-size: var(--body-font-size-xs);
+  line-height: 1.33;
+}
+
+/* term hero: USP list as peach tiles with a navy check */
+main > .section.split .default-content-wrapper > ul {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(min(100%, 220px), 1fr));
+  gap: 19px;
+  margin: 24px 0 0;
+  padding: 0;
+  list-style: none;
+}
+
+main > .section.split .default-content-wrapper > ul > li {
+  position: relative;
+  display: flex;
+  align-items: center;
+  min-height: 42px;
+  margin: 0;
+  padding: 12px 16px 12px 45px;
+  border-radius: 16px;
+  background-color: var(--ifl-peach);
+  font-size: var(--body-font-size-s);
+  line-height: 1.5;
+}
+
+main > .section.split .default-content-wrapper > ul > li::before {
+  content: '';
+  position: absolute;
+  top: 50%;
+  left: 16px;
+  width: 20px;
+  height: 20px;
+  border-radius: 50%;
+  background-color: var(--ifl-navy);
+  transform: translateY(-50%);
+}
+
+main > .section.split .default-content-wrapper > ul > li::after {
+  content: '';
+  position: absolute;
+  top: 50%;
+  left: 23px;
+  width: 4px;
+  height: 8px;
+  border: solid var(--ifl-white);
+  border-width: 0 2px 2px 0;
+  transform: translateY(-65%) rotate(45deg);
+}
+
+/* split-heading: heading and intro side by side, the form block below */
+main > .section.split-heading > .default-content-wrapper > p {
+  color: var(--text-secondary-color);
+}
+
+/* anchor-nav: sticky in-page link bar under the fixed header */
+main > .section.anchor-nav {
+  position: sticky;
+  top: var(--nav-height);
+  z-index: 5;
+  padding: 0;
+}
+
+main > .section.anchor-nav > div {
+  padding: 0;
+}
+
+main > .section.anchor-nav ul {
+  display: flex;
+  gap: 16px;
+  margin: 0;
+  padding: 10px 16px;
+  background-color: var(--ifl-light-blue);
+  list-style: none;
+  overflow-x: auto;
+  scrollbar-width: none;
+}
+
+main > .section.anchor-nav li {
+  flex: 0 0 auto;
+  margin: 0;
+}
+
+main > .section.anchor-nav a:any-link {
+  display: block;
+  padding: 8px 12px;
+  border-radius: 40px;
+  color: var(--ifl-blue-ink);
+  font-size: var(--body-font-size-m);
+  line-height: 1.16;
+  white-space: nowrap;
+}
+
+/* the first link is the active tab when the page loads */
+main > .section.anchor-nav li:first-child a:any-link {
+  position: relative;
+  padding-left: 44px;
+  background-color: var(--ifl-sky);
+  font-weight: 500;
+}
+
+main > .section.anchor-nav li:first-child a:any-link::before {
+  content: '';
+  position: absolute;
+  top: 50%;
+  left: 19px;
+  width: 7px;
+  height: 7px;
+  border: solid currentcolor;
+  border-width: 2px 2px 0 0;
+  transform: translateY(-50%) rotate(45deg);
+}
+
+@media (width >= 768px) {
+  main > .section.split {
+    display: grid;
+    grid-template-columns: minmax(0, 526fr) minmax(0, 730fr);
+    grid-template-rows: repeat(5, auto) 1fr;
+    column-gap: 24px;
+    max-width: var(--content-max-width);
+    margin-inline: auto;
+    padding-inline: var(--content-gutter);
+  }
+
+  main > .section.split > div {
+    grid-column: 1;
+    width: 100%;
+    max-width: none;
+    padding: 0;
+  }
+
+  main > .section.split > div:last-child:not(:first-child) {
+    grid-column: 2;
+    grid-row: 1 / -1;
+    align-self: start;
+  }
+
+  /* term hero: copy column is half the content width, the form a fixed 498px column at the right */
+  main > .section.split.form-lead-capture-container {
+    grid-template-columns: minmax(0, 50%) minmax(0, 498px);
+    justify-content: space-between;
+    column-gap: 0;
+  }
+
+  main > .section.split > .default-content-wrapper {
+    margin-bottom: 40px;
+  }
+
+  /* home hero: the source keeps the hero stacked (tiles full width) up to 1024px */
+  @media (width < 1025px) {
+    main > .section.split.cards-goal-tiles-container {
+      display: block;
+    }
+
+    main > .section.split.cards-goal-tiles-container > div:last-child:not(:first-child) {
+      margin-top: 24px;
+    }
+  }
+
+  main > .section.split > .default-content-wrapper:only-of-type {
+    margin-bottom: 0;
+  }
+
+  /* term hero below 1025px: copy keeps a half-width column, the form drops below it at full
+     width, 32px under the copy */
+  @media (width < 1025px) {
+    main > .section.split.form-lead-capture-container {
+      display: block;
+    }
+
+    main > .section.split.form-lead-capture-container > .default-content-wrapper {
+      max-width: 50%;
+      margin: 0 0 32px;
+    }
+  }
+
+  main > .section.split .default-content-wrapper > p:first-child:has(+ h1) {
+    font-size: var(--body-font-size-s);
+    line-height: 1.6;
+  }
+
+  main > .section.split.cards-goal-tiles-container h1 {
+    font-size: 34px;
+    line-height: 1.18;
+  }
+
+  main > .section.split-heading > .default-content-wrapper {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    column-gap: 24px;
+    align-items: start;
+  }
+
+  main > .section.split-heading > .default-content-wrapper > :is(h2, p) {
+    margin: 0;
+  }
+
+  main > .section.split-heading > .default-content-wrapper > h2 {
+    font-size: 40px;
+    line-height: 1.16;
+  }
+
+  main > .section.split-heading > .default-content-wrapper > p {
+    font-size: 18px;
+    line-height: 1.33;
+  }
+
+  main > .section.split-heading > .default-content-wrapper + div {
+    margin-top: 40px;
+  }
+
+}
+
+@media (width >= 1200px) {
+  main > .section.anchor-nav > div {
+    padding: 0 var(--content-gutter);
+  }
+
+  main > .section.anchor-nav ul {
+    padding: 8px;
+    border-radius: 32px;
   }
 }
 
-/* section metadata */
-main .section.light,
-main .section.highlight {
-  background-color: var(--light-color);
+/* the source shows the home contact strip and the boxed product list only from 1025px;
+   below that the strip is hidden and the product slider sits on white */
+@media (width < 1025px) {
+  main > .section.dark-blue {
+    display: none;
+  }
+}
+
+/* home product band: no top inset below 768px (the contact strip is hidden), 56/32 otherwise */
+main > .section.peach.cards-product-container {
+  padding: 0 0 var(--section-spacing-l);
+  background-color: transparent;
+}
+
+@media (width >= 1025px) {
+  main > .section.dark-blue {
+    margin-bottom: -56px;
+  }
+
+  main > .section.dark-blue > div {
+    padding: 31px 62px;
+  }
+
+  main > .section.dark-blue + .section {
+    padding-top: 110px;
+  }
+
+  main > .section.peach.cards-product-container {
+    background-color: var(--ifl-peach);
+  }
+}
+
+
+/* ---------------------------------------------------------------------------------------------
+   per-section bands and spacing, measured on www.indiafirstlife.com at 375 / 768 / 1024 / 1440
+   --------------------------------------------------------------------------------------------- */
+
+/* 56/32 bands: home Why Choose (cards-stats), home claim ratio (columns-stat-chart), term FAQ */
+main > .section:where(.cards-stats-container, .columns-stat-chart-container, .tabs-faq-accordion-container) {
+  padding: var(--section-spacing-l) 0;
+}
+
+/* 40/24 bands: home Kitaab tiles, term columns-media (how it works, documents, disclaimer),
+   peach "why choose" and "additional documents" bands */
+main > .section:where(.cards-promo-tile-container, .columns-media-container, .peach.columns-highlights-container),
+main > .section.peach.cards-icon-feature-container:has(> .default-content-wrapper:first-child > h3:first-child) {
+  padding: var(--section-spacing-m) 0;
+}
+
+/* unpadded sections: journey illustration, home FAQ (after the testimonials), home Knowledge
+   Center (after the Kitaab tiles) */
+main > .section:where(
+  .cards-journey-container,
+  .carousel-testimonial-container + .tabs-faq-accordion-container,
+  .cards-promo-tile-container + .tabs-pill-cards-container
+) {
+  padding: 0;
+}
+
+/* term "What is Term Insurance": 32/16 peach band, the block adds its own inset */
+main > .section.peach.columns-media-container {
+  padding: var(--section-spacing) 0;
+}
+
+/* split-heading: heading row flush with the band above, 40px between it and the call-back
+   panel, 40px under the panel (all 0 on mobile) */
+main > .section.split-heading {
+  padding: 0;
+}
+
+/* home: Why Choose title row with "Know More", mobile-only "View All" */
+main > .section.cards-stats-container > .default-content-wrapper:first-child {
+  margin-bottom: 40px;
+}
+
+main > .section.cards-stats-container > .default-content-wrapper:first-child > h2 {
   margin: 0;
-  padding: 40px 0;
+}
+
+main > .section.cards-stats-container > .default-content-wrapper:first-child > p {
+  display: none;
+  margin: 0;
+}
+
+main > .section.cards-stats-container > .default-content-wrapper:first-child > p a:any-link,
+main > .section.cards-stats-container > .default-content-wrapper:last-child:not(:first-child) a:any-link {
+  display: inline-flex;
+  align-items: center;
+  gap: 10px;
+  color: var(--ifl-ink);
+  font-size: 16px;
+  font-weight: 500;
+  line-height: 32px;
+  white-space: nowrap;
+}
+
+main > .section.cards-stats-container > .default-content-wrapper:first-child > p :is(picture, img) {
+  display: block;
+  width: 32px;
+  height: 32px;
+}
+
+main > .section.cards-stats-container > .default-content-wrapper:last-child:not(:first-child) {
+  margin-top: 31px;
+  text-align: center;
+}
+
+main > .section.cards-stats-container > .default-content-wrapper:last-child:not(:first-child) a:any-link {
+  color: #000;
+}
+
+main > .section.cards-stats-container > .default-content-wrapper:last-child:not(:first-child) a:any-link::after,
+main > .section.tabs-pill-cards-container > .default-content-wrapper:last-child:not(:first-child) a:any-link::after {
+  content: '';
+  width: 32px;
+  height: 32px;
+  background: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 42 42' fill='none'%3E%3Ccircle cx='21' cy='21' r='17.5' fill='%2300427E'/%3E%3Cpath d='M21 28l7-7-7-7M14 21h14' stroke='%23fff' stroke-width='1.75' stroke-linecap='round' stroke-linejoin='round'/%3E%3C/svg%3E") center / 38px no-repeat;
+}
+
+/* home: Customer Service Desk - 42px band and 20px under the title on mobile, 40 / 40 above */
+main > .section.peach.cards-quick-links-container {
+  padding: 42px 0;
+}
+
+main > .section.peach.cards-quick-links-container > .default-content-wrapper:first-child > :is(h2, h3):first-child {
+  margin-bottom: 20px;
+}
+
+/* home testimonials: 30px under the slider on mobile */
+main > .section.carousel-testimonial-container:not(:has(> .default-content-wrapper)) > .carousel-testimonial-wrapper {
+  margin-bottom: 30px;
+}
+
+/* term: "Customer Reviews" title on mobile */
+main > .section.carousel-testimonial-container > .default-content-wrapper:first-child > h2 {
+  max-width: 205px;
+  font-size: 18px;
+  line-height: 24px;
+}
+
+/* Knowledge Center (tabs-pill-cards): title left, block tabs + "View All" right on one row (>= 768) */
+main > .section.tabs-pill-cards-container > .default-content-wrapper:first-child h2 {
+  margin-bottom: 24px;
+}
+
+main > .section.tabs-pill-cards-container > .default-content-wrapper:last-child:not(:first-child) {
+  text-align: center;
+}
+
+main > .section.tabs-pill-cards-container > .default-content-wrapper:last-child:not(:first-child) a:any-link {
+  display: inline-flex;
+  align-items: center;
+  gap: 10px;
+  color: var(--ifl-ink);
+  font-size: 16px;
+  font-weight: 500;
+  line-height: 32px;
+  letter-spacing: -0.32px;
+}
+
+/* Most Searched Terms (cards-pill-links): navy title (a <p> on the term page) */
+main > .section.cards-pill-links-container > .default-content-wrapper:first-child > :is(h2, p):first-child {
+  margin-bottom: 24px;
+  color: var(--ifl-navy);
+  font-size: 24px;
+  font-weight: 500;
+  line-height: 25px;
+}
+
+/* term: peach carousel-product band - bold title 24px above the slider */
+main > .section.peach.carousel-product-container > .default-content-wrapper:first-child > h2 {
+  margin-bottom: 24px;
+  font-weight: 700;
+}
+
+/* term columns-media: 40px from intro copy to the steps, 16px from a lone heading to the image */
+main > .section.columns-media-container > .default-content-wrapper:has(> p) + .columns-media-wrapper {
+  margin-top: 40px;
+}
+
+main > .section.columns-media-container > .default-content-wrapper:not(:has(> p)) + .columns-media-wrapper {
+  margin-top: 16px;
+}
+
+@media (width >= 768px) {
+  main > .section.cards-stats-container > .default-content-wrapper:first-child {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 24px;
+  }
+
+  main > .section.cards-stats-container > .default-content-wrapper:first-child > p {
+    display: block;
+    flex: 0 0 auto;
+  }
+
+  main > .section.cards-stats-container > .default-content-wrapper:last-child:not(:first-child) {
+    display: none;
+  }
+
+  main > .section.peach.cards-quick-links-container {
+    padding: 40px 0;
+  }
+
+  main > .section.peach.cards-quick-links-container > .default-content-wrapper:first-child > :is(h2, h3):first-child {
+    margin-bottom: 40px;
+  }
+
+  main > .section.carousel-testimonial-container:not(:has(> .default-content-wrapper)) > .carousel-testimonial-wrapper {
+    margin-bottom: 0;
+  }
+
+  main > .section.carousel-testimonial-container > .default-content-wrapper:first-child > h2 {
+    max-width: none;
+    font-size: var(--heading-font-size-xl);
+    line-height: 1.08;
+  }
+
+  main > .section.tabs-pill-cards-container {
+    position: relative;
+  }
+
+  main > .section.tabs-pill-cards-container > .default-content-wrapper {
+    position: absolute;
+    inset: var(--section-pad-top, 0) 0 auto;
+    pointer-events: none;
+  }
+
+  main > .section.tabs-pill-cards-container > .default-content-wrapper :is(h2, p) {
+    margin: 0;
+  }
+
+  main > .section.tabs-pill-cards-container > .default-content-wrapper:first-child h2 {
+    line-height: 34px;
+  }
+
+  main > .section.tabs-pill-cards-container > .default-content-wrapper:last-child:not(:first-child) {
+    margin-top: 5px;
+    text-align: right;
+  }
+
+  main > .section.tabs-pill-cards-container > .default-content-wrapper:last-child:not(:first-child) a:any-link {
+    color: #000;
+    line-height: 18px;
+    pointer-events: auto;
+  }
+
+  main > .section.tabs-pill-cards-container .tabs-pill-cards-list {
+    margin-right: 145px;
+  }
+
+  main > .section.cards-pill-links-container > .default-content-wrapper:first-child > :is(h2, p):first-child {
+    margin-bottom: 32px;
+    font-size: 32px;
+    line-height: 34px;
+  }
+
+  main > .section.split-heading {
+    padding: 0 0 var(--section-spacing-m);
+  }
+}
+
+@media (width >= 768px) and (width < 1025px) {
+  main > .section.peach.cards-product-container {
+    padding-top: var(--section-spacing-l);
+  }
+}
+
+/* the absolutely placed Knowledge Center row starts below the band's top padding */
+main > .section.tabs-pill-cards-container {
+  --section-pad-top: var(--section-spacing);
+}
+
+main > .section.cards-promo-tile-container + .tabs-pill-cards-container {
+  --section-pad-top: 0;
+}
+
+/* term: peach columns-highlights band runs without side gutters from 1025 to 1280px */
+@media (width >= 1025px) and (width <= 1280px) {
+  main > .section.peach.columns-highlights-container > div {
+    padding-inline: 0;
+  }
 }

@@ -1,0 +1,126 @@
+/* cards-stats: "Why Choose IndiaFirst Life" stat tiles
+ * source: .why-ifl-container .ifl-teaser-wrap (breakpoints 767px / 1024px) */
+
+.cards-stats .cards-stats-list {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 8px;
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+/* mobile + tablet: icon on top, text below */
+.cards-stats .cards-stats-card {
+  display: flex;
+  flex-direction: column;
+  gap: 16px;
+  min-width: 0;
+  margin: 0;
+  border-radius: 24px;
+  padding: 16px;
+  background-color: #f1f3fc;
+}
+
+.cards-stats .cards-stats-card-empty {
+  display: none;
+}
+
+/* source icon sits in an inline line box: 32px icon in a 36px row */
+.cards-stats .cards-stats-card-image {
+  flex: 0 0 auto;
+  height: 36px;
+}
+
+.cards-stats .cards-stats-card-image p {
+  margin: 0;
+}
+
+.cards-stats .cards-stats-card-image picture,
+.cards-stats .cards-stats-card-image img {
+  display: block;
+}
+
+.cards-stats .cards-stats-card-image img {
+  width: 32px;
+  height: 32px;
+}
+
+.cards-stats .cards-stats-card-body {
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+  min-width: 0;
+  color: var(--ifl-ink);
+}
+
+.cards-stats .cards-stats-card-body p {
+  margin: 0;
+}
+
+.cards-stats .cards-stats-value {
+  font-size: 20px;
+  font-weight: 700;
+  line-height: 25.92px;
+}
+
+.cards-stats .cards-stats-value strong {
+  font-weight: inherit;
+}
+
+.cards-stats .cards-stats-caption {
+  font-size: 12px;
+  line-height: 16px;
+  letter-spacing: -0.2px;
+}
+
+/* tablet (768-1024): four tiles in a row, icon still on top */
+@media (width >= 768px) {
+  .cards-stats .cards-stats-list {
+    grid-template-columns: repeat(4, minmax(0, 1fr));
+    gap: 10px;
+  }
+
+  .cards-stats .cards-stats-card {
+    align-items: flex-start;
+    padding: 30px 8px;
+  }
+
+  .cards-stats .cards-stats-value {
+    font-size: 32px;
+    font-weight: 500;
+    line-height: 34.56px;
+  }
+
+  .cards-stats .cards-stats-caption {
+    font-size: 14px;
+    line-height: 19.6px;
+  }
+}
+
+/* desktop: icon left of the text, centred against it, tile content top-aligned */
+@media (width >= 1025px) {
+  .cards-stats .cards-stats-list {
+    gap: 24px;
+  }
+
+  .cards-stats .cards-stats-card {
+    flex-flow: row wrap;
+    align-content: flex-start;
+    align-items: center;
+    padding: 40px 16px;
+  }
+
+  .cards-stats .cards-stats-card-image {
+    height: 52px;
+  }
+
+  .cards-stats .cards-stats-card-image img {
+    width: 48px;
+    height: 48px;
+  }
+
+  .cards-stats .cards-stats-card-body {
+    flex: 1 1 0;
+  }
+}

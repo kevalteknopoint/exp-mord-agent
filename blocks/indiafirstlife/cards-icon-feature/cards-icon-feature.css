@@ -1,0 +1,294 @@
+/*
+ * cards-icon-feature: icon + title + text cards. Values measured on
+ * /term-insurance-plans (1440 / 1024 / 375). One block, four looks chosen by content shape:
+ * - default (2-up "Additional documents"): white shadowed cards
+ * - .cards-icon-feature-has-eyebrow ("Step N" cover-amount steps): peach shadowed cards
+ * - .cards-icon-feature-has-links (plans-by-need link lists): outlined cards
+ * - 3 plain cards in a peach band (claim settlement): outlined cards joined by arrows
+ * Below 768px every look is a swipeable row with dots (a slick carousel on the source).
+ */
+
+.cards-icon-feature {
+  --cif-card-bg: var(--ifl-white);
+  --cif-card-border: 0;
+  --cif-card-shadow: rgb(0 96 239 / 5%) 0 8px 16px 0;
+  --cif-card-padding: 16px;
+  --cif-card-width: 302px;
+  --cif-gap: 24px;
+  --cif-icon: 32px;
+  --cif-icon-gap: 12px;
+  --cif-title-size: 16px;
+  --cif-title-line: 22px;
+  --cif-title-gap: 12px;
+  --cif-text-size: 16px;
+  --cif-text-line: 24px;
+  --cif-text-color: var(--ifl-ink);
+  --cif-eyebrow-color: var(--ifl-ink);
+  --cif-link-size: 12px;
+  --cif-link-line: 16px;
+  --cif-dot: var(--ifl-dark-peach);
+  --cif-list-pad: 16px;
+  --cif-dots-after: -17px;
+}
+
+.cards-icon-feature .cards-icon-feature-list {
+  position: relative;
+  display: flex;
+  gap: var(--cif-gap);
+  margin: 0 calc(-1 * var(--content-gutter)) 0 0;
+  padding: 0 0 var(--cif-list-pad);
+  list-style: none;
+  overflow-x: auto;
+  scroll-snap-type: x mandatory;
+  scrollbar-width: none;
+}
+
+.cards-icon-feature .cards-icon-feature-list::-webkit-scrollbar {
+  display: none;
+}
+
+.cards-icon-feature .cards-icon-feature-card {
+  position: relative;
+  display: flex;
+  flex-direction: column;
+  flex: 0 0 var(--cif-card-width);
+  box-sizing: border-box;
+  min-width: 0;
+  margin: 0;
+  padding: var(--cif-card-padding);
+  border: var(--cif-card-border);
+  border-radius: 24px;
+  background-color: var(--cif-card-bg);
+  box-shadow: var(--cif-card-shadow);
+  scroll-snap-align: start;
+}
+
+.cards-icon-feature .cards-icon-feature-card-image {
+  margin-bottom: var(--cif-icon-gap);
+}
+
+.cards-icon-feature .cards-icon-feature-card-image p {
+  margin: 0;
+}
+
+.cards-icon-feature .cards-icon-feature-card-image img {
+  display: block;
+  width: var(--cif-icon);
+  height: var(--cif-icon);
+}
+
+.cards-icon-feature .cards-icon-feature-card-empty {
+  display: none;
+}
+
+.cards-icon-feature .cards-icon-feature-card-body h3 {
+  margin: 0 0 var(--cif-title-gap);
+  color: var(--ifl-ink);
+  font-size: var(--cif-title-size);
+  font-weight: 500;
+  line-height: var(--cif-title-line);
+}
+
+.cards-icon-feature .cards-icon-feature-card-body p {
+  margin: 0;
+  color: var(--cif-text-color);
+  font-size: var(--cif-text-size);
+  line-height: var(--cif-text-line);
+  letter-spacing: -0.2px;
+}
+
+.cards-icon-feature .cards-icon-feature-card-body p.cards-icon-feature-eyebrow {
+  margin: 0 0 8px;
+  color: var(--cif-eyebrow-color);
+  font-size: 12px;
+  line-height: 16px;
+  letter-spacing: -0.1px;
+}
+
+.cards-icon-feature .cards-icon-feature-card-body ul.cards-icon-feature-links {
+  margin: 0 0 0 10px;
+  padding: var(--cif-link-line) 0 0;
+  color: #000;
+  list-style-type: disc;
+}
+
+.cards-icon-feature .cards-icon-feature-links li {
+  margin: 0 0 0 10px;
+  font-size: var(--cif-link-size);
+  line-height: var(--cif-link-line);
+  letter-spacing: -0.2px;
+}
+
+.cards-icon-feature .cards-icon-feature-links li + li {
+  margin-top: var(--cif-link-line);
+}
+
+.cards-icon-feature .cards-icon-feature-links li::marker {
+  font-size: 16px;
+}
+
+.cards-icon-feature .cards-icon-feature-links a:any-link {
+  color: #00e;
+  text-decoration: none;
+}
+
+/* swipe dots (below 768px only) */
+.cards-icon-feature .cards-icon-feature-dots {
+  display: flex;
+  justify-content: center;
+  gap: 10px;
+  margin: 7px 0 var(--cif-dots-after);
+}
+
+.cards-icon-feature .cards-icon-feature-dots button {
+  position: relative;
+  width: 10px;
+  height: 10px;
+  margin: 0;
+  padding: 0;
+  border: 0;
+  background: none;
+  cursor: pointer;
+}
+
+.cards-icon-feature .cards-icon-feature-dots button::before {
+  content: '';
+  position: absolute;
+  inset: 0 2px 2px 0;
+  border-radius: 50%;
+  background-color: var(--cif-dot);
+}
+
+.cards-icon-feature .cards-icon-feature-dots button[aria-current='true']::before {
+  inset: 0;
+  background-color: #f26522;
+}
+
+/* default look (plain icon cards) sits 16px under its intro copy */
+.cards-icon-feature:not(.cards-icon-feature-has-eyebrow, .cards-icon-feature-has-links) {
+  margin-top: 16px;
+}
+
+/* look: "Step N" cards */
+.cards-icon-feature.cards-icon-feature-has-eyebrow {
+  --cif-card-bg: var(--ifl-peach);
+  --cif-dot: var(--ifl-peach);
+}
+
+/* look: link-list cards */
+.cards-icon-feature.cards-icon-feature-has-links {
+  --cif-card-bg: transparent;
+  --cif-card-border: 1px solid #b3b0b1;
+  --cif-card-shadow: none;
+  --cif-card-width: 212px;
+  --cif-gap: 8px;
+  --cif-icon-gap: 16px;
+  --cif-title-gap: 4px;
+  --cif-dot: #d0d0d0;
+
+  margin-top: 24px;
+}
+
+/* look: claim settlement steps (3 plain cards in a peach band), joined by arrows */
+main .section.peach .cards-icon-feature.cards-icon-feature-3-items:not(.cards-icon-feature-has-eyebrow, .cards-icon-feature-has-links) {
+  --cif-card-border: 1px solid #b3b0b1;
+  --cif-card-shadow: none;
+  --cif-card-padding: 32px;
+  --cif-card-width: 295px;
+  --cif-gap: 16px;
+  --cif-icon: 40px;
+  --cif-icon-gap: 16px;
+  --cif-title-size: 16px;
+  --cif-title-line: 18.56px;
+  --cif-title-gap: 16px;
+  --cif-text-size: 16px;
+  --cif-text-line: 1;
+  --cif-text-color: #000;
+  --cif-list-pad: 24px;
+  --cif-dots-after: 13px;
+
+  margin-top: 24px;
+}
+
+main .section.peach .cards-icon-feature.cards-icon-feature-3-items:not(.cards-icon-feature-has-eyebrow, .cards-icon-feature-has-links) h3 {
+  letter-spacing: -0.2px;
+}
+
+@media (width >= 768px) {
+  .cards-icon-feature {
+    --cif-card-width: calc(25% - 19.2px);
+    --cif-gap: 16px;
+    --cif-icon: 40px;
+    --cif-icon-gap: 28px;
+    --cif-title-size: 20px;
+    --cif-title-line: 23.2px;
+    --cif-title-gap: 15px;
+    --cif-text-size: 14px;
+    --cif-text-line: 19.6px;
+    --cif-text-color: var(--ifl-ink-muted);
+    --cif-eyebrow-color: var(--ifl-ink-muted);
+    --cif-link-size: 14px;
+    --cif-link-line: 19.6px;
+  }
+
+  .cards-icon-feature .cards-icon-feature-list {
+    flex-wrap: wrap;
+    margin-right: 0;
+    padding-bottom: 0;
+    overflow-x: visible;
+  }
+
+  .cards-icon-feature .cards-icon-feature-dots {
+    display: none;
+  }
+
+  .cards-icon-feature.cards-icon-feature-has-eyebrow {
+    --cif-card-width: calc((100% - 72px) / 4);
+    --cif-gap: 24px;
+  }
+
+  .cards-icon-feature.cards-icon-feature-has-links {
+    --cif-card-width: 23%;
+    --cif-gap: 16px;
+    --cif-icon-gap: 20px;
+    --cif-title-gap: 7px;
+  }
+
+  main .section.peach .cards-icon-feature.cards-icon-feature-3-items:not(.cards-icon-feature-has-eyebrow, .cards-icon-feature-has-links) {
+    --cif-card-width: 331px;
+    --cif-gap: 143px;
+    --cif-icon-gap: 20px;
+  }
+
+  main .section.peach .cards-icon-feature.cards-icon-feature-3-items:not(.cards-icon-feature-has-eyebrow, .cards-icon-feature-has-links) .cards-icon-feature-list {
+    flex-wrap: nowrap;
+    padding-bottom: 24px;
+    overflow-x: auto;
+  }
+
+  main .section.peach .cards-icon-feature.cards-icon-feature-3-items:not(.cards-icon-feature-has-eyebrow, .cards-icon-feature-has-links) .cards-icon-feature-card:not(:last-child)::after {
+    content: '';
+    position: absolute;
+    top: 50%;
+    left: calc(100% + 24px);
+    width: 95px;
+    height: 43px;
+    background: url('./cards-icon-feature-arrow.svg') no-repeat center / contain;
+    transform: translateY(-50%);
+  }
+}
+
+@media (width >= 1025px) {
+  .cards-icon-feature {
+    --cif-card-padding: 32px;
+  }
+
+  .cards-icon-feature.cards-icon-feature-has-eyebrow {
+    --cif-card-width: 23%;
+    --cif-gap: 16px;
+  }
+
+  .cards-icon-feature.cards-icon-feature-has-links {
+    --cif-gap: 24px;
+  }
+}

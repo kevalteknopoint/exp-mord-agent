@@ -1,0 +1,21 @@
+{
+  "variantName": "columns-highlights",
+  "baseBlock": "columns",
+  "canonicalModel": "standalone",
+  "sourceUrl": "https://www.indiafirstlife.com/term-insurance-plans",
+  "path": "blocks/indiafirstlife/columns-highlights/",
+  "visualCharacteristics": {
+    "purpose": "Intro heading and text beside a stack of highlight statements (pills) on a decorative shape",
+    "layout": "two columns desktop, stacked mobile",
+    "itemLayout": "list items right-aligned and stacked; decorative image (optional) behind the list"
+  },
+  "contentPattern": {
+    "structure": "one row, two columns: column 1: H2 + paragraph | column 2: list of statements with bold lead, optional decorative image"
+  },
+  "options": [],
+  "memberVariantIds": [
+    "columns-highlights"
+  ],
+  "usage": "\"Why Choose IndiaFirst Life?\" on /term-insurance-plans.",
+  "reuseGuidance": "Reuse columns-highlights wherever an intro sits beside a short list of highlight statements; add an option class instead of forking for colour or spacing differences."
+}

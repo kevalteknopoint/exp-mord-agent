@@ -1,0 +1,312 @@
+/*
+ * cards-product: "Our Life Insurance Plans" product rows.
+ * Values from source computed styles (indiafirstlife.com .insurance-container).
+ * Source breakpoints: <= 767px slider (1.02 cards), 768-1024px slider (2.1 cards),
+ * >= 1025px one 4-column row per plan (image | tag+title+copy | benefits | CTAs).
+ */
+
+/* slider (mobile / tablet) */
+.cards-product .cards-product-list {
+  display: flex;
+  margin: 0 -16px 0 0;
+  padding: 0;
+  list-style: none;
+  overflow-x: auto;
+  scroll-snap-type: x mandatory;
+  scrollbar-width: none;
+}
+
+.cards-product .cards-product-list::-webkit-scrollbar {
+  display: none;
+}
+
+.cards-product .cards-product-card {
+  box-sizing: border-box;
+  display: flex;
+  flex: 0 0 calc(100% / 1.02 - 8px);
+  flex-direction: column;
+  gap: 16px;
+  min-width: 0;
+  margin: 0 8px 0 0;
+  border-radius: 8px;
+  padding: 24px 16px;
+  background-color: var(--ifl-peach);
+  scroll-snap-align: start;
+}
+
+/* image */
+.cards-product .cards-product-card-empty {
+  display: none;
+}
+
+.cards-product .cards-product-card-image p {
+  margin: 0;
+}
+
+.cards-product .cards-product-card-image picture {
+  display: block;
+}
+
+.cards-product .cards-product-card-image img {
+  display: block;
+  width: 100%;
+  max-width: 311px;
+  height: 171px;
+  mask-image: url('./cards-product-mask.png');
+  mask-repeat: no-repeat;
+  mask-size: 100% 100%;
+}
+
+/* body */
+.cards-product .cards-product-card-body {
+  display: flex;
+  flex-direction: column;
+  gap: 16px;
+}
+
+.cards-product .cards-product-card-body > * {
+  margin: 0;
+}
+
+.cards-product .cards-product-card-body > .cards-product-tag {
+  align-self: flex-start;
+  border-radius: 16px;
+  padding: 7px 15px;
+  background-color: #ffdcdc;
+  color: #ff5252;
+  font-size: 14px;
+  font-weight: 500;
+  line-height: normal;
+  text-align: center;
+}
+
+.cards-product .cards-product-card-body > :is(h2, h3, h4, h5, h6) {
+  color: #260900;
+  font-size: 20px;
+  font-weight: 500;
+  line-height: 20px;
+  letter-spacing: -0.48px;
+}
+
+.cards-product .cards-product-card-body > .cards-product-desc {
+  border-bottom: 1px solid rgb(38 9 0 / 20%);
+  padding-bottom: 16px;
+  color: #260900;
+  font-size: 14px;
+  font-weight: 400;
+  line-height: 20px;
+}
+
+/* benefits with orange ticks */
+.cards-product .cards-product-benefits {
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+  gap: 16px;
+  padding: 0;
+  list-style: none;
+}
+
+.cards-product .cards-product-benefits li {
+  display: flex;
+  align-items: center;
+  gap: 16px;
+  margin: 0;
+  color: #260900;
+  font-size: 14px;
+  font-weight: 400;
+  line-height: 20px;
+}
+
+.cards-product .cards-product-benefits li::before {
+  content: '';
+  flex: 0 0 20px;
+  width: 20px;
+  height: 21px;
+  background: url('./cards-product-tick.svg') no-repeat center / 20px 21px;
+}
+
+/* CTAs */
+.cards-product .cards-product-card-body > p.cards-product-cta {
+  display: block;
+  margin: 0;
+}
+
+main .cards-product .cards-product-cta a.button:any-link {
+  box-sizing: border-box;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  width: 100%;
+  min-height: 0;
+  margin: 0;
+  border: 1px solid transparent;
+  border-radius: 120px;
+  padding: 12px 23px;
+  font-family: var(--body-font-family);
+  font-size: 14px;
+  font-weight: 500;
+  line-height: 16px;
+  text-align: center;
+  text-decoration: none;
+}
+
+main .cards-product .cards-product-cta-buy a.button:any-link,
+main .cards-product .cards-product-cta-buy a.button:hover,
+main .cards-product .cards-product-cta-buy a.button:focus {
+  border: 0;
+  background-color: var(--ifl-blue-dark);
+  color: var(--ifl-white);
+}
+
+main .cards-product .cards-product-cta-more a.button:any-link,
+main .cards-product .cards-product-cta-more a.button:hover,
+main .cards-product .cards-product-cta-more a.button:focus {
+  border-color: var(--ifl-grey-border);
+  border-radius: 100px;
+  background-color: transparent;
+  color: var(--ifl-blue-ink);
+}
+
+/* slider dots */
+.cards-product .cards-product-dots {
+  display: flex;
+  justify-content: center;
+  gap: 10px;
+  margin-top: 21px;
+}
+
+.cards-product .cards-product-dots .cards-product-dot {
+  position: relative;
+  width: 20px;
+  height: 20px;
+  border: 0;
+  border-radius: 0;
+  padding: 0;
+  background: none;
+  font-size: 0;
+}
+
+.cards-product .cards-product-dots .cards-product-dot::before {
+  content: '';
+  position: absolute;
+  top: 0;
+  left: 0;
+  width: 12px;
+  height: 12px;
+  border-radius: 50%;
+  background-color: #d0d0d0;
+}
+
+.cards-product .cards-product-dots .cards-product-dot.active::before {
+  background-color: #f26522;
+}
+
+@media (width >= 768px) {
+  .cards-product .cards-product-card {
+    flex-basis: calc(100% / 2.1 - 8px);
+  }
+}
+
+/* desktop: one grid row per plan, separated by hairlines */
+@media (width >= 1025px) {
+  .cards-product .cards-product-list {
+    display: block;
+    margin: 0;
+    overflow: visible;
+  }
+
+  .cards-product .cards-product-card {
+    display: grid;
+    grid-template-areas:
+      'image tag benefits buy'
+      'image title benefits buy'
+      'image desc benefits more';
+    grid-template-columns: auto minmax(0, 1fr) 27% auto;
+    align-items: center;
+    gap: 0;
+    margin: 0;
+    border-bottom: 1px solid rgb(0 0 0 / 10%);
+    border-radius: 0;
+    padding: 16px 0;
+    background-color: transparent;
+  }
+
+  .cards-product .cards-product-card:last-child {
+    border-bottom: 0;
+  }
+
+  .cards-product .cards-product-card-body {
+    display: contents;
+  }
+
+  .cards-product .cards-product-card-image {
+    grid-area: image;
+    align-self: stretch;
+  }
+
+  .cards-product .cards-product-card-image img {
+    width: auto;
+    max-width: 257px;
+    height: auto;
+    margin-right: 16px;
+  }
+
+  .cards-product .cards-product-card-body > .cards-product-tag {
+    grid-area: tag;
+    justify-self: start;
+    margin-bottom: 8px;
+    background-color: rgb(102 169 228 / 20%);
+    color: var(--ifl-blue-dark);
+  }
+
+  .cards-product .cards-product-card-body > :is(h2, h3, h4, h5, h6) {
+    grid-area: title;
+    margin-bottom: 16px;
+    font-size: 24px;
+    line-height: 26px;
+  }
+
+  .cards-product .cards-product-card-body > .cards-product-desc {
+    grid-area: desc;
+    width: 75%;
+    margin-bottom: 16px;
+    border-bottom: 0;
+    padding-bottom: 0;
+    line-height: 22px;
+  }
+
+  .cards-product .cards-product-benefits {
+    grid-area: benefits;
+    box-sizing: border-box;
+    width: 300px;
+    gap: 12px;
+    padding-left: 10px;
+  }
+
+  .cards-product .cards-product-card-body > p.cards-product-cta-buy {
+    grid-area: buy;
+    display: flex;
+    align-items: flex-end;
+    height: 100%;
+    margin-bottom: 16px;
+  }
+
+  .cards-product .cards-product-card-body > p.cards-product-cta-more {
+    grid-area: more;
+    display: flex;
+    align-items: flex-start;
+    height: 100%;
+  }
+
+  main .cards-product .cards-product-cta a.button:any-link {
+    width: 196px;
+    padding: 8px 20px;
+    font-size: 16px;
+    line-height: 18px;
+  }
+
+  .cards-product .cards-product-dots {
+    display: none;
+  }
+}

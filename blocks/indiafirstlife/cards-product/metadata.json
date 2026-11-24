@@ -1,0 +1,21 @@
+{
+  "variantName": "cards-product",
+  "baseBlock": "cards",
+  "canonicalModel": "collection",
+  "sourceUrl": "https://www.indiafirstlife.com/",
+  "path": "blocks/indiafirstlife/cards-product/",
+  "visualCharacteristics": {
+    "purpose": "List of insurance plan cards: image, tag, plan name, description, benefits list, buy CTA and Learn More link",
+    "layout": "stacked list of wide product cards",
+    "itemLayout": "image left, details right on desktop"
+  },
+  "contentPattern": {
+    "structure": "plan image | tag paragraph, H3 plan name, description, benefits list, buy CTA (bold link), Learn More link"
+  },
+  "options": [],
+  "memberVariantIds": [
+    "cards-product"
+  ],
+  "usage": "Plan listings (homepage \"Our Life Insurance Plans\").",
+  "reuseGuidance": "Reuse cards-product wherever the same content pattern (plan image | tag paragraph, H3 plan name, description, benefits list, buy CTA (bold link), Learn More link) appears; add an option class instead of forking for colour or spacing differences."
+}

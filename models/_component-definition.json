@@ -33,6 +33,9 @@
       "components": [
         {
           "...": "../blocks/*/_*.json#/definitions"
+        },
+        {
+          "...": "../blocks/indiafirstlife/*/_*.json#/definitions"
         }
       ]
     }

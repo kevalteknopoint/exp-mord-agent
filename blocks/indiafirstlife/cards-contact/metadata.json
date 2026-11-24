@@ -1,0 +1,29 @@
+{
+  "variantName": "cards-contact",
+  "baseBlock": "cards",
+  "canonicalModel": "collection",
+  "sourceUrl": "https://www.indiafirstlife.com/",
+  "path": "blocks/indiafirstlife/cards-contact/",
+  "visualCharacteristics": {
+    "purpose": "Row of contact items: icon, small label and a phone/WhatsApp/chat link",
+    "layout": "three items in a row (stacked on mobile)",
+    "itemLayout": "icon left, label above value"
+  },
+  "contentPattern": {
+    "structure": "icon image | label paragraph, value link (tel:, wa.me, chat)"
+  },
+  "options": [],
+  "memberVariantIds": [
+    "cards-contact"
+  ],
+  "usage": {
+    "description": "Contact strips (dark blue band under the hero, contact cards above the footer).",
+    "pagesUsing": [
+      "/index",
+      "/term-insurance-plans"
+    ],
+    "reuseCount": 1,
+    "lastUsed": "2026-11-21"
+  },
+  "reuseGuidance": "Reuse cards-contact wherever the same content pattern (icon image | label paragraph, value link (tel:, wa.me, chat)) appears; add an option class instead of forking for colour or spacing differences."
+}

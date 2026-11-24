@@ -1,0 +1,26 @@
+{
+  "variantName": "table-orange-header",
+  "baseBlock": "table",
+  "canonicalModel": "collection",
+  "sourceUrl": "https://www.indiafirstlife.com/term-insurance-plans",
+  "path": "blocks/indiafirstlife/table-orange-header/",
+  "visualCharacteristics": {
+    "purpose": "Data table (2-4 columns) with a highlighted header row; cells may hold links and bullet lists",
+    "layout": "full content width with horizontal scroll on small screens; narrow option limits it to about two-thirds width",
+    "itemLayout": "first row rendered as header cells, remaining rows as body rows"
+  },
+  "contentPattern": {
+    "structure": "first row = header cells, then one row per data row; one cell per column (2-4 columns), cells may contain links and lists"
+  },
+  "options": [
+    { "class": "striped", "label": "Striped" },
+    { "class": "bordered", "label": "Bordered" },
+    { "class": "no-header", "label": "No Header" },
+    { "class": "narrow", "label": "Narrow" }
+  ],
+  "memberVariantIds": [
+    "table-orange-header"
+  ],
+  "usage": "All 12 comparison/information tables on /term-insurance-plans (types of plans, payout options, inclusions/exclusions, documents, KYC, common mistakes, premium factors, durations, plan comparison, terminology).",
+  "reuseGuidance": "Reuse table-orange-header for every IndiaFirst Life data table; use the narrow option for the shorter two-thirds-width tables instead of forking."
+}

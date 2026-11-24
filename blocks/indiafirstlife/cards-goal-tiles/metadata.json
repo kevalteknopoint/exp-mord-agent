@@ -1,0 +1,21 @@
+{
+  "variantName": "cards-goal-tiles",
+  "baseBlock": "cards",
+  "canonicalModel": "collection",
+  "sourceUrl": "https://www.indiafirstlife.com/",
+  "path": "blocks/indiafirstlife/cards-goal-tiles/",
+  "visualCharacteristics": {
+    "purpose": "Grid of goal tiles, each an icon with a linked label (the whole tile is clickable)",
+    "layout": "grid, 2 columns mobile to 3 columns desktop",
+    "itemLayout": "icon left, label right, arrow link"
+  },
+  "contentPattern": {
+    "structure": "icon image | linked label"
+  },
+  "options": [],
+  "memberVariantIds": [
+    "cards-goal-tiles"
+  ],
+  "usage": "Goal/needs-based entry points into plan listings (homepage hero).",
+  "reuseGuidance": "Reuse cards-goal-tiles wherever the same content pattern (icon image | linked label) appears; add an option class instead of forking for colour or spacing differences."
+}

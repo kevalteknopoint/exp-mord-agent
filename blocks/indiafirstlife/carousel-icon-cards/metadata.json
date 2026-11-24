@@ -1,0 +1,29 @@
+{
+  "variantName": "carousel-icon-cards",
+  "baseBlock": "carousel",
+  "canonicalModel": "collection",
+  "sourceUrl": "https://www.indiafirstlife.com/",
+  "path": "blocks/indiafirstlife/carousel-icon-cards/",
+  "visualCharacteristics": {
+    "purpose": "Multi-item slider of icon cards (icon, name, Calculate link) with prev/next arrows",
+    "layout": "horizontal track: 4 cards desktop, 3 tablet, 1.5 mobile; arrows page through",
+    "itemLayout": "icon, name, link stacked"
+  },
+  "contentPattern": {
+    "structure": "icon image | H3 name, link"
+  },
+  "options": [],
+  "memberVariantIds": [
+    "carousel-icon-cards"
+  ],
+  "usage": {
+    "description": "Calculator listing slider.",
+    "pagesUsing": [
+      "/index",
+      "/term-insurance-plans"
+    ],
+    "reuseCount": 1,
+    "lastUsed": "2026-11-21"
+  },
+  "reuseGuidance": "Reuse carousel-icon-cards wherever the same content pattern (icon image | H3 name, link) appears; add an option class instead of forking for colour or spacing differences."
+}

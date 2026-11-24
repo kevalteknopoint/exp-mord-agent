@@ -1,0 +1,21 @@
+{
+  "variantName": "form-lead-capture",
+  "baseBlock": "form",
+  "canonicalModel": "configuration",
+  "sourceUrl": "https://www.indiafirstlife.com/term-insurance-plans",
+  "path": "blocks/indiafirstlife/form-lead-capture/",
+  "visualCharacteristics": {
+    "purpose": "Lead / quote capture form: title, a grid of authorable fields (text, date, tel, email, select, radio) and a submit button; shows a thank-you message on submit (no backend)",
+    "layout": "form card: title on top, fields in a 1/2/auto column grid, button below",
+    "itemLayout": "label above input; radio groups as inline choices"
+  },
+  "contentPattern": {
+    "structure": "rows in order: title (rich text) | fields list, one item per field: Label | type | placeholder or comma-separated options | button label | thank-you message | lead source (optional hidden value)"
+  },
+  "options": [],
+  "memberVariantIds": [
+    "form-lead-capture"
+  ],
+  "usage": "Term insurance quote form beside the hero and the call-back form (\"Get a call Back\") on /term-insurance-plans.",
+  "reuseGuidance": "Reuse form-lead-capture for any lead, quote or call-back form whose fields can be listed as Label | type | placeholder/options; add an option class instead of forking for colour or spacing differences."
+}

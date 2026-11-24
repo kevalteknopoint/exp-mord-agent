@@ -1,0 +1,173 @@
+/*
+ * Table Orange Header
+ * Values from source computed styles (.document_table table) on
+ * /term-insurance-plans at 375px and 1440px; source breakpoint 768px.
+ */
+
+.table-orange-header {
+  width: 100%;
+}
+
+/* mobile: table fills the column and scrolls horizontally when too wide */
+.table-orange-header .table-orange-header-scroll {
+  width: 100%;
+  overflow-x: auto;
+}
+
+.table-orange-header table {
+  width: 100%;
+  margin: 0;
+  border-collapse: collapse;
+  border-spacing: 0;
+  font-size: 14px;
+  line-height: 16.24px;
+}
+
+/* inner grid only: no outer frame, no rule under the header row */
+.table-orange-header th,
+.table-orange-header td {
+  padding: 12px;
+  border: 1px solid #dedcdd;
+  text-align: left;
+  vertical-align: middle;
+}
+
+/* rounded corner cells (source: header 8px, last row 25px) */
+.table-orange-header tr:first-child > :first-child {
+  border-top-left-radius: 8px;
+}
+
+.table-orange-header tr:first-child > :last-child {
+  border-top-right-radius: 8px;
+}
+
+.table-orange-header tbody tr:last-child > :first-child {
+  border-bottom-left-radius: 25px;
+}
+
+.table-orange-header tbody tr:last-child > :last-child {
+  border-bottom-right-radius: 25px;
+}
+
+.table-orange-header tr > :first-child {
+  border-left: 0;
+}
+
+.table-orange-header tr > :last-child {
+  border-right: 0;
+}
+
+.table-orange-header thead th {
+  border-top: 0;
+  border-bottom: 0;
+  background-color: var(--ifl-orange);
+  color: var(--ifl-white);
+  font-weight: 700;
+}
+
+.table-orange-header tbody td {
+  background-color: var(--ifl-white);
+  color: var(--ifl-ink-soft);
+  font-weight: 500;
+}
+
+.table-orange-header tbody tr:first-child td {
+  border-top: 0;
+}
+
+.table-orange-header tbody tr:last-child td {
+  border-bottom: 0;
+}
+
+.table-orange-header th p,
+.table-orange-header td p {
+  margin: 0;
+}
+
+.table-orange-header td p + p {
+  margin-top: 0.25em;
+}
+
+.table-orange-header th strong,
+.table-orange-header td strong {
+  font-weight: 700;
+}
+
+/* headings authored inside cells (terminology table) */
+.table-orange-header td :is(h2, h3, h4, h5, h6) {
+  margin: 0;
+  font-family: inherit;
+  font-size: inherit;
+  font-weight: 700;
+  line-height: inherit;
+  color: inherit;
+}
+
+.table-orange-header td a:any-link {
+  color: var(--link-color);
+  font-weight: 500;
+  text-decoration: none;
+}
+
+/* bullet lists inside cells */
+.table-orange-header td ul,
+.table-orange-header td ol {
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+.table-orange-header td li {
+  margin: 0 0 5px;
+  padding: 0;
+  font-size: 12px;
+  font-weight: 400;
+  line-height: 13.92px;
+  color: var(--ifl-ink-muted);
+}
+
+.table-orange-header td ul > li::before {
+  content: '•';
+  margin-right: 10px;
+}
+
+/* bordered option: add the outer frame */
+.table-orange-header.bordered table {
+  border: 1px solid #dedcdd;
+}
+
+/* striped option */
+.table-orange-header.striped tbody tr:nth-child(even) td {
+  background-color: var(--ifl-light-grey);
+}
+
+@media (width >= 768px) {
+  /* source tables shrink to their content, capped at the content width */
+  .table-orange-header .table-orange-header-scroll {
+    overflow-x: visible;
+  }
+
+  .table-orange-header table {
+    width: auto;
+    max-width: 100%;
+    font-size: 16px;
+    line-height: 22px;
+  }
+
+  .table-orange-header th,
+  .table-orange-header td {
+    vertical-align: baseline;
+  }
+
+  .table-orange-header td li {
+    font-size: 14px;
+    line-height: 20.72px;
+  }
+}
+
+@media (width >= 900px) {
+  /* narrow option: table about two-thirds of the content width */
+  .table-orange-header.narrow .table-orange-header-scroll {
+    max-width: 66%;
+  }
+}

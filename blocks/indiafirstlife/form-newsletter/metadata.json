@@ -1,0 +1,29 @@
+{
+  "variantName": "form-newsletter",
+  "baseBlock": "form-newsletter",
+  "canonicalModel": "configuration",
+  "sourceUrl": "https://www.indiafirstlife.com/",
+  "path": "blocks/indiafirstlife/form-newsletter/",
+  "visualCharacteristics": {
+    "purpose": "Newsletter sign-up: intro text, email field and Subscribe button (optional POST action)",
+    "layout": "text left, form right on desktop; stacked on mobile",
+    "itemLayout": "email input with inline submit button"
+  },
+  "contentPattern": {
+    "structure": "rows in order: intro text | email placeholder | button label | submit action URL (optional)"
+  },
+  "options": [],
+  "memberVariantIds": [
+    "form-newsletter"
+  ],
+  "usage": {
+    "description": "Site-wide newsletter subscription strip above the footer.",
+    "pagesUsing": [
+      "/index",
+      "/term-insurance-plans"
+    ],
+    "reuseCount": 1,
+    "lastUsed": "2026-11-21"
+  },
+  "reuseGuidance": "Reuse form-newsletter wherever the same content pattern (rows in order: intro text | email placeholder | button label | submit action URL (optional)) appears; add an option class instead of forking for colour or spacing differences."
+}

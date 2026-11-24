@@ -1,0 +1,154 @@
+/*
+ * Columns Highlights
+ * Values from source computed styles (.benefit-light-orange-container
+ * .teaser-with-picture-tag) on /term-insurance-plans at 375, 768, 1025
+ * and 1440px. Type and pill sizes switch at 768px, the two-column row at 1025px.
+ */
+
+.columns-highlights .columns-highlights-row {
+  display: flex;
+  flex-direction: column;
+  gap: 25px;
+}
+
+.columns-highlights .columns-highlights-row > div {
+  min-width: 0;
+}
+
+/* intro column */
+.columns-highlights .columns-highlights-text-col h2 {
+  margin: 0;
+  font-size: 24px;
+  font-weight: 500;
+  line-height: 25.92px;
+  color: var(--ifl-ink);
+}
+
+.columns-highlights .columns-highlights-text-col p {
+  margin: 16px 0 0;
+  font-size: 14px;
+  line-height: 20.72px;
+  color: var(--ifl-ink);
+}
+
+.columns-highlights .columns-highlights-text-col > :first-child {
+  margin-top: 0;
+}
+
+/* statements laid over the decorative shape */
+.columns-highlights .columns-highlights-list-col {
+  position: relative;
+  text-align: right;
+}
+
+.columns-highlights .columns-highlights-decor {
+  margin: 0;
+}
+
+.columns-highlights .columns-highlights-decor picture {
+  display: block;
+}
+
+.columns-highlights .columns-highlights-decor img {
+  display: block;
+  width: 100%;
+  height: 435px;
+  margin-left: auto;
+}
+
+.columns-highlights .columns-highlights-list {
+  position: absolute;
+  inset: 16px 16px auto 0;
+  z-index: 1;
+  display: flex;
+  flex-direction: column;
+  align-items: flex-end;
+  gap: 16px;
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+.columns-highlights .columns-highlights-item {
+  box-sizing: border-box;
+  width: 100%;
+  max-width: 100%;
+  margin: 0;
+  padding: 16px 24px;
+  border-radius: 56px;
+  background-color: var(--ifl-white);
+  font-size: 14px;
+  font-weight: 400;
+  line-height: 20.72px;
+  color: #000;
+  text-align: left;
+}
+
+.columns-highlights .columns-highlights-item strong {
+  font-weight: 700;
+}
+
+.columns-highlights .columns-highlights-item a:any-link {
+  color: var(--link-color);
+  font-weight: 400;
+  text-decoration: none;
+}
+
+@media (width >= 768px) {
+  .columns-highlights .columns-highlights-text-col {
+    margin-right: 25px;
+  }
+
+  .columns-highlights .columns-highlights-text-col h2 {
+    font-size: 48px;
+    line-height: 55.68px;
+  }
+
+  .columns-highlights .columns-highlights-text-col p {
+    margin-top: 32px;
+    font-size: 16px;
+    line-height: 25.6px;
+  }
+
+  .columns-highlights .columns-highlights-decor img {
+    max-width: 585px;
+    height: 512px;
+  }
+
+  /* source keeps every statement on one line (list is max-content wide) */
+  .columns-highlights .columns-highlights-list {
+    inset: 24px 32px auto auto;
+    width: max-content;
+  }
+
+  .columns-highlights .columns-highlights-item {
+    width: auto;
+    padding: 24px 32px;
+    border-radius: 88px;
+    font-size: 20.72px;
+    line-height: 32px;
+    text-align: right;
+  }
+}
+
+@media (width >= 1025px) {
+  .columns-highlights .columns-highlights-row {
+    flex-direction: row;
+  }
+
+  /* both columns start at full width and shrink equally, then cap */
+  .columns-highlights .columns-highlights-row > div {
+    flex: 0 1 100%;
+  }
+
+  .columns-highlights .columns-highlights-text-col {
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+    max-width: 519px;
+  }
+
+  .columns-highlights .columns-highlights-list-col {
+    max-width: 737px;
+  }
+}

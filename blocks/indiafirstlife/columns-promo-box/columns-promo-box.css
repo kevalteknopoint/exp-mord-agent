@@ -1,0 +1,162 @@
+/*
+ * columns-promo-box: boxed teaser (image beside heading, copy and CTAs) inside a light-blue box.
+ * Values from source computed styles (indiafirstlife.com .calculate-premium-with-bg .teaser,
+ * .talk-to-advisory .teaser) at 375 / 900 / 1440px. Source breakpoints: < 768px stacked
+ * (image on top), >= 768px image left, copy right.
+ * The rounded light-blue box itself is the section style (styles.css); the source box has no
+ * inner padding, all spacing below comes from the image and copy columns.
+ */
+
+.columns-promo-box .columns-promo-box-row {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: space-between;
+  gap: 20px;
+}
+
+.columns-promo-box .columns-promo-box-row > div {
+  box-sizing: border-box;
+  min-width: 0;
+}
+
+/* image column */
+.columns-promo-box .columns-promo-box-img-col {
+  width: 100%;
+  padding: 24px 16px;
+}
+
+.columns-promo-box .columns-promo-box-img-col p {
+  margin: 0;
+}
+
+.columns-promo-box .columns-promo-box-img-col picture,
+.columns-promo-box .columns-promo-box-img-col img {
+  display: block;
+  max-width: 100%;
+  height: auto;
+}
+
+/* copy column */
+.columns-promo-box .columns-promo-box-text-col {
+  width: 100%;
+  padding: 16px;
+  color: var(--ifl-ink);
+}
+
+.columns-promo-box .columns-promo-box-text-col > * {
+  margin: 0;
+}
+
+.columns-promo-box .columns-promo-box-text-col > .columns-promo-box-eyebrow {
+  padding-bottom: 16px;
+  font-size: 14px;
+  font-weight: 400;
+  line-height: 22.4px;
+}
+
+.columns-promo-box .columns-promo-box-text-col > :is(h1, h2, h3, h4, h5, h6) {
+  padding: 0 16px 16px 0;
+  color: var(--ifl-ink);
+  font-size: 18px;
+  font-weight: 600;
+  line-height: 19.44px;
+}
+
+.columns-promo-box .columns-promo-box-text-col > p:not([class]) {
+  padding: 0 16px 16px 0;
+  font-size: 16px;
+  font-weight: 400;
+  line-height: 25.6px;
+}
+
+/* the advisor teaser (pretitle + two CTAs) has no right inset on its copy */
+.columns-promo-box .columns-promo-box-text-col:has(> .columns-promo-box-eyebrow) > :is(h1, h2, h3, h4, h5, h6, p:not([class])) {
+  padding-right: 0;
+}
+
+/* CTAs: strong > a filled navy pill, em > a outlined pill */
+.columns-promo-box .columns-promo-box-text-col > .columns-promo-box-cta,
+.columns-promo-box .columns-promo-box-text-col > .columns-promo-box-ctas {
+  display: flex;
+  flex-direction: column;
+  gap: 16px;
+  margin: 16px 0;
+}
+
+.columns-promo-box .columns-promo-box-ctas .columns-promo-box-cta {
+  display: flex;
+  margin: 0;
+}
+
+.columns-promo-box .columns-promo-box-cta > :is(strong, em) {
+  display: contents;
+}
+
+main .columns-promo-box .columns-promo-box-cta a.button:any-link {
+  box-sizing: border-box;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  width: 100%;
+  min-height: 40px;
+  margin: 0;
+  padding: 0 24px;
+  font-size: 14px;
+  font-weight: 500;
+  line-height: 16px;
+}
+
+@media (width >= 768px) {
+  .columns-promo-box .columns-promo-box-row {
+    flex-direction: row;
+    gap: 0;
+  }
+
+  .columns-promo-box .columns-promo-box-img-col {
+    flex: 0 1 auto;
+    width: auto;
+    padding: 50px 80px;
+  }
+
+  .columns-promo-box .columns-promo-box-text-col {
+    flex: 0 1 60%;
+    width: auto;
+    padding: 40px 0;
+  }
+
+  .columns-promo-box .columns-promo-box-row:has(.columns-promo-box-eyebrow) .columns-promo-box-img-col {
+    padding: 40px 80px;
+  }
+
+  .columns-promo-box .columns-promo-box-text-col:has(> .columns-promo-box-eyebrow) {
+    padding: 90px 13.1% 90px 0;
+  }
+
+  .columns-promo-box .columns-promo-box-text-col > :is(h1, h2, h3, h4, h5, h6) {
+    padding-right: 0;
+    font-size: 32px;
+    font-weight: 500;
+    line-height: 34.56px;
+  }
+
+  .columns-promo-box .columns-promo-box-text-col > .columns-promo-box-cta,
+  .columns-promo-box .columns-promo-box-text-col > .columns-promo-box-ctas {
+    flex-direction: row;
+    margin: 40px 0 0;
+  }
+
+  .columns-promo-box .columns-promo-box-ctas .columns-promo-box-cta {
+    flex: 1 1 0;
+  }
+
+  main .columns-promo-box .columns-promo-box-cta a.button:any-link {
+    min-height: 64px;
+    font-size: 16px;
+    line-height: 18px;
+  }
+
+  main .columns-promo-box .columns-promo-box-text-col > .columns-promo-box-cta a.button:any-link {
+    width: auto;
+  }
+}

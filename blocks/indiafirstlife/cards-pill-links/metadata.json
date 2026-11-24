@@ -1,0 +1,29 @@
+{
+  "variantName": "cards-pill-links",
+  "baseBlock": "cards",
+  "canonicalModel": "collection",
+  "sourceUrl": "https://www.indiafirstlife.com/",
+  "path": "blocks/indiafirstlife/cards-pill-links/",
+  "visualCharacteristics": {
+    "purpose": "Wrapping list of pill-shaped links with a View All / View Less toggle after 12 items",
+    "layout": "wrapping pills",
+    "itemLayout": "single rounded link"
+  },
+  "contentPattern": {
+    "structure": "empty image cell | one link"
+  },
+  "options": [],
+  "memberVariantIds": [
+    "cards-pill-links"
+  ],
+  "usage": {
+    "description": "Most searched terms / SEO link lists.",
+    "pagesUsing": [
+      "/index",
+      "/term-insurance-plans"
+    ],
+    "reuseCount": 1,
+    "lastUsed": "2026-11-21"
+  },
+  "reuseGuidance": "Reuse cards-pill-links wherever the same content pattern (empty image cell | one link) appears; add an option class instead of forking for colour or spacing differences."
+}

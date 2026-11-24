@@ -1,0 +1,115 @@
+/* Form Newsletter: values measured on www.indiafirstlife.com .ifl-newsletter.newsletter-full-width
+   (source breakpoint 767px). The peach rounded box is the section style (styles.css). */
+
+.form-newsletter {
+  display: flex;
+  flex-direction: column;
+  gap: 24px;
+  color: #000;
+}
+
+.form-newsletter .form-newsletter-text > * {
+  margin: 0;
+  color: inherit;
+  font-size: 16px;
+  font-weight: 500;
+  line-height: 22px;
+  text-align: center;
+}
+
+.form-newsletter .form-newsletter-form {
+  display: flex;
+  flex-flow: column wrap;
+  gap: 8px;
+  margin: 0;
+}
+
+.form-newsletter .form-newsletter-label {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  overflow: hidden;
+  clip-path: inset(50%);
+  white-space: nowrap;
+}
+
+.form-newsletter .form-newsletter-input {
+  box-sizing: border-box;
+  width: 100%;
+  min-width: 0;
+  margin: 0;
+  padding: 14px 33px 14px 12px;
+  border: 1px solid #dedcdd;
+  border-radius: 12px;
+  background-color: var(--ifl-white);
+  color: #000;
+  font-family: var(--body-font-family);
+  font-size: 14px;
+  font-weight: 500;
+  line-height: 16.24px;
+  letter-spacing: -0.2px;
+}
+
+.form-newsletter .form-newsletter-input::placeholder {
+  color: #757575;
+  opacity: 1;
+}
+
+.form-newsletter .form-newsletter-form .form-newsletter-submit {
+  width: 100%;
+  margin: 0;
+  padding: 12px 24px;
+  border: 0;
+  border-radius: 100px;
+  background-color: var(--ifl-navy);
+  color: var(--ifl-white);
+  font-family: var(--body-font-family);
+  font-size: 14px;
+  font-weight: 500;
+  line-height: 16.24px;
+}
+
+.form-newsletter .form-newsletter-message {
+  flex: 1 0 100%;
+  margin: 0;
+  font-size: 14px;
+  line-height: 16.24px;
+}
+
+.form-newsletter .form-newsletter-message:empty {
+  display: none;
+}
+
+@media (width >= 768px) {
+  .form-newsletter {
+    flex-direction: row;
+    align-items: center;
+    justify-content: space-between;
+    gap: 64px;
+  }
+
+  .form-newsletter .form-newsletter-text {
+    flex: 0 1 auto;
+    min-width: 0;
+  }
+
+  .form-newsletter .form-newsletter-text > * {
+    font-size: 18px;
+    line-height: 24px;
+  }
+
+  .form-newsletter .form-newsletter-form {
+    flex: 0 0 auto;
+    flex-direction: row;
+    align-items: center;
+  }
+
+  .form-newsletter .form-newsletter-input {
+    width: 237px;
+  }
+
+  .form-newsletter .form-newsletter-form .form-newsletter-submit {
+    width: auto;
+    padding: 14px 24px;
+  }
+}

@@ -1,0 +1,202 @@
+/*
+ * cards-contact
+ * Two looks, values from https://www.indiafirstlife.com/ computed styles:
+ * - default: bordered contact cards (.cmp-experiencefragment--contact-details-cards),
+ *   1 column < 768px, 2 columns 768-1024px, 3 columns >= 1025px
+ * - in a dark-blue section: the navy home contact strip (.contact-info-main),
+ *   shown >= 1025px only (the source hides it below)
+ */
+
+/* ---------- default look: contact cards ---------- */
+.cards-contact .cards-contact-list {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 16px;
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+.cards-contact .cards-contact-card {
+  box-sizing: border-box;
+  display: flex;
+  align-items: center;
+  gap: 24px;
+  width: 100%;
+  max-width: 100%;
+  min-width: 0;
+  margin: 0;
+  padding: 16px;
+  border: 1px solid rgb(0 66 126 / 16%);
+  border-radius: 24px;
+}
+
+.cards-contact .cards-contact-card-image {
+  display: flex;
+  flex: 0 0 auto;
+  justify-content: center;
+  width: 40px;
+  height: 40px;
+  border-radius: 50%;
+}
+
+.cards-contact .cards-contact-card-empty {
+  display: none;
+}
+
+.cards-contact .cards-contact-card-image p {
+  margin: 0;
+}
+
+.cards-contact .cards-contact-card-image picture {
+  display: block;
+}
+
+.cards-contact .cards-contact-card-image img {
+  display: block;
+  width: 40px;
+  height: 40px;
+  object-fit: contain;
+}
+
+.cards-contact .cards-contact-card-body {
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+  min-width: 0;
+}
+
+.cards-contact .cards-contact-card-body > p {
+  display: block;
+  margin: 0;
+}
+
+/* first line: small grey label */
+.cards-contact .cards-contact-card-body > p:first-child {
+  color: #4d4d4d;
+  font-size: var(--body-font-size-xs);
+  font-weight: 500;
+  line-height: 20px;
+}
+
+/* second line: navy number / link */
+.cards-contact .cards-contact-card-body > p:not(:first-child) {
+  color: var(--ifl-blue-dark);
+  font-size: 18px;
+  font-weight: 500;
+  line-height: 32px;
+}
+
+main .cards-contact .cards-contact-card-body a.button:any-link,
+main .cards-contact .cards-contact-card-body a:any-link {
+  display: inline;
+  color: var(--ifl-blue-dark);
+  font-size: 18px;
+  font-weight: 500;
+  line-height: inherit;
+  text-decoration: none;
+}
+
+/* ---------- dark-blue section look: navy contact strip ---------- */
+.section.dark-blue .cards-contact {
+  display: none;
+}
+
+@media (width >= 768px) {
+  .cards-contact .cards-contact-card {
+    max-width: 48.5%;
+    gap: 16px;
+    padding: 20px 16px;
+  }
+
+  .cards-contact .cards-contact-card-body > p:first-child {
+    font-size: var(--body-font-size-s);
+  }
+
+  .cards-contact .cards-contact-card-body > p:not(:first-child) {
+    line-height: 24px;
+  }
+}
+
+@media (width >= 1025px) {
+  .cards-contact .cards-contact-card {
+    max-width: 32.4%;
+  }
+
+  .section.dark-blue .cards-contact {
+    display: block;
+  }
+
+  /* items spread edge to edge with a 1px divider centred in each gap (57px + free space per side) */
+  .section.dark-blue .cards-contact .cards-contact-list {
+    flex-wrap: nowrap;
+    align-items: center;
+    gap: 0;
+  }
+
+  .section.dark-blue .cards-contact .cards-contact-card {
+    flex: 0 1 auto;
+    gap: 0;
+    width: auto;
+    max-width: none;
+    padding: 0;
+    border: 0;
+    border-radius: 0;
+  }
+
+  .section.dark-blue .cards-contact .cards-contact-card + .cards-contact-card {
+    flex-grow: 1;
+    padding-left: 57px;
+  }
+
+  .section.dark-blue .cards-contact .cards-contact-card + .cards-contact-card::before {
+    content: '';
+    flex: 0 0 auto;
+    width: 1px;
+    height: 40px;
+    margin: 0 auto;
+    background-color: rgb(255 255 255 / 22%);
+  }
+
+  .section.dark-blue .cards-contact .cards-contact-card-image {
+    box-sizing: border-box;
+    margin-right: 16px;
+    padding: 8px;
+    background-color: #f0f4f7;
+  }
+
+  .section.dark-blue .cards-contact .cards-contact-card + .cards-contact-card .cards-contact-card-image {
+    margin-left: 57px;
+  }
+
+  .section.dark-blue .cards-contact .cards-contact-card-image img {
+    width: 24px;
+    height: 24px;
+  }
+
+  .section.dark-blue .cards-contact .cards-contact-card-body {
+    gap: 0;
+  }
+
+  /* the source caps the last item (icon + text) at 309px */
+  .section.dark-blue .cards-contact .cards-contact-card:last-child .cards-contact-card-body {
+    min-width: calc(309px - 40px - 16px);
+  }
+
+  main .section.dark-blue .cards-contact .cards-contact-card-body > p:first-child {
+    margin-bottom: 4px;
+    color: #f0f4f7;
+    font-size: var(--body-font-size-xs);
+    font-weight: 400;
+    line-height: 16px;
+  }
+
+  main .section.dark-blue .cards-contact .cards-contact-card-body > p:not(:first-child),
+  main .section.dark-blue .cards-contact .cards-contact-card-body a.button:any-link,
+  main .section.dark-blue .cards-contact .cards-contact-card-body a:any-link {
+    color: var(--ifl-white);
+    font-size: 20px;
+    font-weight: 400;
+    line-height: 23.2px;
+  }
+}

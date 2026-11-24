@@ -1,0 +1,29 @@
+{
+  "variantName": "tabs-faq-accordion",
+  "baseBlock": "tabs",
+  "canonicalModel": "collection",
+  "sourceUrl": "https://www.indiafirstlife.com/",
+  "path": "blocks/indiafirstlife/tabs-faq-accordion/",
+  "visualCharacteristics": {
+    "purpose": "Tabbed FAQ: one tab per topic; inside each panel every question heading and its answer become an expandable accordion item",
+    "layout": "tab list left (stacked) and accordion right on desktop; horizontal scroll tabs on mobile",
+    "itemLayout": "question row with chevron, answer below"
+  },
+  "contentPattern": {
+    "structure": "tab label | panel content: question as H3 followed by answer paragraphs, repeated"
+  },
+  "options": [],
+  "memberVariantIds": [
+    "tabs-faq-accordion"
+  ],
+  "usage": {
+    "description": "FAQ sections grouped by topic.",
+    "pagesUsing": [
+      "/index",
+      "/term-insurance-plans"
+    ],
+    "reuseCount": 1,
+    "lastUsed": "2026-11-21"
+  },
+  "reuseGuidance": "Reuse tabs-faq-accordion wherever the same content pattern (tab label | panel content: question as H3 followed by answer paragraphs, repeated) appears; add an option class instead of forking for colour or spacing differences."
+}

@@ -1,0 +1,21 @@
+{
+  "variantName": "cards-quick-links",
+  "baseBlock": "cards",
+  "canonicalModel": "collection",
+  "sourceUrl": "https://www.indiafirstlife.com/",
+  "path": "blocks/indiafirstlife/cards-quick-links/",
+  "visualCharacteristics": {
+    "purpose": "Grid of linked service tiles with a decorative arrow (whole tile clickable)",
+    "layout": "3 columns desktop (wraps 3 + 2), 2 tablet, 1 mobile",
+    "itemLayout": "label left, arrow right"
+  },
+  "contentPattern": {
+    "structure": "optional icon image (usually empty) | linked label"
+  },
+  "options": [],
+  "memberVariantIds": [
+    "cards-quick-links"
+  ],
+  "usage": "Customer service shortcuts (Pay Premium, Customer Login, File a Claim ...).",
+  "reuseGuidance": "Reuse cards-quick-links wherever the same content pattern (optional icon image (usually empty) | linked label) appears; add an option class instead of forking for colour or spacing differences."
+}

@@ -1,0 +1,21 @@
+{
+  "variantName": "cards-journey",
+  "baseBlock": "cards",
+  "canonicalModel": "collection",
+  "sourceUrl": "https://www.indiafirstlife.com/term-insurance-plans",
+  "path": "blocks/indiafirstlife/cards-journey/",
+  "visualCharacteristics": {
+    "purpose": "Sequential story/journey: a row of step cards (icon, title, text) read left to right",
+    "layout": "horizontally scrolling row; about 4 cards visible on desktop, 3 on tablet, 1.3 on mobile",
+    "itemLayout": "icon on top, H3 title and paragraph below; each card carries data-step for progressive shading"
+  },
+  "contentPattern": {
+    "structure": "one row per card: icon | H3 title, paragraph"
+  },
+  "options": [],
+  "memberVariantIds": [
+    "cards-journey"
+  ],
+  "usage": "\"Illustration: Ronith's story\" on /term-insurance-plans.",
+  "reuseGuidance": "Reuse cards-journey for any ordered story or process shown as a horizontal sequence of icon cards; add an option class instead of forking for colour or spacing differences."
+}

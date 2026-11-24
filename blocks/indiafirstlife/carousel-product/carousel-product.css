@@ -1,0 +1,378 @@
+/*
+ * carousel-product: "Explore IndiaFirst Term Insurance Plans" slider.
+ * Values from source computed styles (indiafirstlife.com .explore-our-term-plan-container
+ * .term-plan-main) at 375 / 900 / 1440px. Source breakpoints: < 768px stacked slide with dots,
+ * >= 768px image beside copy with round arrows top right.
+ */
+
+.carousel-product {
+  margin-bottom: 30px;
+}
+
+.carousel-product .carousel-product-slides-container {
+  position: relative;
+}
+
+.carousel-product .carousel-product-slides,
+.carousel-product .carousel-product-indicators {
+  list-style: none;
+  margin: 0;
+  padding: 0;
+}
+
+.carousel-product .carousel-product-slides {
+  display: flex;
+  scroll-behavior: smooth;
+  scroll-snap-type: x mandatory;
+  overflow: scroll clip;
+  scrollbar-width: none;
+}
+
+.carousel-product .carousel-product-slides::-webkit-scrollbar {
+  display: none;
+}
+
+.carousel-product .carousel-product-slide {
+  flex: 0 0 100%;
+  scroll-snap-align: start;
+  display: flex;
+  flex-direction: column;
+  gap: 25px;
+  width: 100%;
+  min-width: 0;
+}
+
+/* image with the source's "flip" mask */
+.carousel-product .carousel-product-slide-image p {
+  margin: 0;
+}
+
+.carousel-product .carousel-product-slide-image picture {
+  display: block;
+}
+
+.carousel-product .carousel-product-slide-image img {
+  display: block;
+  width: 100%;
+  height: 170px;
+  object-fit: cover;
+  mask-image: url('./carousel-product-mask-mobile.png');
+  mask-repeat: no-repeat;
+  mask-size: 100% 100%;
+}
+
+/* copy */
+.carousel-product .carousel-product-slide-content {
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+  min-width: 0;
+}
+
+.carousel-product .carousel-product-slide-content > * {
+  margin: 0;
+}
+
+.carousel-product .carousel-product-slide-content > .carousel-product-eyebrow {
+  margin-bottom: 24px;
+  color: var(--ifl-ink-soft);
+  font-size: 12px;
+  font-weight: 400;
+  line-height: 16px;
+  letter-spacing: -0.1px;
+  text-transform: uppercase;
+}
+
+.carousel-product .carousel-product-slide-content > .carousel-product-tag {
+  box-sizing: border-box;
+  border: 1px solid #55d768;
+  border-radius: 16px;
+  padding: 8px 16px;
+  background-color: #ddf7e1;
+  color: #44ac53;
+  font-size: 14px;
+  font-weight: 500;
+  line-height: 16px;
+  letter-spacing: -0.2px;
+}
+
+.carousel-product .carousel-product-slide-content > :is(h2, h3, h4, h5, h6) {
+  max-width: 252px;
+  margin: 16px 0 24px;
+  color: var(--ifl-ink);
+  font-size: 20px;
+  font-weight: 500;
+  line-height: 22px;
+}
+
+.carousel-product .carousel-product-slide-content > p:not([class]) {
+  color: var(--ifl-ink-soft);
+  font-size: 14px;
+  font-weight: 400;
+  line-height: 21px;
+  letter-spacing: -0.3px;
+}
+
+/* benefits with orange ticks */
+.carousel-product .carousel-product-slide-content > .carousel-product-benefits {
+  display: flex;
+  flex-direction: column;
+  gap: 16px;
+  width: 100%;
+  margin: 48px 0 24px;
+  padding: 0;
+  list-style: none;
+}
+
+.carousel-product .carousel-product-benefits li {
+  position: relative;
+  margin: 0;
+  padding-left: 28px;
+  color: var(--ifl-ink);
+  font-size: 14px;
+  font-weight: 400;
+  line-height: 21px;
+}
+
+.carousel-product .carousel-product-benefits li::before {
+  content: '';
+  position: absolute;
+  top: 0;
+  left: 0;
+  width: 20px;
+  height: 20px;
+  background: url('./carousel-product-tick.svg') no-repeat center / contain;
+}
+
+/* CTAs: filled "Calculate Premium", outlined "Learn More" */
+.carousel-product .carousel-product-ctas {
+  display: flex;
+  gap: 8px;
+  width: 100%;
+}
+
+.carousel-product .carousel-product-ctas .carousel-product-cta {
+  display: flex;
+  flex: 1 1 0;
+  min-width: 0;
+  margin: 0;
+}
+
+.carousel-product .carousel-product-cta > :is(strong, em) {
+  display: contents;
+}
+
+/* a lone CTA ("Learn More" only) keeps the second button slot, as on the source */
+.carousel-product .carousel-product-slide-content > .carousel-product-cta {
+  display: flex;
+  box-sizing: border-box;
+  width: calc(50% - 4px);
+  margin-left: calc(50% + 4px);
+}
+
+main .carousel-product .carousel-product-cta a.button:any-link {
+  box-sizing: border-box;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  width: 100%;
+  min-height: 40px;
+  margin: 0;
+  border: 1px solid var(--ifl-grey-border);
+  border-radius: 100px;
+  padding: 0 12px;
+  background-color: transparent;
+  color: var(--ifl-blue-ink);
+  font-family: var(--body-font-family);
+  font-size: 14px;
+  font-style: normal;
+  font-weight: 400;
+  line-height: 16.24px;
+  text-align: center;
+  text-decoration: none;
+}
+
+main .carousel-product .carousel-product-cta a.button.primary:any-link,
+main .carousel-product .carousel-product-cta a.button.primary:hover,
+main .carousel-product .carousel-product-cta a.button.primary:focus {
+  border-color: transparent;
+  background-color: var(--ifl-navy);
+  color: var(--ifl-white);
+}
+
+/* dots (< 768px only) */
+.carousel-product .carousel-product-indicators {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  margin-top: 8px;
+  line-height: 0;
+}
+
+.carousel-product .carousel-product-indicator {
+  margin: 5px;
+}
+
+.carousel-product .carousel-product-indicator button {
+  display: block;
+  width: 8px;
+  height: 8px;
+  margin: 0;
+  border: 0;
+  border-radius: 50%;
+  padding: 0;
+  background-color: #efd5d5;
+}
+
+.carousel-product .carousel-product-indicator button:disabled {
+  width: 10px;
+  height: 10px;
+  background-color: var(--ifl-orange);
+  opacity: 1;
+  cursor: default;
+}
+
+/* round arrows (>= 768px only) */
+.carousel-product .carousel-product-navigation {
+  display: none;
+}
+
+.carousel-product .carousel-product-navigation :is(.carousel-product-prev, .carousel-product-next) {
+  position: absolute;
+  top: 82px;
+  width: 40px;
+  height: 41px;
+  margin: 0;
+  border: 0;
+  border-radius: 0;
+  padding: 0;
+  background: url('./carousel-product-next.png') no-repeat center / 40px 41px;
+  font-size: 0;
+}
+
+.carousel-product .carousel-product-navigation .carousel-product-prev {
+  right: 63px;
+  background-image: url('./carousel-product-prev.png');
+}
+
+.carousel-product .carousel-product-navigation .carousel-product-next {
+  right: 2px;
+}
+
+.carousel-product .carousel-product-navigation :is(.carousel-product-prev, .carousel-product-next):disabled {
+  opacity: 0.25;
+  cursor: default;
+}
+
+@media (width >= 768px) {
+  .carousel-product {
+    margin-bottom: 0;
+  }
+
+  .carousel-product .carousel-product-slide {
+    flex-direction: row;
+  }
+
+  .carousel-product .carousel-product-slide-image,
+  .carousel-product .carousel-product-slide-content {
+    flex: 1 1 0;
+  }
+
+  .carousel-product .carousel-product-slide-image {
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+    min-width: 0;
+  }
+
+  .carousel-product .carousel-product-slide-image img {
+    height: 511px;
+    mask-image: url('./carousel-product-mask.png');
+  }
+
+  .carousel-product .carousel-product-slide-content > .carousel-product-eyebrow {
+    font-size: 14px;
+    line-height: 20px;
+    letter-spacing: normal;
+  }
+
+  .carousel-product .carousel-product-slide-content > .carousel-product-tag {
+    border: 0;
+  }
+
+  .carousel-product .carousel-product-slide-content > :is(h2, h3, h4, h5, h6) {
+    max-width: 518px;
+    font-size: 32px;
+    line-height: 34.56px;
+  }
+
+  .carousel-product .carousel-product-slide-content > p:not([class]) {
+    max-width: 518px;
+    font-size: 16px;
+    line-height: 25px;
+  }
+
+  .carousel-product .carousel-product-slide-content > .carousel-product-benefits {
+    flex-flow: row wrap;
+    justify-content: space-between;
+    gap: 16px 17%;
+    max-width: 545px;
+    margin: 24px 0;
+  }
+
+  .carousel-product .carousel-product-benefits li {
+    flex: 0 0 41%;
+    box-sizing: border-box;
+    padding-left: 30px;
+  }
+
+  .carousel-product .carousel-product-ctas {
+    gap: 16px;
+  }
+
+  main .carousel-product .carousel-product-cta a.button:any-link {
+    min-height: 48px;
+    font-size: 16px;
+    line-height: 18.56px;
+  }
+
+  .carousel-product .carousel-product-navigation {
+    display: block;
+  }
+
+  .carousel-product .carousel-product-controls {
+    display: none;
+  }
+
+  .carousel-product .carousel-product-slide-content > .carousel-product-cta {
+    width: calc(50% - 8px);
+    margin-left: calc(50% + 8px);
+  }
+}
+
+@media (width >= 1025px) {
+  .carousel-product .carousel-product-slide-image {
+    flex: 519 1 0;
+  }
+
+  .carousel-product .carousel-product-slide-content {
+    flex: 736 1 0;
+  }
+
+  .carousel-product .carousel-product-slide-content > .carousel-product-benefits {
+    margin: 40px 0;
+  }
+
+  .carousel-product .carousel-product-ctas {
+    gap: 24px;
+  }
+
+  .carousel-product .carousel-product-ctas .carousel-product-cta {
+    flex: 0 1 302px;
+  }
+
+  .carousel-product .carousel-product-slide-content > .carousel-product-cta {
+    width: 302px;
+    margin-left: 326px;
+  }
+}

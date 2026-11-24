@@ -1,0 +1,21 @@
+{
+  "variantName": "carousel-product",
+  "baseBlock": "carousel",
+  "canonicalModel": "collection",
+  "sourceUrl": "https://www.indiafirstlife.com/term-insurance-plans",
+  "path": "blocks/indiafirstlife/carousel-product/",
+  "visualCharacteristics": {
+    "purpose": "Single-slide product slider: each slide shows a product image beside eyebrow, tag, plan name, description, benefits list and two CTAs",
+    "layout": "one slide visible; prev/next arrows above, dot indicators below",
+    "itemLayout": "image left (~40%), text right on desktop; stacked on mobile; benefits list in 2 columns"
+  },
+  "contentPattern": {
+    "structure": "one row per slide: product image | eyebrow p, tag p, H3 plan name, description p, benefits ul, Calculate Premium link (bold), Learn More link"
+  },
+  "options": [],
+  "memberVariantIds": [
+    "carousel-product"
+  ],
+  "usage": "\"Explore IndiaFirst Term Insurance Plans\" on /term-insurance-plans.",
+  "reuseGuidance": "Reuse carousel-product for any one-at-a-time product showcase slider (image + product details + CTAs); add an option class instead of forking for colour or spacing differences."
+}

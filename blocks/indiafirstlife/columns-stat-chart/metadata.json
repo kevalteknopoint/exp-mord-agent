@@ -1,0 +1,21 @@
+{
+  "variantName": "columns-stat-chart",
+  "baseBlock": "columns",
+  "canonicalModel": "standalone",
+  "sourceUrl": "https://www.indiafirstlife.com/",
+  "path": "blocks/indiafirstlife/columns-stat-chart/",
+  "visualCharacteristics": {
+    "purpose": "Two-column layout: heading, big stat, text and link on the left; chart image on the right",
+    "layout": "two columns desktop, stacked mobile",
+    "itemLayout": "text left, image right"
+  },
+  "contentPattern": {
+    "structure": "column 1: H2, stat (bold paragraph), paragraph with link, Know More link | column 2: chart image"
+  },
+  "options": [],
+  "memberVariantIds": [
+    "columns-stat-chart"
+  ],
+  "usage": "Claim settlement ratio highlight with chart.",
+  "reuseGuidance": "Reuse columns-stat-chart wherever the same content pattern (column 1: H2, stat (bold paragraph), paragraph with link, Know More link | column 2: chart image) appears; add an option class instead of forking for colour or spacing differences."
+}

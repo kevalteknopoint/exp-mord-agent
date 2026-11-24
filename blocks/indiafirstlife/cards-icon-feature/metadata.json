@@ -1,0 +1,21 @@
+{
+  "variantName": "cards-icon-feature",
+  "baseBlock": "cards",
+  "canonicalModel": "collection",
+  "sourceUrl": "https://www.indiafirstlife.com/term-insurance-plans",
+  "path": "blocks/indiafirstlife/cards-icon-feature/",
+  "visualCharacteristics": {
+    "purpose": "Grid of icon feature/step cards: icon, optional eyebrow (Step N), title and a paragraph or link list",
+    "layout": "grid: 1 column mobile, 2 tablet, 4 desktop (3 when the block has 3 cards)",
+    "itemLayout": "icon on top, eyebrow, H3 title, paragraph or bulleted link list below"
+  },
+  "contentPattern": {
+    "structure": "one row per card: icon | optional eyebrow p, H3 title, paragraph or list of links"
+  },
+  "options": [],
+  "memberVariantIds": [
+    "cards-icon-feature"
+  ],
+  "usage": "\"How Can I Determine the Right Term Insurance Cover Amount?\", \"Choose the Best Term Insurance Plan as per Your Needs\", \"Claim Settlement Process\" and \"Additional Documents\" on /term-insurance-plans.",
+  "reuseGuidance": "Reuse cards-icon-feature for any icon + title + text/link-list card grid; add an option class instead of forking for colour or spacing differences."
+}

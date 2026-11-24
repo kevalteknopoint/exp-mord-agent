@@ -1,0 +1,306 @@
+/*
+ * form-lead-capture: values measured on the source (indiafirstlife.com/term-insurance-plans).
+ * Base = call-back panel (no title, ".banner-form-container .get-back-tab"):
+ *   light-blue panel, 3 fields per row from 768px, 14px labels.
+ * Titled form = hero quote card (".category-page-form .category-form-wrapper"):
+ *   sky header band, 2 fields per row at every width, 12px labels.
+ */
+.form-lead-capture {
+  --flc-input-border: #dedcdd;
+  --flc-select-border: #b3b0b1;
+  --flc-placeholder: #b3b0b1;
+  --flc-chevron: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='24' height='24' fill='none' viewBox='0 0 24 24'%3E%3Cpath d='M6 9l6 6 6-6' stroke='%23221F20' stroke-width='2' stroke-linecap='round' stroke-linejoin='round'/%3E%3C/svg%3E");
+  --flc-calendar: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='18' height='18' fill='none' viewBox='0 0 18 18'%3E%3Cg stroke='%23221F20' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='M14.25 3H3.75c-.83 0-1.5.67-1.5 1.5V15c0 .83.67 1.5 1.5 1.5h10.5c.83 0 1.5-.67 1.5-1.5V4.5c0-.83-.67-1.5-1.5-1.5zM2.25 7.5h13.5M12 1.5v3M6 1.5v3'/%3E%3C/g%3E%3C/svg%3E");
+
+  box-sizing: border-box;
+  display: flex;
+  flex-direction: column;
+
+  /* mobile: the call-back panel is a full-bleed light-blue band */
+  margin-inline: calc(-1 * var(--content-gutter));
+  padding: 40px 16px;
+  background-color: var(--ifl-light-blue);
+  color: var(--ifl-ink);
+  font-size: var(--body-font-size-m);
+  line-height: normal;
+}
+
+.form-lead-capture .form-lead-capture-title > * {
+  margin: 0;
+}
+
+.form-lead-capture .form-lead-capture-form {
+  margin: 0;
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+}
+
+.form-lead-capture .form-lead-capture-fields {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr);
+  gap: 24px;
+  width: 100%;
+}
+
+.form-lead-capture .form-lead-capture-field {
+  display: flex;
+  flex-direction: column;
+  min-width: 0;
+}
+
+.form-lead-capture .form-lead-capture-label {
+  margin: 0 0 8px;
+  color: var(--ifl-ink);
+  font-size: var(--body-font-size-s);
+  line-height: 19.6px;
+  letter-spacing: -0.2px;
+}
+
+/* text, tel, email, date and select controls */
+.form-lead-capture .form-lead-capture-input {
+  box-sizing: border-box;
+  width: 100%;
+  height: 44px;
+  margin: 0;
+  padding: 10px 12px;
+  border: 1px solid var(--flc-input-border);
+  border-radius: 8px;
+  background-color: var(--ifl-white);
+  color: var(--ifl-ink);
+  font-family: var(--body-font-family);
+  font-size: var(--body-font-size-s);
+  font-weight: 500;
+  line-height: 16.24px;
+  letter-spacing: -0.2px;
+}
+
+.form-lead-capture .form-lead-capture-input::placeholder {
+  color: var(--flc-placeholder);
+  opacity: 1;
+}
+
+.form-lead-capture .form-lead-capture-input:focus {
+  outline: 1px solid var(--ifl-navy);
+  outline-offset: -1px;
+}
+
+/* custom dropdown: source draws a 24px chevron 12px from the right edge */
+.form-lead-capture select.form-lead-capture-input {
+  padding-right: 44px;
+  border-color: var(--flc-select-border);
+  background: var(--ifl-white) var(--flc-chevron) no-repeat right 12px center / 24px 24px;
+  appearance: none;
+  cursor: pointer;
+}
+
+/* empty (placeholder) state of required selects and dates */
+.form-lead-capture select.form-lead-capture-input:invalid,
+.form-lead-capture input[type="date"].form-lead-capture-input:invalid {
+  color: var(--flc-placeholder);
+}
+
+.form-lead-capture select.form-lead-capture-input option {
+  color: var(--ifl-ink);
+}
+
+.form-lead-capture input[type="date"].form-lead-capture-input::-webkit-calendar-picker-indicator {
+  width: 18px;
+  height: 18px;
+  padding: 0;
+  background: var(--flc-calendar) no-repeat center / 18px 18px;
+  cursor: pointer;
+}
+
+/* radio pills (e.g. gender) */
+.form-lead-capture .form-lead-capture-radios {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+  min-width: 0;
+  margin: 0;
+  padding: 0;
+  border: 0;
+}
+
+.form-lead-capture .form-lead-capture-radios legend {
+  float: left;
+  width: 100%;
+  padding: 0;
+}
+
+.form-lead-capture .form-lead-capture-radio {
+  position: relative;
+  cursor: pointer;
+}
+
+.form-lead-capture .form-lead-capture-radio input {
+  position: absolute;
+  inset: 0;
+  margin: 0;
+  opacity: 0;
+  cursor: pointer;
+}
+
+.form-lead-capture .form-lead-capture-radio span {
+  box-sizing: border-box;
+  display: inline-flex;
+  align-items: center;
+  height: 44px;
+  padding: 10px 24px;
+  border: 1px solid var(--flc-select-border);
+  border-radius: 100px;
+  background-color: var(--ifl-white);
+  color: var(--ifl-ink);
+  font-size: var(--body-font-size-s);
+  font-weight: 500;
+  line-height: 16.24px;
+  letter-spacing: -0.2px;
+}
+
+.form-lead-capture .form-lead-capture-radio input:checked + span {
+  border-color: var(--ifl-navy);
+  background-color: var(--ifl-sky);
+}
+
+.form-lead-capture .form-lead-capture-radio input:focus-visible + span {
+  outline: 2px solid var(--ifl-blue-ink);
+  outline-offset: 2px;
+}
+
+/* submit: call-back button (251px wide pill, 40px tall on mobile, 56px below the last field) */
+.form-lead-capture .form-lead-capture-actions {
+  display: flex;
+  margin-top: 56px;
+}
+
+.form-lead-capture button.form-lead-capture-submit {
+  width: 251px;
+  max-width: 100%;
+  margin: 0;
+  padding: 12px 24px;
+  border-radius: 100px;
+  background-color: var(--ifl-navy);
+  color: var(--ifl-white);
+  font-size: var(--body-font-size-s);
+  font-weight: 500;
+  line-height: 16.24px;
+}
+
+.form-lead-capture .form-lead-capture-message {
+  margin: 16px 0 0;
+  color: var(--ifl-ink);
+  font-size: var(--body-font-size-s);
+  line-height: 19.6px;
+}
+
+.form-lead-capture .form-lead-capture-message:empty {
+  display: none;
+}
+
+/* titled form: the hero quote card */
+.form-lead-capture:has(> .form-lead-capture-title) {
+  margin-inline: 0;
+  padding: 0;
+  border-radius: 16px;
+}
+
+.form-lead-capture:has(> .form-lead-capture-title) .form-lead-capture-title {
+  box-sizing: border-box;
+  display: flex;
+  align-items: center;
+  min-height: 60px;
+  padding: 16px;
+  border-radius: 16px 16px 0 0;
+  background-color: #a1cbf1;
+  color: var(--ifl-ink);
+  font-size: var(--body-font-size-s);
+  font-weight: 600;
+  line-height: 16.1px;
+}
+
+.form-lead-capture:has(> .form-lead-capture-title) .form-lead-capture-form {
+  padding: 14px 16px;
+}
+
+.form-lead-capture:has(> .form-lead-capture-title) .form-lead-capture-message {
+  margin: 0;
+  padding: 0 16px 14px;
+}
+
+.form-lead-capture:has(> .form-lead-capture-title) .form-lead-capture-fields {
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 18px 16px;
+}
+
+.form-lead-capture:has(> .form-lead-capture-title) .form-lead-capture-label {
+  margin-bottom: 2px;
+  font-size: var(--body-font-size-xs);
+  line-height: 13.92px;
+  letter-spacing: -0.1px;
+}
+
+.form-lead-capture:has(> .form-lead-capture-title) .form-lead-capture-input {
+  padding: 10px 35px 10px 12px;
+  border-color: var(--flc-select-border);
+}
+
+.form-lead-capture:has(> .form-lead-capture-title) select.form-lead-capture-input {
+  height: 46px;
+  padding-right: 44px;
+}
+
+.form-lead-capture:has(> .form-lead-capture-title) .form-lead-capture-actions {
+  width: 100%;
+  margin-top: 44px;
+}
+
+.form-lead-capture:has(> .form-lead-capture-title) button.form-lead-capture-submit {
+  width: 100%;
+  padding: 15px;
+  font-size: var(--body-font-size-m);
+  font-weight: 400;
+  line-height: 18.56px;
+}
+
+@media (width >= 768px) {
+  .form-lead-capture {
+    margin-inline: 0;
+    padding: 40px;
+    border-radius: 24px;
+  }
+
+  .form-lead-capture .form-lead-capture-fields {
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+  }
+
+  .form-lead-capture .form-lead-capture-actions {
+    margin-top: 40px;
+  }
+
+  .form-lead-capture button.form-lead-capture-submit {
+    padding: 14.5px 24px;
+    font-size: var(--body-font-size-m);
+    line-height: 18.56px;
+  }
+
+  .form-lead-capture:has(> .form-lead-capture-title) .form-lead-capture-title {
+    min-height: 79px;
+    padding: 16px 20px;
+    font-size: var(--heading-font-size-m);
+    line-height: 24px;
+  }
+
+  .form-lead-capture:has(> .form-lead-capture-title) .form-lead-capture-label {
+    line-height: 16px;
+  }
+
+  .form-lead-capture:has(> .form-lead-capture-title) .form-lead-capture-actions {
+    width: auto;
+  }
+
+  .form-lead-capture:has(> .form-lead-capture-title) button.form-lead-capture-submit {
+    width: auto;
+    padding: 15px 75px;
+  }
+}

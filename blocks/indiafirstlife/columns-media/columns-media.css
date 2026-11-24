@@ -1,0 +1,321 @@
+/*
+ * columns-media: values measured on the source (indiafirstlife.com/term-insurance-plans).
+ * Row looks (decorated by columns-media.js):
+ *  - heading + copy beside an image ("What is Term Insurance?"): text 611 / image 589, 80px gap
+ *  - numbered steps beside an image ("How does a term plan work"): text 675 / image 525, 80px gap
+ *  - image first, checklist copy ("Documents required"): 572 / 572, 135px gap
+ *  - text only, heading beside small print ("Disclaimer"): 49% / 51%, 24px gap
+ * Mobile: image stacks above the copy.
+ */
+.columns-media {
+  color: var(--ifl-ink);
+}
+
+.columns-media .columns-media-row {
+  display: flex;
+  flex-direction: column;
+  gap: 32px;
+}
+
+.columns-media .columns-media-row + .columns-media-row {
+  margin-top: 32px;
+}
+
+.columns-media .columns-media-row > div {
+  min-width: 0;
+}
+
+/* mobile: the image sits above the copy */
+.columns-media .columns-media-img-col {
+  order: -1;
+}
+
+.columns-media .columns-media-text-col > :first-child {
+  margin-top: 0;
+}
+
+.columns-media .columns-media-text-col > :last-child {
+  margin-bottom: 0;
+}
+
+.columns-media .columns-media-text-col p {
+  margin: 0;
+  color: var(--ifl-ink);
+  font-size: var(--body-font-size-s);
+  line-height: 20.72px;
+}
+
+.columns-media .columns-media-text-col p + p {
+  margin-top: 24px;
+}
+
+.columns-media .columns-media-img-col picture,
+.columns-media .columns-media-img-col img {
+  display: block;
+  width: 100%;
+  height: auto;
+}
+
+/* heading + copy beside an image */
+.columns-media .columns-media-row-intro {
+  gap: 40px;
+  padding: 16px 0;
+}
+
+.columns-media .columns-media-row-intro h2 {
+  max-width: 519px;
+  margin: 0 0 24px;
+  color: var(--ifl-ink);
+  font-size: var(--heading-font-size-l);
+  font-weight: 500;
+  line-height: 24px;
+}
+
+/* source masks this photo to a rounded, slanted card shape */
+.columns-media .columns-media-row-intro .columns-media-img-col img {
+  mask: url('./columns-media-mask-mobile.png') no-repeat 0 0 / 100% 100%;
+}
+
+/* numbered steps: orange counters joined by a grey rule */
+.columns-media .columns-media-steps {
+  margin: 0;
+  padding: 0;
+  list-style: none;
+  counter-reset: columns-media-step;
+}
+
+.columns-media .columns-media-steps > li {
+  position: relative;
+  margin: 0 0 18px;
+  padding: 0 0 0 50px;
+  color: #000;
+  font-size: var(--body-font-size-xs);
+  line-height: 16.8px;
+  letter-spacing: -0.2px;
+  counter-increment: columns-media-step;
+}
+
+.columns-media .columns-media-steps > li::before {
+  content: counter(columns-media-step);
+  position: absolute;
+  top: 0;
+  left: 0;
+  z-index: 1;
+  width: 30px;
+  height: 30px;
+  border-radius: 50%;
+  background-color: #f60;
+  color: var(--ifl-white);
+  font-size: var(--body-font-size-xs);
+  font-weight: 700;
+  line-height: 30px;
+  text-align: center;
+}
+
+.columns-media .columns-media-steps > li::after {
+  content: '';
+  position: absolute;
+  top: -40px;
+  left: 14px;
+  width: 2px;
+  height: 145px;
+  background-color: #ccc;
+}
+
+.columns-media .columns-media-steps > li:first-child::after {
+  top: 15px;
+  height: 100px;
+}
+
+.columns-media .columns-media-steps > li:last-child::after {
+  height: 60px;
+}
+
+.columns-media .columns-media-steps strong {
+  font-weight: 700;
+}
+
+/* checklist copy (image-first row) */
+.columns-media .columns-media-row-img-first .columns-media-text-col ul {
+  margin: 0 0 0 10px;
+  padding: 0;
+  list-style-type: disc;
+}
+
+/* the source intro ends with a blank line before the checklist */
+.columns-media .columns-media-row-img-first .columns-media-text-col > p + ul {
+  margin-top: 20.72px;
+}
+
+.columns-media .columns-media-row-img-first .columns-media-text-col li {
+  margin: 0 0 0 10px;
+  color: #000;
+  font-size: var(--body-font-size-m);
+  line-height: 16px;
+}
+
+.columns-media .columns-media-row-img-first .columns-media-text-col li > p {
+  margin: 0;
+  color: inherit;
+  font-size: inherit;
+  line-height: inherit;
+}
+
+.columns-media .columns-media-row-img-first .columns-media-text-col > ul > li + li,
+.columns-media .columns-media-row-img-first .columns-media-text-col li > ul {
+  margin-top: 16px;
+}
+
+/* text only: heading beside small print */
+.columns-media .columns-media-row-text-only {
+  gap: 16px;
+}
+
+.columns-media .columns-media-row-text-only h2 {
+  margin: 0;
+  color: var(--ifl-ink);
+  font-size: var(--heading-font-size-xl);
+  font-weight: 500;
+  line-height: 25.92px;
+}
+
+.columns-media .columns-media-row-text-only > div:last-child {
+  color: var(--ifl-ink-muted);
+  font-size: 8px;
+  line-height: 11.2px;
+}
+
+.columns-media .columns-media-row-text-only > div:last-child :is(p, sup) {
+  font-size: inherit;
+  line-height: inherit;
+}
+
+@media (width >= 768px) {
+  .columns-media .columns-media-row {
+    flex-direction: row;
+    align-items: flex-start;
+    justify-content: space-between;
+    gap: 80px;
+  }
+
+  .columns-media .columns-media-img-col {
+    order: 0;
+  }
+
+  .columns-media .columns-media-text-col p {
+    font-size: var(--body-font-size-m);
+    line-height: 25.6px;
+  }
+
+  /* heading + copy: stacked (copy first) until 1025px */
+  .columns-media .columns-media-row-intro {
+    flex-direction: column;
+    gap: 80px;
+    padding: 32px 0;
+  }
+
+  .columns-media .columns-media-row-intro p {
+    line-height: 26px;
+  }
+
+  .columns-media .columns-media-row-intro h2 {
+    font-size: var(--heading-font-size-xl);
+    line-height: 34.56px;
+  }
+
+  .columns-media .columns-media-row-intro .columns-media-img-col img {
+    mask-image: url('./columns-media-mask-desktop.png');
+  }
+
+  /* numbered steps */
+  .columns-media .columns-media-row-steps > .columns-media-text-col {
+    flex: 0 1 674.6px;
+  }
+
+  .columns-media .columns-media-row-steps > .columns-media-img-col {
+    flex: 0 1 525.4px;
+  }
+
+  .columns-media .columns-media-steps > li {
+    margin-bottom: 21px;
+    padding-left: 58px;
+    font-size: var(--body-font-size-s);
+    line-height: 19.6px;
+  }
+
+  .columns-media .columns-media-steps > li::before {
+    font-size: var(--body-font-size-s);
+  }
+
+  .columns-media .columns-media-steps > li::after {
+    height: 80px;
+  }
+
+  .columns-media .columns-media-steps > li:first-child::after {
+    height: 45px;
+  }
+
+  .columns-media .columns-media-steps > li:last-child::after {
+    height: 60px;
+  }
+
+  /* image-first checklist: 135px gap, copy inset 40px from the image top */
+  .columns-media .columns-media-row-img-first {
+    gap: 135px;
+  }
+
+  .columns-media .columns-media-row-img-first > div {
+    flex: 1 1 0;
+  }
+
+  .columns-media .columns-media-row-img-first .columns-media-img-col :is(picture, img) {
+    max-width: 535px;
+  }
+
+  .columns-media .columns-media-row-img-first .columns-media-text-col {
+    padding: 40px 0;
+  }
+
+  .columns-media .columns-media-row-img-first .columns-media-text-col > p {
+    letter-spacing: -0.03px;
+  }
+
+  .columns-media .columns-media-row-img-first .columns-media-text-col > p + ul {
+    margin-top: 25.6px;
+  }
+
+  /* text only */
+  .columns-media .columns-media-row-text-only {
+    gap: 24px;
+    justify-content: center;
+  }
+
+  .columns-media .columns-media-row-text-only > div:first-child {
+    flex: 0 1 49%;
+  }
+
+  .columns-media .columns-media-row-text-only > div:last-child {
+    flex: 0 1 51%;
+    font-size: 9px;
+    line-height: 12.6px;
+  }
+
+  .columns-media .columns-media-row-text-only h2 {
+    font-size: 40px;
+    line-height: 46.4px;
+  }
+}
+
+@media (width >= 1025px) {
+  .columns-media .columns-media-row-intro {
+    flex-direction: row;
+  }
+
+  .columns-media .columns-media-row-intro > .columns-media-text-col {
+    flex: 0 1 611px;
+  }
+
+  .columns-media .columns-media-row-intro > .columns-media-img-col {
+    flex: 0 1 589px;
+  }
+}

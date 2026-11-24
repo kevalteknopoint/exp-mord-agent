@@ -1,0 +1,70 @@
+{
+  "definitions": [
+    {
+      "title": "Cards Icon Feature",
+      "id": "cards-icon-feature",
+      "plugins": {
+        "xwalk": {
+          "page": {
+            "resourceType": "core/franklin/components/block/v1/block",
+            "template": {
+              "name": "Cards Icon Feature",
+              "filter": "cards-icon-feature"
+            }
+          }
+        }
+      }
+    },
+    {
+      "title": "Cards Icon Feature Item",
+      "id": "cards-icon-feature-item",
+      "plugins": {
+        "xwalk": {
+          "page": {
+            "resourceType": "core/franklin/components/block/v1/block/item",
+            "template": {
+              "name": "Feature Card",
+              "model": "cards-icon-feature-item"
+            }
+          }
+        }
+      }
+    }
+  ],
+  "models": [
+    {
+      "id": "cards-icon-feature-item",
+      "fields": [
+        {
+          "component": "reference",
+          "valueType": "string",
+          "name": "image",
+          "label": "Icon",
+          "multi": false
+        },
+        {
+          "component": "text",
+          "valueType": "string",
+          "name": "imageAlt",
+          "value": "",
+          "label": "Icon Alt"
+        },
+        {
+          "component": "richtext",
+          "name": "text",
+          "value": "",
+          "label": "Text",
+          "valueType": "string"
+        }
+      ]
+    }
+  ],
+  "filters": [
+    {
+      "id": "cards-icon-feature",
+      "components": [
+        "cards-icon-feature-item"
+      ]
+    }
+  ]
+}

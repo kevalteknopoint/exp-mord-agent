@@ -13,6 +13,43 @@ import {
   loadCSS,
 } from './aem.js';
 
+// blocks that live in a site sub-folder: blocks/<folder>/<name>/ instead of blocks/<name>/
+// (every new IndiaFirst Life block must be listed here, and in the section filter
+// in models/_section.json)
+const BLOCK_FOLDERS = {
+  indiafirstlife: [
+    'header',
+    'footer',
+    'cards-goal-tiles',
+    'cards-announce',
+    'carousel-hero-promo',
+    'cards-contact',
+    'cards-product',
+    'cards-stats',
+    'cards-quick-links',
+    'columns-stat-chart',
+    'carousel-icon-cards',
+    'carousel-testimonial',
+    'tabs-faq-accordion',
+    'cards-promo-tile',
+    'tabs-pill-cards',
+    'cards-pill-links',
+    'form-newsletter',
+    'form-lead-capture',
+    'columns-media',
+    'carousel-product',
+    'cards-journey',
+    'columns-promo-box',
+    'table-orange-header',
+    'cards-icon-feature',
+    'columns-highlights',
+  ],
+};
+window.hlx = window.hlx || {};
+window.hlx.blockFolders = Object.fromEntries(
+  Object.entries(BLOCK_FOLDERS).flatMap(([folder, names]) => names.map((name) => [name, folder])),
+);
+
 /**
  * Moves all the attributes from a given elmenet to another given element.
  * @param {Element} from the element to copy attributes from

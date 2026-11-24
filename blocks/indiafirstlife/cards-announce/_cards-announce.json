@@ -1,0 +1,70 @@
+{
+  "definitions": [
+    {
+      "title": "Cards Announce",
+      "id": "cards-announce",
+      "plugins": {
+        "xwalk": {
+          "page": {
+            "resourceType": "core/franklin/components/block/v1/block",
+            "template": {
+              "name": "Cards Announce",
+              "filter": "cards-announce"
+            }
+          }
+        }
+      }
+    },
+    {
+      "title": "Cards Announce Item",
+      "id": "cards-announce-item",
+      "plugins": {
+        "xwalk": {
+          "page": {
+            "resourceType": "core/franklin/components/block/v1/block/item",
+            "template": {
+              "name": "Announcement",
+              "model": "cards-announce-item"
+            }
+          }
+        }
+      }
+    }
+  ],
+  "models": [
+    {
+      "id": "cards-announce-item",
+      "fields": [
+        {
+          "component": "reference",
+          "valueType": "string",
+          "name": "image",
+          "label": "Image",
+          "multi": false
+        },
+        {
+          "component": "text",
+          "valueType": "string",
+          "name": "imageAlt",
+          "value": "",
+          "label": "Image Alt"
+        },
+        {
+          "component": "richtext",
+          "name": "text",
+          "value": "",
+          "label": "Text",
+          "valueType": "string"
+        }
+      ]
+    }
+  ],
+  "filters": [
+    {
+      "id": "cards-announce",
+      "components": [
+        "cards-announce-item"
+      ]
+    }
+  ]
+}

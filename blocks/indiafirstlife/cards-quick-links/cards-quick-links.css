@@ -1,0 +1,98 @@
+/* cards-quick-links: "Customer Service Desk" tiles
+ * source: .redirection-card .rc-card-wrapper (breakpoint 767px) */
+
+.cards-quick-links .cards-quick-links-list {
+  display: grid;
+  grid-template-columns: 1fr;
+  gap: 12px;
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+/* the whole tile is the link: label left, navy arrow button right */
+.cards-quick-links .cards-quick-links-card {
+  position: relative;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 40px;
+  min-width: 0;
+  margin: 0;
+  border-radius: 12px;
+  padding: 16px;
+  background-color: var(--ifl-white);
+  overflow-wrap: anywhere;
+}
+
+.cards-quick-links .cards-quick-links-card::after {
+  content: '';
+  flex: 0 0 auto;
+  width: 24px;
+  height: 24px;
+  background: url('./right-arrow-button.svg') center / 100% 100% no-repeat;
+}
+
+.cards-quick-links .cards-quick-links-card-empty {
+  display: none;
+}
+
+.cards-quick-links .cards-quick-links-card-image:not(.cards-quick-links-card-empty) img {
+  display: block;
+  width: 24px;
+  height: 24px;
+}
+
+.cards-quick-links .cards-quick-links-card-body {
+  flex: 1 1 auto;
+  min-width: 0;
+}
+
+.cards-quick-links .cards-quick-links-card-body p {
+  display: block;
+  margin: 0;
+  color: var(--ifl-ink);
+  font-size: 14px;
+  font-weight: 500;
+  line-height: 16.24px;
+  letter-spacing: -0.2px;
+}
+
+main .cards-quick-links .cards-quick-links-card-body a:any-link,
+main .cards-quick-links .cards-quick-links-card-body a.button:any-link {
+  color: var(--ifl-ink);
+  font-size: inherit;
+  font-weight: inherit;
+  line-height: inherit;
+  text-decoration: none;
+}
+
+.cards-quick-links .cards-quick-links-card-linked .cards-quick-links-card-body a[href]:first-of-type::after {
+  content: '';
+  position: absolute;
+  inset: 0;
+  border-radius: inherit;
+}
+
+@media (width >= 768px) {
+  .cards-quick-links .cards-quick-links-list {
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+    gap: 24px;
+  }
+
+  .cards-quick-links .cards-quick-links-card {
+    padding: 24px;
+  }
+
+  .cards-quick-links .cards-quick-links-card::after,
+  .cards-quick-links .cards-quick-links-card-image:not(.cards-quick-links-card-empty) img {
+    width: 36px;
+    height: 36px;
+  }
+
+  .cards-quick-links .cards-quick-links-card-body p {
+    font-size: 18px;
+    line-height: 20.88px;
+    letter-spacing: normal;
+  }
+}

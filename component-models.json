@@ -34,6 +34,13 @@
         "name": "footer",
         "label": "Footer",
         "description": "Path of the footer fragment, e.g. /tatacapital/footer"
+      },
+      {
+        "component": "text",
+        "valueType": "string",
+        "name": "template",
+        "label": "Template",
+        "description": "Page layout, e.g. blog-article"
       }
     ]
   },

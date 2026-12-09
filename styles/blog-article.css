@@ -1,0 +1,122 @@
+/*
+ * Tata Capital blog article (page metadata template: blog-article)
+ * Section "blog-title": article title on the page background.
+ * Section "white": article body in the white Tata Capital panel, narrowed to a reading column.
+ */
+
+body.blog-article {
+  --article-max-width: 960px;
+  --article-text-color: #4f4f4f;
+}
+
+/* title band: same box as the white panel below, so the title lines up with the article text */
+body.blog-article main > .section.blog-title {
+  box-sizing: border-box;
+  max-width: calc(var(--article-max-width) - 2 * var(--content-padding));
+  margin: 0 var(--content-padding);
+  padding: 30px 24px 0;
+}
+
+body.blog-article main > .section.blog-title > div {
+  padding: 0;
+}
+
+body.blog-article main > .section.blog-title h1 {
+  margin: 0;
+  color: var(--heading-color);
+  font-size: 26px;
+  font-weight: var(--font-weight-semibold);
+  line-height: 36px;
+  letter-spacing: 0;
+}
+
+body.blog-article main > .section.blog-title h1::after {
+  content: '';
+  display: block;
+  width: 60px;
+  height: 4px;
+  margin-top: 16px;
+  border-radius: 2px;
+  background: var(--brand-lime);
+}
+
+/* article panel */
+body.blog-article main > .section.white {
+  max-width: calc(var(--article-max-width) - 2 * var(--content-padding));
+}
+
+body.blog-article main > .section.white p {
+  margin: 0 0 18px;
+  color: var(--article-text-color);
+  font-size: 15px;
+  line-height: 26px;
+}
+
+body.blog-article main > .section.white .default-content-wrapper > :last-child {
+  margin-bottom: 0;
+}
+
+/* "Additional Read" line: bold label + link */
+body.blog-article main > .section.white p:has(> strong):has(> a) {
+  margin: 28px 0;
+  padding: 16px 20px;
+  border-left: 4px solid var(--brand-blue);
+  border-radius: 0 12px 12px 0;
+  background: #eef5fc;
+  color: var(--text-color);
+}
+
+/* numbered sub-headings authored as a bold-only paragraph */
+body.blog-article main > .section.white p:has(> strong:only-child) {
+  margin: 30px 0 10px;
+  color: var(--brand-blue);
+  font-size: 18px;
+  line-height: 26px;
+}
+
+body.blog-article main > .section.white p > strong:only-child {
+  font-weight: var(--font-weight-semibold);
+}
+
+body.blog-article main > .section.white p a {
+  color: var(--link-color);
+  font-weight: var(--font-weight-semibold);
+  text-decoration: none;
+}
+
+body.blog-article main > .section.white p a:hover {
+  text-decoration: underline;
+}
+
+@media (width >= 900px) {
+  body.blog-article main > .section.blog-title {
+    padding: 50px 50px 0;
+  }
+
+  body.blog-article main > .section.blog-title h1 {
+    font-size: 34px;
+    line-height: 46px;
+  }
+
+  body.blog-article main > .section.white {
+    padding-left: 50px;
+    padding-right: 50px;
+  }
+
+  body.blog-article main > .section.white p {
+    font-size: 16px;
+    line-height: 28px;
+  }
+
+  body.blog-article main > .section.white p:has(> strong:only-child) {
+    font-size: 20px;
+    line-height: 28px;
+  }
+}
+
+@media (width >= 960px) {
+  body.blog-article main > .section.blog-title,
+  body.blog-article main > .section.white {
+    margin: 0 auto;
+  }
+}

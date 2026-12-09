@@ -13,6 +13,9 @@
  *   documents   - h2 + per-document h3/list of language links (data for the language modal)
  */
 
+import { getMetadata } from '../../../scripts/aem.js';
+import { fetchSiteFragment } from '../../../scripts/tatacapital-fragment.js';
+
 // mobile-first: desktop layout (static columns, tab bars) starts at 900px
 const isDesktop = window.matchMedia('(width >= 900px)');
 
@@ -31,18 +34,10 @@ function uid(prefix) {
 }
 
 async function fetchFooter() {
-  // metadata-independent: local preview (/content) first, then the EDS / DA site path
-  let resp = await fetch('/content/tatacapital/footer.plain.html');
-  if (!resp.ok) resp = await fetch('/tatacapital/footer.plain.html');
-  if (!resp.ok) return null;
-  const html = await resp.text();
-  const doc = new DOMParser().parseFromString(html, 'text/html');
-  // images are referenced relative to the fragment: resolve them against its URL
-  doc.querySelectorAll('img[src]').forEach((img) => {
-    img.setAttribute('src', new URL(img.getAttribute('src'), resp.url).pathname);
-    img.loading = 'lazy';
-  });
-  return doc.body;
+  // page metadata "footer", resolved for AEM author, local preview and Edge Delivery
+  const body = await fetchSiteFragment(getMetadata('footer') || '/tatacapital/footer');
+  if (body) body.querySelectorAll('img').forEach((img) => { img.loading = 'lazy'; });
+  return body;
 }
 
 /**

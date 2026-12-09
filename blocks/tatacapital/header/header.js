@@ -4,6 +4,9 @@
  * builds layout chrome, controls (select, search form, buttons) and behaviour around it.
  */
 
+import { getMetadata } from '../../../scripts/aem.js';
+import { fetchSiteFragment } from '../../../scripts/tatacapital-fragment.js';
+
 // mobile-first: the desktop header (horizontal bar + hover megamenus) starts at 900px
 const isDesktop = window.matchMedia('(width >= 900px)');
 // from 1200px every menu item fits in the bar; below that trailing items collapse into "More"
@@ -26,18 +29,9 @@ function uid(prefix) {
   return `${prefix}-${navCounter}`;
 }
 
-async function fetchNav() {
-  // metadata-independent: local preview (/content) first, then the EDS / DA site path
-  let resp = await fetch('/content/tatacapital/nav.plain.html');
-  if (!resp.ok) resp = await fetch('/tatacapital/nav.plain.html');
-  if (!resp.ok) return null;
-  const html = await resp.text();
-  const doc = new DOMParser().parseFromString(html, 'text/html');
-  // images are referenced relative to the fragment: resolve them against its URL
-  doc.querySelectorAll('img[src]').forEach((img) => {
-    img.setAttribute('src', new URL(img.getAttribute('src'), resp.url).pathname);
-  });
-  return doc.body;
+function fetchNav() {
+  // page metadata "nav", resolved for AEM author, local preview and Edge Delivery
+  return fetchSiteFragment(getMetadata('nav') || '/tatacapital/nav');
 }
 
 /**

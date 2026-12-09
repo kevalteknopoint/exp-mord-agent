@@ -39,6 +39,27 @@ const toTitle = (id) => titles[id] || id.split('-').map((w) => w[0].toUpperCase(
 function toImporterDom(document, html) {
   const main = document.querySelector('main');
   main.innerHTML = html;
+  // fragment-relative images (images/x.svg) -> DAM assets packaged under DAM_IMAGES
+  if (process.env.DAM_IMAGES) {
+    main.querySelectorAll('img[src^="images/"]').forEach((img) => {
+      img.setAttribute('src', `${process.env.DAM_IMAGES}/${img.getAttribute('src').slice(7)}`);
+    });
+  }
+  // a paragraph holding only a linked image becomes an empty button in md2jcr (image lost):
+  // store it as an image followed by a link labelled with the alt text; the Tata Capital
+  // header/footer (scripts/tatacapital-fragment.js relinkImages) wrap the image in the link again
+  main.querySelectorAll('p').forEach((p) => {
+    const a = p.children.length === 1 && p.firstElementChild.tagName === 'A' ? p.firstElementChild : null;
+    const img = a && a.children.length === 1 ? a.querySelector(':scope > img, :scope > picture img') : null;
+    if (!img || a.textContent.trim() || p.textContent.trim() || !img.alt) return;
+    const link = document.createElement('p');
+    const anchor = document.createElement('a');
+    anchor.setAttribute('href', a.getAttribute('href'));
+    anchor.textContent = img.alt;
+    link.append(anchor);
+    p.replaceChildren(a.firstElementChild);
+    p.after(link);
+  });
   // xwalk default content has no data tables or blockquotes (md2jcr would read a table as a
   // block named after its first cell): one paragraph per table row, header row in bold
   main.querySelectorAll('table').forEach((t) => {

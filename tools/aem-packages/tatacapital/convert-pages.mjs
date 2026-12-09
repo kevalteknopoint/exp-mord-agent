@@ -1,3 +1,5 @@
+/* eslint-disable */
+// Node build tool (not site code): runs the helix-importer from the excat scripts folder.
 // Converts imported .plain.html pages (originally written for DEPT) to xwalk JCR XML via @adobe/helix-importer md2jcr,
 // using the project's component-models/definition/filters. Run by build-dept-pages-package.py.
 // Usage: SCRIPTS=<dir with @adobe/helix-importer + jsdom> node convert-pages.mjs <repo> <outDir> <files...>

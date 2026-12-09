@@ -36,11 +36,21 @@
         "description": "Path of the footer fragment, e.g. /tatacapital/footer"
       },
       {
-        "component": "text",
+        "component": "select",
         "valueType": "string",
         "name": "template",
         "label": "Template",
-        "description": "Page layout, e.g. blog-article"
+        "description": "Page layout",
+        "options": [
+          {
+            "name": "Default",
+            "value": ""
+          },
+          {
+            "name": "Blog Article",
+            "value": "blog-article"
+          }
+        ]
       }
     ]
   },
@@ -157,6 +167,18 @@
           {
             "name": "Highlight",
             "value": "highlight"
+          },
+          {
+            "name": "White Panel",
+            "value": "white"
+          },
+          {
+            "name": "Centered",
+            "value": "centered"
+          },
+          {
+            "name": "Blog Title",
+            "value": "blog-title"
           }
         ]
       }
